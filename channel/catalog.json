@@ -2248,6 +2248,40 @@
    "production": null,
    "youtube": null,
    "notes": ""
+  },
+  {
+   "slug": "probability-one-hour",
+   "title": "Give Me One Hour and You'll FINALLY Understand PROBABILITY",
+   "series": "probability",
+   "order": 9,
+   "phase": null,
+   "status": "produced",
+   "visual": "an orange die and a blue die on a 6x6 outcome grid that gets shaded, split, and shrunk for every rule; the triangle 'mountain' of totals; trees, unit-square areas and settling simulation curves",
+   "covers": "what a probability is (0 to 1, fraction/decimal/percent, long-run meaning), counting equally likely outcomes, trees, the multiplication rule and orderings, the two-dice grid and its distribution, the law of large numbers, NOT / odds / OR / AND, independence, at least one, two-step trees, conditional probability, measuring (length/area), expected value, the bell-curve shape, a practice round, and the classic traps",
+   "links": {
+    "builds_on": [],
+    "related": [
+     "bayes-examples",
+     "monty-hall",
+     "birthday-paradox",
+     "expected-value"
+    ],
+    "overlaps": []
+   },
+   "production": {
+    "folder": "probability-one-hour",
+    "branch": "claude/happy-gauss-0vq8mo",
+    "length": "50:37",
+    "video": "probability-one-hour/out/probability_one_hour.mp4",
+    "package": "probability-one-hour/out/youtube/",
+    "youtube_title": "Learn PROBABILITY in One Hour (Even If You're Bad at Math)",
+    "running_example": "Two dice (orange + blue) on game night: 36-square grid; 7 has 6 ways, 12 has 1 way; plus everyday side examples (coins, marbles, cards, spinner, rain-and-bus tree, fair stall)",
+    "callbacks": [],
+    "teaser_next": null,
+    "hook": "You need a 12, your friend needs a 7: seven comes up six times more often"
+   },
+   "youtube": null,
+   "notes": "one-hour beginner foundation; owner override: no in-video callbacks, no ML/DS/Finance/CS scenarios, no next-time teaser (ends on a subscribe line); related videos stay in the description"
   }
  ]
 }

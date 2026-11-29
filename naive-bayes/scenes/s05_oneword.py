@@ -11,7 +11,6 @@ class S05OneWord(Base):
     CHAPTER = "One Word: Free"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s045 an email with only 'free' ──
         self.at("s045", 0.0)
         em = email_card([["Get", "your", "free", "ticket", "before", "Friday"]], sender="someone", size=32).move_to(UP * 1.2)

@@ -32,7 +32,6 @@ class S02Welcome(Base):
     CHAPTER = "Welcome"
 
     def construct(self):
-        self.idle(auto_idle(self))
         seg_welcome, *seg_items = self.ch["segs"]          # welcome line, then the three "you will learn" lines
         title = the_title()
         self.add(title)

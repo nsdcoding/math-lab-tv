@@ -1,0 +1,9 @@
+📌 Quick summary: start from how common spam is (the prior), let every word multiply the odds by its clue strength (or add its points), and compare the total with a line you choose by which mistake costs more.
+
+Worth adding:
+• The four-word inbox is made up to keep the arithmetic clean; real filters use thousands of words and many more emails.
+• Naive Bayes for spam became popular around 1998–2002 (e.g. Sahami et al. 1998, and Paul Graham's essay "A Plan for Spam", 2002).
+• Computers usually use natural logs; the video's "points" are 10 × log base 10, the same idea on a friendlier scale.
+• Real filters often count how many times a word appears (multinomial naive Bayes); this video uses "does the email contain it?" (Bernoulli style).
+
+Which word would you add to the filter? 👇

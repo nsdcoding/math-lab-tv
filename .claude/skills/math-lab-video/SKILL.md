@@ -134,16 +134,17 @@ one sentence first (`python3 tts.py test "…" out.wav`).
   x/y scale so cells can be counted.
 - **No second without something happening** (owner's rule): a new beat roughly every second, each tied to the
   words being spoken (`self.word(sid, "word")`), with motion graphics, transitions (`push`, slides, zooms) and
-  camera moves. Register idle actors for long waits (`self.idle(...)`: coin flips, friends dropping into a chart,
-  `glint`, `highlight`); between them the screen rests calmly. Check long still stretches with
+  camera moves. Real beats only: idle actors may be coin flips or dots dropping into a chart, never glints or
+  highlights; between beats the screen rests calmly. Check long still stretches with
   `python3 motion_check.py <scene.mp4>` and fill them with real beats, never with bouncing.
-- **No bouncing** (owner's rule): nothing grows-and-shrinks, hops, wiggles or pops in. To draw the eye use
-  `highlight(mob)` (common.py): an underline under text, chips and rows, a curly brace beside tall cards, a thin
-  ring around small dots. `pulse`, `Indicate` and `Wiggle` are mapped to it, and `FadeIn(scale=...)` ignores the scale.
+- **No bouncing** (owner's rule): nothing grows-and-shrinks, hops, wiggles or pops in; `FadeIn(scale=...)` ignores the scale.
+- **No glints or moving highlights** (owner's rule, Naive Bayes): no light sweeping along text or outlines (`glint`),
+  no underline/brace/ring that draws, holds and fades (`highlight`, `pulse`, `Indicate`, `Wiggle` are no-ops). Draw the
+  eye by bringing in a new object (a chip, a label, a number) or by colouring the word itself.
 - **Callbacks name the card**: whenever the narration says "in our X video", it also says the video is in the
   card at the top, and `card_cue(title, mini)` shows the tile in the top-right corner. List those timestamps in
   the package so the owner can add the YouTube cards.
-- Highlight with `highlight()` (never a bounce). Never put a cross or
+- Never put a cross or
   strike over text: use a red chip beside it. Shapes must not overlap either (the checker's `box_overlap`).
 - A new visual beat every 2–3 s: comparisons, metaphors (balance beam, water levelling, number-line walks),
   counters, stacking dots, on-screen symbol definitions, and the final recipe card. Keep variety high.

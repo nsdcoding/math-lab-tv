@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Two 1280x720 thumbnails (A/B) for YouTube Test & compare, rendered from HTML with Playwright.
-TEMPLATE: FILL HEADLINE, FORMULA_TEX, FORMULA_LABELS, TILES, HOOK_HTML and diagram_svg() (thumbnail B).
-Generated stickers (scripts/sticker.py) may be placed with <img src="file://..."> when they add a human element.
-
-Both lead with the keyword headline "BAYES' THEOREM / EXPLAINED VISUALLY" and the colour-coded formula
-(typeset with LaTeX -> SVG), plus a relatable picture from the running example:
-  A: where you'll use it: Machine Learning, Data Science, Finance and CS tiles with hand-drawn SVG icons,
-     plus the hook "a positive test: 90% → 8%".
-  B: the 1,000-person grid from the video (9 real positives, 99 false alarms lit up) -> 9 vs 99 -> 8%.
+Both lead with the keyword headline "NAIVE BAYES / EXPLAINED VISUALLY" and the colour-coded naive Bayes rule
+(typeset with LaTeX -> SVG):
+  A: where you'll use it: Machine Learning, Data Science, Finance and CS tiles, plus the hook.
+  B: the boss's email from the video as a points chart (prior −4, urgent +5, free +10, meeting −10 → +1)
+     and its punchline: 56% spam.
 """
 import json, pathlib, re, subprocess
 import numpy as np
@@ -18,39 +15,32 @@ MINS = round(json.loads((HERE / "timings.json").read_text())["total"] / 60)
 C = dict(bg="#1a1a19", blue="#3987e5", orange="#d95926", aqua="#199e70", violet="#9085e9", warn="#fab219",
          ink="#f0efec", ink2="#c3c2b7", muted="#898781", red="#d03b3b", card="#22221f")
 
-# ── FILL per video ────────────────────────────────────────────────────
-HEADLINE = ("BAYES'<br>THEOREM", "EXPLAINED VISUALLY")       # keyword headline (big, 2 lines) + subline
-HEADLINE_ONE_LINE = "BAYES' THEOREM"                           # thumbnail B
-FORMULA_TEX = r"{\color{vio}P(A\mid B)} = \frac{{\color{aq}P(B\mid A)}\,{\color{wa}P(A)}}{P(B)}"  # colours: vio aq wa ink
-FORMULA_LABELS = [("the real chance", "violet", 34), ("test hit rate", "aqua", 250), ("base rate", "warn", 420)]  # (text, colour, x)
-TILES = [("MACHINE LEARNING", "precision vs recall", "violet", "ICON_ML"),
-         ("DATA SCIENCE", "update beliefs with data", "aqua", "ICON_DS"),
-         ("FINANCE", "fraud alerts &amp; signals", "warn", "ICON_FIN"),
-         ("COMPUTER SCIENCE", "naive Bayes spam filters", "blue", "ICON_CS")]
-HOOK_HTML = ("a <span style='color:#199e70'>positive</span> test: <span style='color:#898781;text-decoration:line-through;"
-             "text-decoration-color:#d03b3b;text-decoration-thickness:4px'>90%</span> → <span style='color:#9085e9'>8%</span>")
-
-# EXAMPLE diagram for thumbnail B (Bayes): the same crowd as the video (common.py): 40 x 25, sick = column 0 top ten rows, 99 scattered false alarms
-COLS, ROWS = 40, 25
-SICK = [(0, ROWS - 1 - k) for k in range(10)]
-_sick = set(SICK)
-HEALTHY = [(c, r) for r in range(ROWS - 1, -1, -1) for c in range(COLS) if (c, r) not in _sick]
-FALSE_POS = [HEALTHY[k] for k in sorted(np.random.default_rng(7).choice(990, 99, replace=False))]
+# ── per video ────────────────────────────────────────────────────
+HEADLINE = ("NAIVE<br>BAYES", "EXPLAINED VISUALLY")
+HEADLINE_ONE_LINE = "NAIVE BAYES"
+FORMULA_TEX = (r"{\color{vio}P(\text{spam}\mid\text{words})} \;\propto\; {\color{wa}P(\text{spam})}"
+               r"\,\times\,{\color{or}\prod P(\text{word}\mid\text{spam})}")
+FORMULA_LABELS = [("the answer", "violet", 40), ("the prior", "warn", 255), ("each word's clue", "orange", 400)]
+TILES = [("MACHINE LEARNING", "first model for text", "violet", "ICON_ML"),
+         ("DATA SCIENCE", "sort reviews &amp; tickets", "aqua", "ICON_DS"),
+         ("FINANCE", "news &amp; transactions", "warn", "ICON_FIN"),
+         ("COMPUTER SCIENCE", "spam filters", "blue", "ICON_CS")]
+HOOK_HTML = ("Your boss's email: <span style='color:#9085e9'>56% spam</span>. Why?")
 
 
-def formula_svg(width):
+def formula_svg(width, tex=None, name="f"):
     """Typeset the formula with LaTeX (colours: posterior violet, likelihood aqua, prior yellow)."""
     d = HERE / "build" / "tex"; d.mkdir(parents=True, exist_ok=True)
-    (d / "f.tex").write_text(r"""\documentclass[preview,border=2pt]{standalone}
+    (d / f"{name}.tex").write_text(r"""\documentclass[preview,border=2pt]{standalone}
 \usepackage{xcolor,amsmath}
-\definecolor{vio}{HTML}{9085E9}\definecolor{aq}{HTML}{199E70}\definecolor{wa}{HTML}{FAB219}\definecolor{ink}{HTML}{F0EFEC}
+\definecolor{vio}{HTML}{9085E9}\definecolor{aq}{HTML}{199E70}\definecolor{wa}{HTML}{FAB219}\definecolor{ink}{HTML}{F0EFEC}\definecolor{or}{HTML}{D95926}\definecolor{bl}{HTML}{3987E5}
 \begin{document}
-\color{ink}$\displaystyle """ + FORMULA_TEX + r"""$
+\color{ink}$\displaystyle """ + (tex or FORMULA_TEX) + r"""$
 \end{document}
 """)
-    subprocess.run(["latex", "-interaction=nonstopmode", "f.tex"], cwd=d, check=True, capture_output=True)
-    subprocess.run(["dvisvgm", "--no-fonts", "--exact", "f.dvi", "-o", "formula.svg"], cwd=d, check=True, capture_output=True)
-    svg = (d / "formula.svg").read_text()
+    subprocess.run(["latex", "-interaction=nonstopmode", f"{name}.tex"], cwd=d, check=True, capture_output=True)
+    subprocess.run(["dvisvgm", "--no-fonts", "--exact", f"{name}.dvi", "-o", f"{name}.svg"], cwd=d, check=True, capture_output=True)
+    svg = (d / f"{name}.svg").read_text()
     svg = svg[svg.index("<svg"):]
     vb = [float(x) for x in re.search(r"viewBox='([^']+)'", svg).group(1).split()]
     h = width * vb[3] / vb[2]
@@ -58,26 +48,26 @@ def formula_svg(width):
     return svg, h
 
 
-def crowd_svg(cell):
-    """The 1,000-person grid: 9 real positives (orange, ringed), 99 false alarms (blue, ringed), rest dimmed."""
-    tp, fp = set(SICK[:9]), set(FALSE_POS)
-    out = []
-    for r in range(ROWS):
-        for c in range(COLS):
-            x, y = c * cell, (ROWS - 1 - r) * cell
-            k = (c, r)
-            if k in tp:
-                col, op = C["orange"], 1
-            elif k in fp:
-                col, op = C["blue"], 1
-            elif k in _sick:
-                col, op = C["orange"], 0.35
-            else:
-                col, op = "#4a4a46", 1
-            out.append(f'<rect x="{x + 1}" y="{y + 1}" width="{cell - 2}" height="{cell - 2}" fill="{col}" opacity="{op}"/>')
-            if k in tp or k in fp:
-                out.append(f'<rect x="{x - 0.5}" y="{y - 0.5}" width="{cell + 1}" height="{cell + 1}" fill="none" stroke="{C["aqua"]}" stroke-width="2"/>')
-    return "\n".join(out), COLS * cell, ROWS * cell
+def points_svg(w=560, h=330):
+    """The boss's email as running points: prior −4, urgent +5, free +10, meeting −10 → total +1."""
+    steps = [("prior", -4, C["blue"]), ("urgent", 5, C["orange"]), ("free", 10, C["orange"]), ("meeting", -10, C["blue"])]
+    ox, top, bot = 60, 30, h - 60
+    y = lambda v: top + (14 - v) / 22 * (bot - top)        # -8 … 14 points
+    out = [f'<line x1="{ox}" y1="{y(0)}" x2="{w - 10}" y2="{y(0)}" stroke="{C["muted"]}" stroke-width="2" stroke-dasharray="6 6"/>',
+           f'<line x1="{ox}" y1="{top}" x2="{ox}" y2="{bot}" stroke="{C["ink2"]}" stroke-width="3"/>']
+    for v in (-5, 0, 5, 10):
+        out.append(f'<text x="{ox - 10}" y="{y(v) + 7}" text-anchor="end" font-size="20" fill="{C["ink2"]}">{v:+d}</text>'.replace("+0", "0"))
+    tot, bw = 0, 80
+    for k, (nm, d, col) in enumerate(steps + [("total", None, C["violet"])]):
+        x = ox + 25 + k * (bw + 22)
+        a, b = (tot, tot + d) if d is not None else (0, tot)
+        out.append(f'<rect x="{x}" y="{y(max(a, b))}" width="{bw}" height="{abs(y(a) - y(b)):.0f}" fill="{col}"/>')
+        lab = f"{d:+d}" if d is not None else f"{tot:+d}"
+        out.append(f'<text x="{x + bw / 2}" y="{y(max(a, b)) - 8}" text-anchor="middle" font-size="24" font-weight="900" fill="{col}">{lab}</text>')
+        out.append(f'<text x="{x + bw / 2}" y="{bot + 34}" text-anchor="middle" font-size="21" font-weight="800" fill="{col}">{nm}</text>')
+        if d is not None:
+            tot += d
+    return "\n".join(out), w, h
 
 
 def tile(title, outcome, col, icon):
@@ -131,15 +121,15 @@ svg text{font-family:'Inter'}
 
 
 def thumb_a():
-    f, fh = formula_svg(470)
+    f, fh = formula_svg(560)
     body = f"""
-<div class="h" style="position:absolute;left:50px;top:34px;font-size:124px;color:{C['violet']}">{HEADLINE[0]}</div>
-<div class="h" style="position:absolute;left:54px;top:268px;font-size:58px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
-<div class="card" style="position:absolute;left:50px;top:362px;width:600px;height:{fh + 92:.0f}px">
-  <div style="position:absolute;left:62px;top:22px">{f}</div>
+<div class="h" style="position:absolute;left:50px;top:34px;font-size:104px;color:{C['violet']}">{HEADLINE[0]}</div>
+<div class="h" style="position:absolute;left:54px;top:236px;font-size:54px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
+<div class="card" style="position:absolute;left:50px;top:320px;width:620px;height:{fh + 92:.0f}px">
+  <div style="position:absolute;left:30px;top:22px">{f}</div>
   {"".join(f'<div class="lab" style="position:absolute;left:{x}px;bottom:16px;color:{C[col]}">{txt}</div>' for txt, col, x in FORMULA_LABELS)}
 </div>
-<div style="position:absolute;left:54px;top:{362 + fh + 92 + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>
+<div style="position:absolute;left:54px;top:{320 + fh + 92 + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>
 <div style="position:absolute;left:720px;top:40px;font-size:30px;font-weight:900;letter-spacing:1px;color:{C['ink2']}">WHERE YOU'LL USE IT</div>
 <div style="position:absolute;left:720px;top:96px;display:grid;grid-template-columns:250px 250px;gap:18px">
   {"".join(tile(a, b, C[col], globals()[ic]) for a, b, col, ic in TILES)}
@@ -149,28 +139,23 @@ def thumb_a():
     return BASE % dict(C, body=body)
 
 
-def thumb_b():   # FILL: replace crowd_svg and the right-hand panel with this video's running-example diagram
-    f, fh = formula_svg(400)
-    grid, gw, gh = crowd_svg(13)
+def thumb_b():
+    pts, pw, ph = points_svg()
     body = f"""
-<div class="h" style="position:absolute;left:50px;top:30px;font-size:112px;color:{C['violet']}">{HEADLINE_ONE_LINE}</div>
-<div class="h" style="position:absolute;left:54px;top:146px;font-size:56px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
-<div class="card" style="position:absolute;left:836px;top:156px;width:396px;height:{fh + 40:.0f}px">
-  <div style="position:absolute;left:18px;top:20px">{f.replace("width='400'", "width='360'").replace(f"height='{fh:.0f}'", f"height='{fh * 0.9:.0f}'")}</div></div>
-<div style="position:absolute;left:54px;top:236px;font-size:30px;font-weight:800">1,000 people take the test</div>
-<svg style="position:absolute;left:54px;top:286px" width="{gw}" height="{gh}" viewBox="0 0 {gw} {gh}">{grid}</svg>
-<div style="position:absolute;left:{54 + gw + 30}px;top:340px;font-size:64px;color:{C['ink2']}">→</div>
-<div style="position:absolute;left:{54 + gw + 110}px;top:318px;line-height:1.05">
-  <div style="font-size:30px;font-weight:800;color:{C['aqua']}">108 test POSITIVE</div>
-  <div class="h" style="font-size:70px;margin-top:14px"><span style="color:{C['orange']}">9</span>
-    <span style="font-size:34px;color:{C['orange']};letter-spacing:0">really have it</span></div>
-  <div class="h" style="font-size:70px;margin-top:6px"><span style="color:{C['blue']}">99</span>
-    <span style="font-size:34px;color:{C['blue']};letter-spacing:0">false alarms</span></div>
-  <div style="margin-top:18px;display:flex;align-items:baseline;gap:16px">
-    <span class="h" style="font-size:96px;color:{C['violet']}">8%</span>
-    <span style="font-size:30px;font-weight:800;color:{C['violet']}">real chance</span></div>
+<div class="h" style="position:absolute;left:50px;top:30px;font-size:110px;color:{C['violet']}">{HEADLINE_ONE_LINE}</div>
+<div class="h" style="position:absolute;left:54px;top:146px;font-size:54px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
+<div class="card" style="position:absolute;left:40px;top:236px;width:{pw + 30}px;height:{ph + 70}px">
+  <div style="position:absolute;left:24px;top:14px;font-size:24px;font-weight:800;color:{C['ink2']}">“URGENT: free lunch at the team meeting”</div>
+  <svg style="position:absolute;left:10px;top:52px" width="{pw}" height="{ph}" viewBox="0 0 {pw} {ph}">{pts}</svg>
 </div>
-<div style="position:absolute;left:54px;top:{286 + gh + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>"""
+<div style="position:absolute;left:680px;top:270px;line-height:1.0">
+  <div style="font-size:30px;font-weight:800;color:{C['ink2']}">every word adds points</div>
+  <div style="margin-top:20px;display:flex;align-items:baseline;gap:16px">
+    <span class="h" style="font-size:120px;color:{C['violet']}">56%</span>
+    <span style="font-size:36px;font-weight:800;color:{C['violet']}">spam</span></div>
+  <div style="margin-top:16px;font-size:32px;font-weight:800;color:{C['warn']}">so it went to the spam folder</div>
+</div>
+<div style="position:absolute;left:684px;top:520px" class="badge">Explained in {MINS} minutes</div>"""
     return BASE % dict(C, body=body)
 
 

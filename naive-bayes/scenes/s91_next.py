@@ -1,13 +1,22 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from common import *
+from nb import *
 
-NEXT_TOPIC = "next topic"   # FILL from `channel.py refs <slug>` -> tease_next (confirmed at checkpoint 1)
+NEXT_TOPIC = "Logistic Regression"
 
 
 def teaser_visual(k):
-    """FILL: one visual per teaser segment (except the last 'see you' line), tied to the running example."""
-    return T(f"teaser beat {k + 1}", 34, AQUA)
+    if k == 0:   # "here's a puzzle for next time"
+        return VGroup(RoundedRectangle(corner_radius=0.2, width=1.4, height=1.4).set_stroke(VIOLET, 4), TB("?", 80, VIOLET)).arrange(ORIGIN)
+    if k == 1:   # free and winner counted separately; learned together instead
+        a = VGroup(word_tile("free", SPAM, 30), T("+10", 30, SPAM, weight=BOLD)).arrange(DOWN, buff=0.2)
+        b = VGroup(word_tile("winner", SPAM, 30), T("+13", 30, SPAM, weight=BOLD)).arrange(DOWN, buff=0.2)
+        row = VGroup(a, b).arrange(RIGHT, buff=1.2)
+        t = T("what if the points were learned together?", 30, INK2).next_to(row, DOWN, buff=0.5)
+        return VGroup(row, t)
+    ax = xy_axes([-6, 6, 2], [0, 1, 0.5], 7.0, 2.6, "points", "probability", x_labels={v: f"{v:g}" for v in (-4, -2, 0, 2, 4, 6)}, font_size=20, y_vertical=True)
+    curve = ax.ax.plot(lambda x: 1 / (1 + np.exp(-x)), x_range=[-6, 6], color=VIOLET, stroke_width=5)
+    return VGroup(ax, curve)
 
 
 class S91Next(Base):
@@ -20,7 +29,7 @@ class S91Next(Base):
         prev = None
         for k, sid in enumerate(segs[:-1]):
             self.at(sid, 0.0)
-            v = teaser_visual(k).move_to(UP * 0.3)
+            v = teaser_visual(k).move_to(DOWN * 0.3)
             self.play(*([FadeOut(prev)] if prev else []), FadeIn(v, shift=UP * 0.2), run_time=0.6)
             prev = v
             if k == len(segs) - 2:
@@ -28,5 +37,4 @@ class S91Next(Base):
                 self.play(FadeIn(nx, shift=DOWN * 0.2), run_time=0.6)
         # ── "I will see you in the next video." (word for word) ──
         self.at(segs[-1], 0.0)
-        self.play(Indicate(nx, color=AQUA, scale_factor=1.08), run_time=1.0)
         self.finish()

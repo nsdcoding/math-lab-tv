@@ -3,29 +3,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from nb import *
 
 
-def boss_email(size=34):
-    return email_card([["URGENT:", "free", "lunch"], ["at", "the", "team", "meeting,", "12:00"]], sender="Boss", size=size)
-
-
-def folder(name, color, n=None, w=2.6):
-    box = card(w, 1.05, color)
-    tab = RoundedRectangle(corner_radius=0.08, width=0.9, height=0.28, stroke_color=color, stroke_width=2.5,
-                           fill_color=CARD_FILL, fill_opacity=1).next_to(box, UP, buff=-0.06).align_to(box, LEFT).shift(RIGHT * 0.2)
-    tab.qa_ignore = True
-    t = T(name, 30, color, weight=BOLD).move_to(box).shift(LEFT * 0.35 if n is not None else 0)
-    g = VGroup(tab, box, t)
-    g.box, g.t = box, t
-    if n is not None:
-        c = T(str(n), 28, INK2).move_to(box).align_to(box, RIGHT).shift(LEFT * 0.3)
-        g.add(c); g.n = c
-    return g
-
-
 class S01Hook(Base):
     CHAPTER = "The Email That Vanished"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s001 Monday morning, boss emails the team ──
         self.at("s001", 0.0)
         img = sticker("assets/worker.png", 3.9).move_to(LEFT * 4.0 + DOWN * 0.15)
@@ -90,7 +71,7 @@ class S01Hook(Base):
         self.play(FadeIn(em2, shift=DOWN * 0.2), run_time=0.6)
         self.word("s006", "words")
         tiles = VGroup(*[word_tile(w, WCOL[w], 28) for w in ("urgent", "free", "meeting")]).arrange(RIGHT, buff=0.5).move_to(UP * 0.7)
-        self.play(*[TransformFromCopy(em2.find(w), t) for w, t in zip(("urgent", "free", "meeting"), tiles)], run_time=0.8)
+        self.play(*[ReplacementTransform(em2.find(w).copy(), t) for w, t in zip(("urgent", "free", "meeting"), tiles)], run_time=0.8)
         m, v = spam_meter(9.0, value=30)
         m.move_to(DOWN * 1.2)
         zb = zone_bar(m).move_to(m.nl.get_center() + DOWN * 0.0)

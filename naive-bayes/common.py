@@ -25,6 +25,9 @@ BLUE_ = "#3987e5"; ORANGE_ = "#d95926"; AQUA = "#199e70"; VIOLET = "#9085e9"
 WARN = "#fab219"; RED_ = "#d03b3b"; INK = "#f0efec"; INK2 = "#c3c2b7"; MUTED = "#898781"
 GRID = "#3a3a37"
 config.background_color = BG
+# per-process text/tex caches: parallel renders (render_all.sh) otherwise race on the same cache files
+config.text_dir = str(HERE / "build" / "cache" / f"texts_{os.getpid()}")
+config.tex_dir = str(HERE / "build" / "cache" / f"tex_{os.getpid()}")
 config.frame_rate = 30
 config.pixel_width, config.pixel_height = 1920, 1080
 

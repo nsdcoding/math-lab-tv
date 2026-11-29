@@ -87,7 +87,7 @@ def spam_meter(length=9.0, title="chance it's spam", value=30, step=10):
         tri = Triangle(fill_opacity=1, stroke_width=0, color=ANS).scale(0.17).rotate(PI)
         tri.move_to(nl.n2p(x) + UP * 0.42)
         stem = Line(tri.get_bottom(), nl.n2p(x), stroke_width=4, color=ANS)
-        lab = TB(f"{x:.0f}%", 34, ANS).next_to(tri, UP, buff=0.1)
+        lab = TB((f"{x:.1f}%" if 99 < x < 100 else f"{x:.0f}%"), 34, ANS).next_to(tri, UP, buff=0.1)
         g = VGroup(stem, tri, lab)
         for q in g.get_family(): q.qa_ignore = True
         return g
@@ -204,14 +204,13 @@ def the_title():
     return title_card("NAIVE BAYES", "how spam filters decide", VIOLET)
 
 
-def auto_idle(scene):
-    """Idle actor: a light sweep along the current focus object (never a bounce)."""
-    def mk():
-        f = scene._focus_alive()
-        if f is None or isinstance(f, ImageMobject) or isinstance(f, Group):
-            return Wait(0.5)
-        return glint(f, INK2, width=4)
-    return mk
+def highlight(*mobs, color=None):
+    """Owner preference (Naive Bayes): no moving underlines, braces, rings or glints. Emphasis comes from the
+    narration and from new objects appearing; a highlight is a calm hold."""
+    return Wait(0.1)
+
+
+pulse = Indicate = Wiggle = lambda *a, **k: Wait(0.1)
 
 
 def mini_cm():
@@ -280,4 +279,22 @@ def word_table(words=("free", "winner", "urgent", "meeting"), bar_w=2.3, row_h=0
         row = VGroup(tile, st, sb, sl, rt, rb, rl)
         g.add(row)
         g.rows[w] = row
+    return g
+
+
+def boss_email(size=34):
+    return email_card([["URGENT:", "free", "lunch"], ["at", "the", "team", "meeting,", "12:00"]], sender="Boss", size=size)
+
+
+def folder(name, color, n=None, w=2.6):
+    box = card(w, 1.05, color)
+    tab = RoundedRectangle(corner_radius=0.08, width=0.9, height=0.28, stroke_color=color, stroke_width=2.5,
+                           fill_color=CARD_FILL, fill_opacity=1).next_to(box, UP, buff=-0.06).align_to(box, LEFT).shift(RIGHT * 0.2)
+    tab.qa_ignore = True
+    t = T(name, 30, color, weight=BOLD).move_to(box).shift(LEFT * 0.35 if n is not None else 0)
+    g = VGroup(tab, box, t)
+    g.box, g.t = box, t
+    if n is not None:
+        c = T(str(n), 28, INK2).move_to(box).align_to(box, RIGHT).shift(LEFT * 0.3)
+        g.add(c); g.n = c
     return g

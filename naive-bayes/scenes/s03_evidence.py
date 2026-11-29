@@ -7,7 +7,6 @@ class S03Evidence(Base):
     CHAPTER = "Words Are Evidence"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s016–s018 the promise from the confusion matrix video ──
         self.at("s016", 0.0)
         cue = card_cue("The Confusion Matrix Explained", mini_cm())

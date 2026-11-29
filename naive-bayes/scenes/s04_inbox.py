@@ -7,7 +7,6 @@ class S04Inbox(Base):
     CHAPTER = "The Training Inbox"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s029 a filter needs examples ──
         self.at("s029", 0.0)
         hd = T("learning from examples", 34, INK2, weight=BOLD).move_to(UP * 2.45)

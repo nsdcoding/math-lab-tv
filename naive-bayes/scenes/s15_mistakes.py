@@ -1,0 +1,73 @@
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from nb import *
+
+
+class S15Mistakes(Base):
+    CHAPTER = "Common Mistakes"
+
+    def construct(self):
+        self.at("s181", 0.0)
+        hd = TB("COMMON MISTAKES", 52, RED_).move_to(UP * 2.3)
+        self.play(FadeIn(hd, shift=DOWN * 0.2), run_time=0.6)
+        def title(n, txt):
+            return step_chip(n, txt, RED_, 34).move_to(UP * 1.2)
+        # ── 1 forgetting the prior ──
+        self.at("s182", 0.0)
+        t1 = title(1, "forgetting the prior")
+        self.play(FadeIn(t1, shift=RIGHT * 0.2), run_time=0.5)
+        self.at("s183", 0.0)
+        g1 = gauge(56, VIOLET, "prior 3 : 7 (real)", r=1.2); g2 = gauge(75, RED_, "prior 1 : 1 (forgotten)", r=1.2)
+        VGroup(g1, g2).arrange(RIGHT, buff=4.2).move_to(DOWN * 0.8)
+        self.word("s183", "words,")
+        self.play(FadeIn(g2), run_time=0.6)
+        self.word("s183", "Change")
+        self.play(FadeIn(g1), run_time=0.6)
+        self.at("s184", 0.0)
+        cue = card_cue("Bayes' Theorem Explained Simply", mini_bayes())
+        self.word("s184", "Seventy-five")
+        pm = pill("same email, same words", INK2, 24).move_to(DOWN * 0.6)
+        self.play(FadeIn(pm), run_time=0.4)
+        self.word("s184", "Bayes")
+        self.play(FadeIn(cue, shift=LEFT * 0.3), run_time=0.5)
+        # ── 2 mixing up directions ──
+        self.at("s185", 0.0)
+        self.play(FadeOut(VGroup(t1, g1, g2, pm, cue)), run_time=0.5)
+        t2 = title(2, "mixing up the two directions")
+        self.play(FadeIn(t2, shift=RIGHT * 0.2), run_time=0.5)
+        self.at("s186", 0.0)
+        c1 = pill("free, given spam = 50%", SPAM, 30); ne = pill("≠", RED_, 36); c2 = pill("spam, given free = 81%", VIOLET, 30)
+        VGroup(c1, ne, c2).arrange(RIGHT, buff=0.4).move_to(DOWN * 0.5)
+        self.word("s186", "half")
+        self.play(FadeIn(c1), run_time=0.4)
+        self.word("s186", "same")
+        self.play(FadeIn(ne), run_time=0.4)
+        self.word("s186", "eighty-one")
+        self.play(FadeIn(c2), run_time=0.4)
+        # ── 3 trusting the % too much ──
+        self.at("s187", 0.0)
+        self.play(FadeOut(VGroup(t2, c1, ne, c2)), run_time=0.5)
+        t3 = title(3, "trusting the percentage too much")
+        self.play(FadeIn(t3, shift=RIGHT * 0.2), run_time=0.5)
+        self.at("s188", 0.0)
+        g3 = gauge(99.99, VIOLET, "naive Bayes says", r=1.5).move_to(LEFT * 3.0 + DOWN * 0.9)
+        ov = VGroup(pill("use it to rank and decide", AQUA, 26), pill("not as exact odds", RED_, 26)).arrange(DOWN, buff=0.3).move_to(RIGHT * 3.0 + DOWN * 0.7)
+        self.word("s188", "overconfident.")
+        self.play(FadeIn(g3), run_time=0.6)
+        self.word("s188", "rank")
+        self.play(FadeIn(ov[0]), run_time=0.4)
+        self.word("s188", "exact")
+        self.play(FadeIn(ov[1]), run_time=0.4)
+        # ── bonus: smoothing ──
+        self.at("s189", 0.0)
+        self.play(FadeOut(VGroup(t3, g3, ov)), run_time=0.5)
+        t4 = step_chip("+", "bonus: forgetting smoothing", WARN, 34).move_to(UP * 1.2)
+        self.play(FadeIn(t4, shift=RIGHT * 0.2), run_time=0.5)
+        self.at("s190", 0.0)
+        z = VGroup(T("× 0/700 = 0", 36, RED_, weight=BOLD), T("→ 100% spam", 36, RED_, weight=BOLD)).arrange(RIGHT, buff=0.4).move_to(DOWN * 0.2)
+        self.word("s190", "zero,")
+        self.play(FadeIn(z), run_time=0.5)
+        fx = pill("always add one", AQUA, 30).next_to(z, DOWN, buff=0.45)
+        self.word("s190", "add")
+        self.play(FadeIn(fx), run_time=0.4)
+        self.finish()

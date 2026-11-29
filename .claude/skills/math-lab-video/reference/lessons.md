@@ -58,3 +58,10 @@
 - When inserting script lines after voicing, check the new segment's `chapter` in script.json: a line placed
   after a chapter's `c = ...` assignment silently joins the next chapter.
 - A recipe card too wide for a side column: swap each explanation for the worked value in place instead.
+
+## Naive Bayes
+- The owner asked to remove the glint sweeps along text (idle actors) and the underline/brace highlights that draw
+  and fade: they read as blinking. `highlight()` and the idle glint are now no-ops; emphasise with new objects or colour.
+- "free" next to numbers was heard as "three" by the listener; saying "the word free" fixed it.
+- Several words on one email line: build the line as ONE Text and slice words out of it (`t[a:b]`); separate Text
+  objects per word sit on different baselines.

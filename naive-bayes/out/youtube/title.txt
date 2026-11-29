@@ -1,0 +1,3 @@
+★ Naive Bayes Explained: How Spam Filters Work | Machine Learning, Data Science, Finance, CS  (90 chars)
+  How Spam Filters Work: Naive Bayes Explained Visually | ML & Data Science  (73 chars)
+  Naive Bayes Classifier Explained Step by Step (Spam Filter Example) | Machine Learning  (86 chars)

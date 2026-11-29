@@ -12,7 +12,6 @@ class S06Needle(Base):
     CHAPTER = "Each Word Moves the Needle"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s055 odds: spam against real ──
         self.at("s055", 0.0)
         hd = T("keep score as odds:  spam  :  real", 34, INK, weight=BOLD).move_to(UP * 2.4)

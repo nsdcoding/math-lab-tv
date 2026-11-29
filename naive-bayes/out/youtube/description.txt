@@ -1,0 +1,72 @@
+Naive Bayes explained visually: how a spam filter turns words into a probability, for Machine Learning (ML), Data Science (DS), Finance and Computer Science (CS).
+Learn likelihoods, the prior, the naive independence assumption, log points, Laplace smoothing and the decision threshold.
+
+Your boss emails "URGENT: free lunch at the team meeting" and it lands in your spam folder at 56% spam. We do the filter's arithmetic ourselves, word by word, to see exactly why, and how to fix it. A 20-minute explainer for people who don't think of themselves as "math people".
+
+⏱ CHAPTERS
+0:00 The email that vanished (56% spam)
+0:53 Welcome
+1:12 Words are evidence, and the prior
+2:28 The training inbox: counts and likelihoods
+4:16 One word: counting gives 81%
+5:08 Odds and the likelihood ratio (clue strength)
+6:26 Two words and a wall: the data runs out
+7:29 The naive assumption (independence) and the full rule
+8:49 Worked example: the boss's email, start to finish
+10:58 Where to draw the line: the decision threshold
+12:08 Why logs: adding points instead of multiplying
+14:07 The zero problem and Laplace (add-one) smoothing
+15:06 Why it works even though the assumption is wrong
+16:52 Where you'll use it: ML, DS, Finance, CS
+17:45 Common mistakes
+18:45 The recipe
+19:31 Subscribe
+19:46 Next time
+
+🌍 WHERE YOU'LL USE IT
+• Machine Learning / ML (16:55): the classic first model for text: trains in seconds, and a strong baseline to beat
+• Data Science / DS (17:09): sorting reviews, support tickets and survey answers that nobody has time to read
+• Finance (17:20): tagging news headlines as good or bad for a company, and categorising bank transactions
+• Computer Science / CS (17:29): spam filters, language detection and routing messages to the right place
+
+📐 KEY FORMULAS
+• score(spam) = P(spam) × P(word₁ | spam) × P(word₂ | spam) × …
+• score(real) = P(real) × P(word₁ | real) × P(word₂ | real) × …
+• P(spam | words) = score(spam) / (score(spam) + score(real))
+  P(spam) = the prior (how common spam is), P(word | spam) = the likelihood (how often the word appears in spam),
+  "|" is read "given"
+• Odds form: new odds = old odds × clue strength, where clue strength = P(word | spam) / P(word | real)
+• Points = 10 × log₁₀(clue strength): multiplying becomes adding
+• Add-one (Laplace) smoothing: (count + 1) / (total + 2), so no word count is ever zero
+
+✅ WORKED EXAMPLE
+Training inbox: 1,000 emails, 300 spam and 700 real (prior 3 : 7).
+• free: 150 of 300 spam (1/2), 35 of 700 real (1/20) → ×10
+• winner: 60 spam (1/5), 7 real (1/100) → ×20 · urgent: 90 (3/10), 70 (1/10) → ×3 · meeting: 6 (1/50), 140 (1/5) → ×1/10
+• One word "free": 150 vs 35 → 150/185 ≈ 81% spam
+• Boss's email (urgent, free, meeting), per 10,000 emails: spam 3,000 → 900 → 450 → 9, real 7,000 → 700 → 35 → 7 → 9/16 = 56.25%
+• In points: −4 + 5 + 10 − 10 = +1 (leans spam, just). With a 90% bar (odds 9 : 1 ≈ +10 points) it stays in the inbox.
+• "free, winner, urgent": 3 : 7 × 10 × 20 × 3 = 1,800 : 7 ≈ 99.6% spam (+24 points)
+• Lottery (12 spam, 0 real): without smoothing one word forces 100%; with add-one, 13/302 vs 1/702 ≈ ×30 (about +15 points)
+• Free AND winner: naive Bayes expects 30 spam emails with both, the inbox has 54 → it says 98.8%, the real counts 96.4%: overconfident, same decision
+
+🧭 THE RECIPE
+1. Count the piles: that's your prior.
+2. Count each word in each pile, adding one so nothing is ever zero.
+3. Turn each word into a clue strength: how many times more common in spam than in real email.
+4. Turn strengths into points and add up the prior and every word.
+5. Compare the total to your line, and choose the line by which mistake costs more.
+
+📺 RELATED VIDEOS
+• Bayes' Theorem Explained Simply, With Real Examples | Machine Learning, Data Science, Finance & CS: https://www.youtube.com/watch?v=QpYlwLb8UmE
+• Next: Probability for Machine Learning: The Basics You Actually Need (coming soon, subscribe so you don't miss it)
+
+🎓 MORE FROM MATH LAB TV
+• Standard Deviation Explained Visually | Stats, Machine Learning & Data Science: https://www.youtube.com/watch?v=N5MXIQOKjoQ
+• Mean vs Median Explained | Machine Learning, Data Science (DS), Finance & Computer Science (CS): https://www.youtube.com/watch?v=CLDnC_Tfmgg
+• Linear Regression Explained: Find the Best Line by Hand | ML, Data Science, Finance, CS: https://www.youtube.com/watch?v=uwVXnn68gbg
+• Pythagorean Theorem Explained Visually. | Why Do Two Squares Make a Third?: https://www.youtube.com/watch?v=-3pBE2v268M
+
+▶ NEXT VIDEO: Logistic Regression Explained: points learned together, turned into a probability by one S-shaped curve
+
+#machinelearning #datascience #statistics

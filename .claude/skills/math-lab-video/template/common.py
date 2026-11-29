@@ -841,22 +841,8 @@ def binom_k(rng):
 
 
 def highlight(*mobs, color=WARN):
-    """Still highlight, never a bounce (owner preference): an underline under text/chips/rows, a curly brace beside
-    tall cards, a thin ring around small dots. Drawn, held, faded; nothing on screen moves or changes size."""
-    anims = []
-    for m in mobs:
-        w, h = m.width, m.height
-        if w < 0.75 and h < 0.75:
-            mk = Circle(radius=max(w, h) * 0.75 + 0.08).move_to(m).set_stroke(color, 4)
-        elif h > 1.3 and h > 0.45 * w:
-            side = RIGHT if m.get_left()[0] < -6.0 else LEFT
-            mk = Brace(m, side, buff=0.12, color=color)
-        else:
-            mk = Line(m.get_corner(DL) + DOWN * 0.1, m.get_corner(DR) + DOWN * 0.1).set_stroke(color, 5)
-        for x in mk.get_family():
-            x.qa_ignore = True
-        anims.append(Succession(Create(mk, run_time=0.45), Wait(0.35), FadeOut(mk, run_time=0.3)))
-    return AnimationGroup(*anims)
+    """Owner preference: no moving underlines, braces, rings or glints. Kept as a calm hold so old code still runs."""
+    return Wait(0.1)
 
 
 def pulse(*mobs, s=None, color=WARN):

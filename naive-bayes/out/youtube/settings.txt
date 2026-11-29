@@ -1,0 +1,15 @@
+Category: Education
+Language: English · Captions: upload out/captions.srt (English)
+Audience: Not made for kids
+License: Standard YouTube License · Allow embedding: on
+Chapters: automatic from the description timestamps (first at 0:00, all ≥ 10 s)
+Thumbnails: thumbnail_A.png and thumbnail_B.png for "Test & compare"
+Cards (the narration points to them): see cards below
+End screen: link the next video in the last 20 s · Comments: on · pin pinned_comment.txt
+Video length: 20:15 (1215.4 s)
+
+Cards:
+1:13  card → The Confusion Matrix Explained
+2:05  card → Bayes' Theorem Explained Simply
+11:09  card → The Confusion Matrix Explained
+18:01  card → Bayes' Theorem Explained Simply

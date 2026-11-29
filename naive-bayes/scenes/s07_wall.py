@@ -30,7 +30,6 @@ class S07Wall(Base):
     CHAPTER = "Two Words and a Wall"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s069 two words ──
         self.at("s069", 0.0)
         em = email_card([["You're", "a", "winner!", "Claim", "your", "free", "gift"]], sender="unknown", size=30).move_to(UP * 2.1)

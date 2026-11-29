@@ -14,7 +14,6 @@ class S08Naive(Base):
     CHAPTER = "The Naive Assumption"
 
     def construct(self):
-        self.idle(auto_idle(self))
         # ── s080 pretend words have nothing to do with each other ──
         self.at("s080", 0.0)
         ps = card(5.6, 3.6, SPAM).move_to(LEFT * 3.3 + DOWN * 0.2)

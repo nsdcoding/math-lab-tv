@@ -19,10 +19,9 @@ SA = pathlib.Path("/tmp/sa.json")
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 # Spelling fixes for words the voice mispronounces (spoken form only; subtitles keep the original).
-SPOKEN_FIXES = {}
+SPOKEN_FIXES = {"Bayes": "Bays"}   # "Bayes" was heard as "bass"/"base" in earlier videos
 # Per-segment spoken spellings: {segment id: [(written, spoken), ...]}
 SPOKEN_FIXES_BY_ID = {
-    "s108": [("with Bayes.", "with Bays.")],   # heard as "bass" at the end of the sentence
 }
 
 

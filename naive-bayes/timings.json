@@ -1,0 +1,1426 @@
+{
+ "total": 1215.43,
+ "segments": [
+  {
+   "id": "s001",
+   "chapter": "The Email That Vanished",
+   "start": 0.6,
+   "end": 3.98,
+   "text": "Monday morning. Your boss sends the whole team a short email."
+  },
+  {
+   "id": "s002",
+   "chapter": "The Email That Vanished",
+   "start": 4.33,
+   "end": 7.42,
+   "text": "Urgent. Free lunch at the team meeting. Twelve o'clock."
+  },
+  {
+   "id": "s003",
+   "chapter": "The Email That Vanished",
+   "start": 8.02,
+   "end": 10.35,
+   "text": "Everyone shows up. Except you."
+  },
+  {
+   "id": "s004",
+   "chapter": "The Email That Vanished",
+   "start": 10.7,
+   "end": 14.98,
+   "text": "Because that email never reached your inbox. It went straight to your spam folder."
+  },
+  {
+   "id": "s005",
+   "chapter": "The Email That Vanished",
+   "start": 15.78,
+   "end": 19.38,
+   "text": "Nobody wrote a rule that said: block emails from your boss."
+  },
+  {
+   "id": "s006",
+   "chapter": "The Email That Vanished",
+   "start": 19.73,
+   "end": 27.32,
+   "text": "The filter decided on its own. It looked at the words, did a little arithmetic, and came out at about fifty-six percent spam."
+  },
+  {
+   "id": "s007",
+   "chapter": "The Email That Vanished",
+   "start": 28.32,
+   "end": 34.07,
+   "text": "Fifty-six percent. Barely over half. But over half is enough to send it to the spam folder."
+  },
+  {
+   "id": "s008",
+   "chapter": "The Email That Vanished",
+   "start": 34.42,
+   "end": 39.94,
+   "text": "Today, we're going to do that arithmetic ourselves, step by step, with real counts."
+  },
+  {
+   "id": "s009",
+   "chapter": "The Email That Vanished",
+   "start": 40.29,
+   "end": 43.85,
+   "text": "We'll see exactly why the filter got it wrong, and how to fix it."
+  },
+  {
+   "id": "s010",
+   "chapter": "The Email That Vanished",
+   "start": 44.2,
+   "end": 51.34,
+   "text": "It's one of the methods that made early spam filters really work, and it's still one of the fastest tools in machine learning."
+  },
+  {
+   "id": "s011",
+   "chapter": "The Email That Vanished",
+   "start": 51.69,
+   "end": 52.87,
+   "text": "It's called Naive Bayes."
+  },
+  {
+   "id": "s012",
+   "chapter": "Welcome",
+   "start": 53.87,
+   "end": 58.02,
+   "text": "Welcome to Math Lab TV. Where math is something you can see."
+  },
+  {
+   "id": "s013",
+   "chapter": "Welcome",
+   "start": 58.72,
+   "end": 63.46,
+   "text": "Today you will learn how every word in an email becomes a piece of evidence."
+  },
+  {
+   "id": "s014",
+   "chapter": "Welcome",
+   "start": 63.81,
+   "end": 68.5,
+   "text": "You will see the one naive assumption that makes it all work, and why it's wrong."
+  },
+  {
+   "id": "s015",
+   "chapter": "Welcome",
+   "start": 68.85,
+   "end": 72.43,
+   "text": "And you will classify a real email yourself, all the way to the answer."
+  },
+  {
+   "id": "s016",
+   "chapter": "Words Are Evidence",
+   "start": 73.03,
+   "end": 76.53,
+   "text": "At the end of our confusion matrix video, I left you with a puzzle."
+  },
+  {
+   "id": "s017",
+   "chapter": "Words Are Evidence",
+   "start": 76.88,
+   "end": 82.72,
+   "text": "We had a spam filter that was right about ninety-six times out of a hundred. That video is in the card at the top."
+  },
+  {
+   "id": "s018",
+   "chapter": "Words Are Evidence",
+   "start": 83.07,
+   "end": 87.47,
+   "text": "But how does a filter decide, in the first place, that an email is spam?"
+  },
+  {
+   "id": "s019",
+   "chapter": "Words Are Evidence",
+   "start": 88.07,
+   "end": 92.72,
+   "text": "Think about how you decide. You glance at the email, and certain words jump out at you."
+  },
+  {
+   "id": "s020",
+   "chapter": "Words Are Evidence",
+   "start": 93.07,
+   "end": 96.41,
+   "text": "Free. Winner. Claim your prize. Click here."
+  },
+  {
+   "id": "s021",
+   "chapter": "Words Are Evidence",
+   "start": 96.76,
+   "end": 102.84,
+   "text": "None of those words proves anything. Your friend can write free. Your bank can write urgent."
+  },
+  {
+   "id": "s022",
+   "chapter": "Words Are Evidence",
+   "start": 103.19,
+   "end": 108.71,
+   "text": "But each word shifts your suspicion a little. Some push toward spam. Some push away from it."
+  },
+  {
+   "id": "s023",
+   "chapter": "Words Are Evidence",
+   "start": 109.06,
+   "end": 113.68,
+   "text": "That is the whole idea. Every word is a clue. A piece of evidence."
+  },
+  {
+   "id": "s024",
+   "chapter": "Words Are Evidence",
+   "start": 114.48,
+   "end": 119.63,
+   "text": "And there is one more thing you know before you read a single word: how much spam you usually get."
+  },
+  {
+   "id": "s025",
+   "chapter": "Words Are Evidence",
+   "start": 119.98,
+   "end": 125.6,
+   "text": "If almost nothing in your inbox is spam, even a suspicious word shouldn't convince you too quickly."
+  },
+  {
+   "id": "s026",
+   "chapter": "Words Are Evidence",
+   "start": 125.95,
+   "end": 134.81,
+   "text": "In our Bayes video, a positive test for a rare condition meant only about a one in twelve chance, because the condition was so rare. The same idea applies here."
+  },
+  {
+   "id": "s027",
+   "chapter": "Words Are Evidence",
+   "start": 135.16,
+   "end": 140.16,
+   "text": "That starting belief has a name. The prior. What you believe before you look at the evidence."
+  },
+  {
+   "id": "s028",
+   "chapter": "Words Are Evidence",
+   "start": 141.16,
+   "end": 147.87,
+   "text": "So a spam filter has two jobs. Start from the prior. Then let every word push the needle, one word at a time."
+  },
+  {
+   "id": "s029",
+   "chapter": "The Training Inbox",
+   "start": 148.47,
+   "end": 151.91,
+   "text": "To learn which words are clues, a filter needs examples."
+  },
+  {
+   "id": "s030",
+   "chapter": "The Training Inbox",
+   "start": 152.26,
+   "end": 158.02,
+   "text": "So imagine we collect one thousand old emails, and a person labels each one: spam, or real."
+  },
+  {
+   "id": "s031",
+   "chapter": "The Training Inbox",
+   "start": 158.37,
+   "end": 161.67,
+   "text": "Three hundred of them are spam. Seven hundred are real."
+  },
+  {
+   "id": "s032",
+   "chapter": "The Training Inbox",
+   "start": 162.02,
+   "end": 168.75,
+   "text": "That's the same mix as the spam filter in our confusion matrix video. Three spam emails in every ten."
+  },
+  {
+   "id": "s033",
+   "chapter": "The Training Inbox",
+   "start": 169.1,
+   "end": 175.84,
+   "text": "That gives us our prior. Before reading a single word, the chance that an email is spam is three in ten. Thirty percent."
+  },
+  {
+   "id": "s034",
+   "chapter": "The Training Inbox",
+   "start": 176.64,
+   "end": 185.26,
+   "text": "Now, to keep this clear, our filter will watch just four words. Real filters watch thousands, but the arithmetic is exactly the same."
+  },
+  {
+   "id": "s035",
+   "chapter": "The Training Inbox",
+   "start": 185.61,
+   "end": 189.35,
+   "text": "For each word, we count how many emails in each pile contain it."
+  },
+  {
+   "id": "s036",
+   "chapter": "The Training Inbox",
+   "start": 189.7,
+   "end": 197.06,
+   "text": "Free shows up in one hundred and fifty of the three hundred spam emails. That's half of them."
+  },
+  {
+   "id": "s037",
+   "chapter": "The Training Inbox",
+   "start": 197.41,
+   "end": 202.34,
+   "text": "And in only thirty-five of the seven hundred real ones. That's one in twenty."
+  },
+  {
+   "id": "s038",
+   "chapter": "The Training Inbox",
+   "start": 202.69,
+   "end": 209.41,
+   "text": "Winner. Sixty of the spam emails, that's one in five. And just seven real emails, one in a hundred."
+  },
+  {
+   "id": "s039",
+   "chapter": "The Training Inbox",
+   "start": 209.76,
+   "end": 215.82,
+   "text": "Urgent. Ninety spam emails, three in ten. And seventy real ones, one in ten."
+  },
+  {
+   "id": "s040",
+   "chapter": "The Training Inbox",
+   "start": 216.17,
+   "end": 223.75,
+   "text": "And meeting. Only six spam emails, one in fifty. But one hundred and forty real ones. One in five."
+  },
+  {
+   "id": "s041",
+   "chapter": "The Training Inbox",
+   "start": 224.55,
+   "end": 233.76,
+   "text": "These fractions have a name too. They're called likelihoods. How likely is this word, if the email is spam? And how likely, if it's real?"
+  },
+  {
+   "id": "s042",
+   "chapter": "The Training Inbox",
+   "start": 234.76,
+   "end": 241.99,
+   "text": "That little vertical bar is read as given. So this reads: the chance of seeing free, given that the email is spam."
+  },
+  {
+   "id": "s043",
+   "chapter": "The Training Inbox",
+   "start": 242.34,
+   "end": 249.9,
+   "text": "Watch out for one thing here. Free is in half the spam. That does not mean half the emails with free are spam. Those are different questions."
+  },
+  {
+   "id": "s044",
+   "chapter": "The Training Inbox",
+   "start": 251.1,
+   "end": 256.31,
+   "text": "The second one is the question we actually care about. And to answer it, we need Bayes."
+  },
+  {
+   "id": "s045",
+   "chapter": "One Word: Free",
+   "start": 256.66,
+   "end": 262.07,
+   "text": "Let's start small. An email arrives, and the only word our filter recognises is: free."
+  },
+  {
+   "id": "s046",
+   "chapter": "One Word: Free",
+   "start": 262.42,
+   "end": 266.77,
+   "text": "We could reach for the Bayes formula, but there's an easier way. We just count."
+  },
+  {
+   "id": "s047",
+   "chapter": "One Word: Free",
+   "start": 267.12,
+   "end": 270.88,
+   "text": "Go back to our thousand emails. Which of them contain the word free?"
+  },
+  {
+   "id": "s048",
+   "chapter": "One Word: Free",
+   "start": 271.23,
+   "end": 273.4,
+   "text": "From the spam pile, one hundred and fifty."
+  },
+  {
+   "id": "s049",
+   "chapter": "One Word: Free",
+   "start": 273.75,
+   "end": 275.4,
+   "text": "From the real pile, thirty-five."
+  },
+  {
+   "id": "s050",
+   "chapter": "One Word: Free",
+   "start": 275.75,
+   "end": 281.08,
+   "text": "So, one hundred and eighty-five emails contain free. One hundred and fifty of them are spam."
+  },
+  {
+   "id": "s051",
+   "chapter": "One Word: Free",
+   "start": 281.43,
+   "end": 286.28,
+   "text": "One hundred and fifty out of one hundred and eighty-five. That's about eighty-one percent."
+  },
+  {
+   "id": "s052",
+   "chapter": "One Word: Free",
+   "start": 287.48,
+   "end": 291.25,
+   "text": "One word moved us from thirty percent all the way to eighty-one."
+  },
+  {
+   "id": "s053",
+   "chapter": "One Word: Free",
+   "start": 291.6,
+   "end": 303.35,
+   "text": "This is exactly what we did in our Bayes video. Nine people who were really sick, against ninety-nine false alarms. Here, one hundred and fifty spam emails against thirty-five real ones."
+  },
+  {
+   "id": "s054",
+   "chapter": "One Word: Free",
+   "start": 304.15,
+   "end": 307.9,
+   "text": "Now let's look at that same step in a way that will scale to many words."
+  },
+  {
+   "id": "s055",
+   "chapter": "Each Word Moves the Needle",
+   "start": 308.25,
+   "end": 312.87,
+   "text": "Instead of a percentage, let's keep score as odds. Spam against real."
+  },
+  {
+   "id": "s056",
+   "chapter": "Each Word Moves the Needle",
+   "start": 313.22,
+   "end": 319.19,
+   "text": "Before any words, the odds are three hundred to seven hundred. Or simply: three to seven."
+  },
+  {
+   "id": "s057",
+   "chapter": "Each Word Moves the Needle",
+   "start": 319.54,
+   "end": 323.57,
+   "text": "Now, how much more common is free in spam than in real email?"
+  },
+  {
+   "id": "s058",
+   "chapter": "Each Word Moves the Needle",
+   "start": 323.92,
+   "end": 328.15,
+   "text": "Half, versus one in twenty. That's ten times more common in spam."
+  },
+  {
+   "id": "s059",
+   "chapter": "Each Word Moves the Needle",
+   "start": 328.95,
+   "end": 333.56,
+   "text": "This number is the strength of the clue. It's called the likelihood ratio."
+  },
+  {
+   "id": "s060",
+   "chapter": "Each Word Moves the Needle",
+   "start": 333.91,
+   "end": 339.17,
+   "text": "And here is the rule. To update the odds, multiply them by the strength of the clue."
+  },
+  {
+   "id": "s061",
+   "chapter": "Each Word Moves the Needle",
+   "start": 339.97,
+   "end": 343.04,
+   "text": "Three to seven, times ten, is thirty to seven."
+  },
+  {
+   "id": "s062",
+   "chapter": "Each Word Moves the Needle",
+   "start": 343.39,
+   "end": 348.46,
+   "text": "And thirty out of thirty-seven is, again, about eighty-one percent. The same answer we got by counting."
+  },
+  {
+   "id": "s063",
+   "chapter": "Each Word Moves the Needle",
+   "start": 349.46,
+   "end": 357.05,
+   "text": "A clue strength above one pushes toward spam. Below one pushes toward real. Exactly one changes nothing."
+  },
+  {
+   "id": "s064",
+   "chapter": "Each Word Moves the Needle",
+   "start": 357.4,
+   "end": 359.83,
+   "text": "So let's give each of our four words its strength."
+  },
+  {
+   "id": "s065",
+   "chapter": "Each Word Moves the Needle",
+   "start": 360.18,
+   "end": 365.29,
+   "text": "The word free gets ten. Winner, one fifth against one hundredth. That's twenty."
+  },
+  {
+   "id": "s066",
+   "chapter": "Each Word Moves the Needle",
+   "start": 365.64,
+   "end": 369.27,
+   "text": "Urgent, three in ten against one in ten. That's three."
+  },
+  {
+   "id": "s067",
+   "chapter": "Each Word Moves the Needle",
+   "start": 369.62,
+   "end": 377.43,
+   "text": "And meeting, one in fifty against one in five. That's one tenth. Meeting pushes away from spam, ten times over."
+  },
+  {
+   "id": "s068",
+   "chapter": "Each Word Moves the Needle",
+   "start": 378.43,
+   "end": 386.43,
+   "text": "So now every word is a little lever. Winner pushes hard toward spam. Meeting pushes just as hard back toward real."
+  },
+  {
+   "id": "s069",
+   "chapter": "Two Words and a Wall",
+   "start": 386.78,
+   "end": 390.72,
+   "text": "But real emails have more than one word. So what do we do with two?"
+  },
+  {
+   "id": "s070",
+   "chapter": "Two Words and a Wall",
+   "start": 391.07,
+   "end": 396.29,
+   "text": "The honest answer would be: count again. Find the emails that contain both free and winner."
+  },
+  {
+   "id": "s071",
+   "chapter": "Two Words and a Wall",
+   "start": 396.64,
+   "end": 401.99,
+   "text": "In our training inbox, fifty-four spam emails contain both. And just two real ones."
+  },
+  {
+   "id": "s072",
+   "chapter": "Two Words and a Wall",
+   "start": 402.34,
+   "end": 405.86,
+   "text": "Fifty-four out of fifty-six. About ninety-six percent spam."
+  },
+  {
+   "id": "s073",
+   "chapter": "Two Words and a Wall",
+   "start": 406.46,
+   "end": 412.76,
+   "text": "That worked. But look how small the numbers got. Two real emails. That's barely anything to go on."
+  },
+  {
+   "id": "s074",
+   "chapter": "Two Words and a Wall",
+   "start": 413.11,
+   "end": 418.72,
+   "text": "Now try three words. Our boss's email: urgent, free, and meeting, all together."
+  },
+  {
+   "id": "s075",
+   "chapter": "Two Words and a Wall",
+   "start": 419.07,
+   "end": 425.54,
+   "text": "Out of our thousand emails, exactly one spam email contains all three. And exactly one real email."
+  },
+  {
+   "id": "s076",
+   "chapter": "Two Words and a Wall",
+   "start": 425.89,
+   "end": 431.61,
+   "text": "One against one. Fifty-fifty. But you would never trust a decision built on two emails."
+  },
+  {
+   "id": "s077",
+   "chapter": "Two Words and a Wall",
+   "start": 432.41,
+   "end": 437.31,
+   "text": "And a real email doesn't have three words. It has fifty, or two hundred."
+  },
+  {
+   "id": "s078",
+   "chapter": "Two Words and a Wall",
+   "start": 437.66,
+   "end": 445.3,
+   "text": "Almost no email in your training pile will match that exact combination. The count is zero, nearly every time."
+  },
+  {
+   "id": "s079",
+   "chapter": "Two Words and a Wall",
+   "start": 446.5,
+   "end": 449.21,
+   "text": "To get past this wall, we need a shortcut."
+  },
+  {
+   "id": "s080",
+   "chapter": "The Naive Assumption",
+   "start": 449.56,
+   "end": 455.14,
+   "text": "Here's the shortcut. We pretend that, inside each pile, the words have nothing to do with each other."
+  },
+  {
+   "id": "s081",
+   "chapter": "The Naive Assumption",
+   "start": 455.49,
+   "end": 461.52,
+   "text": "In other words, knowing that a spam email says free tells you nothing about whether it also says winner."
+  },
+  {
+   "id": "s082",
+   "chapter": "The Naive Assumption",
+   "start": 461.87,
+   "end": 468.48,
+   "text": "This is called independence. Like two coin flips. The first flip tells you nothing about the second."
+  },
+  {
+   "id": "s083",
+   "chapter": "The Naive Assumption",
+   "start": 468.83,
+   "end": 472.29,
+   "text": "And when things are independent, you can multiply their chances."
+  },
+  {
+   "id": "s084",
+   "chapter": "The Naive Assumption",
+   "start": 473.09,
+   "end": 480.02,
+   "text": "So instead of counting emails with every word combination, we only need each word's count on its own, and we multiply."
+  },
+  {
+   "id": "s085",
+   "chapter": "The Naive Assumption",
+   "start": 480.37,
+   "end": 483.92,
+   "text": "That's the whole trick. And it's also why the method is called naive."
+  },
+  {
+   "id": "s086",
+   "chapter": "The Naive Assumption",
+   "start": 484.92,
+   "end": 485.92,
+   "text": "Because it's not true."
+  },
+  {
+   "id": "s087",
+   "chapter": "The Naive Assumption",
+   "start": 486.72,
+   "end": 495.43,
+   "text": "Spam emails that say free very often say winner too. Real emails that say meeting very often say tomorrow, or agenda."
+  },
+  {
+   "id": "s088",
+   "chapter": "The Naive Assumption",
+   "start": 495.78,
+   "end": 501.24,
+   "text": "Words travel in groups. Everyone knows it. Naive Bayes ignores it on purpose."
+  },
+  {
+   "id": "s089",
+   "chapter": "The Naive Assumption",
+   "start": 502.24,
+   "end": 507.02,
+   "text": "Hold on to that, because later we'll see what this costs us, and why the method works anyway."
+  },
+  {
+   "id": "s090",
+   "chapter": "The Naive Assumption",
+   "start": 507.37,
+   "end": 510.35,
+   "text": "Put the two ideas together, and you get the full rule."
+  },
+  {
+   "id": "s091",
+   "chapter": "The Naive Assumption",
+   "start": 510.7,
+   "end": 515.96,
+   "text": "Spam score: the prior for spam, times each word's likelihood in spam."
+  },
+  {
+   "id": "s092",
+   "chapter": "The Naive Assumption",
+   "start": 516.31,
+   "end": 520.94,
+   "text": "Real score: the prior for real, times each word's likelihood in real email."
+  },
+  {
+   "id": "s093",
+   "chapter": "The Naive Assumption",
+   "start": 521.29,
+   "end": 528.98,
+   "text": "Then compare the two. Whichever score is bigger wins. And the chance of spam is the spam score, divided by both scores added together."
+  },
+  {
+   "id": "s094",
+   "chapter": "Classifying the Boss's Email",
+   "start": 530.18,
+   "end": 533.47,
+   "text": "Now let's run the boss's email through this, all the way."
+  },
+  {
+   "id": "s095",
+   "chapter": "Classifying the Boss's Email",
+   "start": 533.82,
+   "end": 542.96,
+   "text": "The filter only knows our four words. Lunch, team, and twelve o'clock are just ignored. So the evidence is: urgent, free, and meeting."
+  },
+  {
+   "id": "s096",
+   "chapter": "Classifying the Boss's Email",
+   "start": 543.31,
+   "end": 549.84,
+   "text": "To make the numbers easy to see, let's imagine ten thousand emails arriving with the same three in ten spam mix."
+  },
+  {
+   "id": "s097",
+   "chapter": "Classifying the Boss's Email",
+   "start": 550.19,
+   "end": 553.34,
+   "text": "That's three thousand spam, and seven thousand real."
+  },
+  {
+   "id": "s098",
+   "chapter": "Classifying the Boss's Email",
+   "start": 553.94,
+   "end": 555.58,
+   "text": "First word. Urgent."
+  },
+  {
+   "id": "s099",
+   "chapter": "Classifying the Boss's Email",
+   "start": 555.93,
+   "end": 560.85,
+   "text": "Three in ten spam emails say urgent. Three in ten of three thousand is nine hundred."
+  },
+  {
+   "id": "s100",
+   "chapter": "Classifying the Boss's Email",
+   "start": 561.2,
+   "end": 566.59,
+   "text": "One in ten real emails say urgent. One in ten of seven thousand is seven hundred."
+  },
+  {
+   "id": "s101",
+   "chapter": "Classifying the Boss's Email",
+   "start": 566.94,
+   "end": 572.5,
+   "text": "Nine hundred against seven hundred. The needle has crossed the middle, just, toward spam."
+  },
+  {
+   "id": "s102",
+   "chapter": "Classifying the Boss's Email",
+   "start": 573.3,
+   "end": 575.06,
+   "text": "Second word. Free."
+  },
+  {
+   "id": "s103",
+   "chapter": "Classifying the Boss's Email",
+   "start": 575.41,
+   "end": 580.49,
+   "text": "Half of all spam emails say free. Half of nine hundred is four hundred and fifty."
+  },
+  {
+   "id": "s104",
+   "chapter": "Classifying the Boss's Email",
+   "start": 580.84,
+   "end": 586.47,
+   "text": "One in twenty real emails says free. One twentieth of seven hundred is thirty-five."
+  },
+  {
+   "id": "s105",
+   "chapter": "Classifying the Boss's Email",
+   "start": 586.82,
+   "end": 592.83,
+   "text": "Four hundred and fifty against thirty-five. Now it looks very much like spam. About ninety-three percent."
+  },
+  {
+   "id": "s106",
+   "chapter": "Classifying the Boss's Email",
+   "start": 593.83,
+   "end": 595.32,
+   "text": "Third word. Meeting."
+  },
+  {
+   "id": "s107",
+   "chapter": "Classifying the Boss's Email",
+   "start": 595.67,
+   "end": 601.58,
+   "text": "Only one in fifty spam emails mentions a meeting. One fiftieth of four hundred and fifty is nine."
+  },
+  {
+   "id": "s108",
+   "chapter": "Classifying the Boss's Email",
+   "start": 601.93,
+   "end": 606.84,
+   "text": "But one in five real emails does. One fifth of thirty-five is seven."
+  },
+  {
+   "id": "s109",
+   "chapter": "Classifying the Boss's Email",
+   "start": 607.19,
+   "end": 608.27,
+   "text": "Nine against seven."
+  },
+  {
+   "id": "s110",
+   "chapter": "Classifying the Boss's Email",
+   "start": 609.27,
+   "end": 616.44,
+   "text": "So out of every ten thousand emails, the filter expects about nine spam emails and seven real emails that look like this one."
+  },
+  {
+   "id": "s111",
+   "chapter": "Classifying the Boss's Email",
+   "start": 616.79,
+   "end": 620.3,
+   "text": "Nine out of sixteen. That's fifty-six and a quarter percent spam."
+  },
+  {
+   "id": "s112",
+   "chapter": "Classifying the Boss's Email",
+   "start": 621.8,
+   "end": 627.33,
+   "text": "There's the number from the start of the video. Fifty-six percent. Now you've seen exactly where it comes from."
+  },
+  {
+   "id": "s113",
+   "chapter": "Classifying the Boss's Email",
+   "start": 627.68,
+   "end": 635.16,
+   "text": "We can trace the same walk with odds. Start at three to seven. Urgent multiplies by three: nine to seven."
+  },
+  {
+   "id": "s114",
+   "chapter": "Classifying the Boss's Email",
+   "start": 635.51,
+   "end": 643.28,
+   "text": "The word free multiplies by ten: ninety to seven. The word meeting divides by ten: back to nine to seven."
+  },
+  {
+   "id": "s115",
+   "chapter": "Classifying the Boss's Email",
+   "start": 643.63,
+   "end": 648.93,
+   "text": "Same answer, two ways. The order of the words doesn't matter. Multiplication doesn't care about order."
+  },
+  {
+   "id": "s116",
+   "chapter": "Classifying the Boss's Email",
+   "start": 649.93,
+   "end": 657.69,
+   "text": "Look at what happened. Free and meeting cancelled each other out completely. The email was left with just urgent, and the prior."
+  },
+  {
+   "id": "s117",
+   "chapter": "Where to Draw the Line",
+   "start": 658.89,
+   "end": 661.54,
+   "text": "Fifty-six percent. So, spam or not spam?"
+  },
+  {
+   "id": "s118",
+   "chapter": "Where to Draw the Line",
+   "start": 661.89,
+   "end": 667.17,
+   "text": "Our filter used the simplest rule. Over fifty percent goes to the spam folder."
+  },
+  {
+   "id": "s119",
+   "chapter": "Where to Draw the Line",
+   "start": 667.52,
+   "end": 668.84,
+   "text": "That's how you missed lunch."
+  },
+  {
+   "id": "s120",
+   "chapter": "Where to Draw the Line",
+   "start": 669.64,
+   "end": 677.84,
+   "text": "But fifty percent isn't a law of nature. It's a choice. And in our confusion matrix video, we saw which mistake hurts more for a spam filter."
+  },
+  {
+   "id": "s121",
+   "chapter": "Where to Draw the Line",
+   "start": 678.19,
+   "end": 681.6,
+   "text": "A spam email in your inbox is a small annoyance. You delete it."
+  },
+  {
+   "id": "s122",
+   "chapter": "Where to Draw the Line",
+   "start": 681.95,
+   "end": 687.61,
+   "text": "A real email in your spam folder might be a job offer, a bill, or your boss telling you about lunch."
+  },
+  {
+   "id": "s123",
+   "chapter": "Where to Draw the Line",
+   "start": 687.96,
+   "end": 693.29,
+   "text": "So most filters raise the bar. Say, only send it to spam if the filter is at least ninety percent sure."
+  },
+  {
+   "id": "s124",
+   "chapter": "Where to Draw the Line",
+   "start": 694.09,
+   "end": 696.82,
+   "text": "In odds, ninety percent means nine to one."
+  },
+  {
+   "id": "s125",
+   "chapter": "Where to Draw the Line",
+   "start": 697.17,
+   "end": 702.98,
+   "text": "Our boss's email is at nine to seven. Nowhere near nine to one. It stays in the inbox."
+  },
+  {
+   "id": "s126",
+   "chapter": "Where to Draw the Line",
+   "start": 703.98,
+   "end": 707.9,
+   "text": "Now compare an email that says: free, winner, urgent."
+  },
+  {
+   "id": "s127",
+   "chapter": "Where to Draw the Line",
+   "start": 708.25,
+   "end": 715.19,
+   "text": "Three to seven, times ten, times twenty, times three. That's eighteen hundred to seven."
+  },
+  {
+   "id": "s128",
+   "chapter": "Where to Draw the Line",
+   "start": 715.54,
+   "end": 719.93,
+   "text": "About ninety-nine point six percent. Way over the bar. Spam folder."
+  },
+  {
+   "id": "s129",
+   "chapter": "Where to Draw the Line",
+   "start": 720.93,
+   "end": 728.03,
+   "text": "Same arithmetic, same filter. One email stays, one goes. The only thing we changed was where we drew the line."
+  },
+  {
+   "id": "s130",
+   "chapter": "Why Computers Add Instead",
+   "start": 729.03,
+   "end": 731.0,
+   "text": "There's a practical problem we've been hiding."
+  },
+  {
+   "id": "s131",
+   "chapter": "Why Computers Add Instead",
+   "start": 731.35,
+   "end": 735.76,
+   "text": "Our email had three words. A real one might have two hundred."
+  },
+  {
+   "id": "s132",
+   "chapter": "Why Computers Add Instead",
+   "start": 736.11,
+   "end": 740.97,
+   "text": "Most words are rare, so each likelihood is small. Say one in a hundred."
+  },
+  {
+   "id": "s133",
+   "chapter": "Why Computers Add Instead",
+   "start": 741.32,
+   "end": 747.66,
+   "text": "Multiply two hundred of those together, and you get a number with about four hundred zeros after the decimal point."
+  },
+  {
+   "id": "s134",
+   "chapter": "Why Computers Add Instead",
+   "start": 748.01,
+   "end": 754.72,
+   "text": "A typical computer can't store a number that small. Below about three hundred zeros, it simply rounds to zero."
+  },
+  {
+   "id": "s135",
+   "chapter": "Why Computers Add Instead",
+   "start": 755.52,
+   "end": 758.98,
+   "text": "So both scores become zero, and zero against zero tells you nothing."
+  },
+  {
+   "id": "s136",
+   "chapter": "Why Computers Add Instead",
+   "start": 759.98,
+   "end": 762.4,
+   "text": "The fix is an old trick. Logarithms."
+  },
+  {
+   "id": "s137",
+   "chapter": "Why Computers Add Instead",
+   "start": 762.75,
+   "end": 768.23,
+   "text": "A logarithm turns multiplying into adding. Instead of multiplying clue strengths, we add up points."
+  },
+  {
+   "id": "s138",
+   "chapter": "Why Computers Add Instead",
+   "start": 768.58,
+   "end": 774.97,
+   "text": "Here's a simple way to think about it. Count how many times you multiply by ten, and call each ten, ten points."
+  },
+  {
+   "id": "s139",
+   "chapter": "Why Computers Add Instead",
+   "start": 775.32,
+   "end": 781.11,
+   "text": "So the word free, which multiplies the odds by ten, is worth plus ten points."
+  },
+  {
+   "id": "s140",
+   "chapter": "Why Computers Add Instead",
+   "start": 781.46,
+   "end": 785.67,
+   "text": "Meeting, which divides by ten, is worth minus ten points."
+  },
+  {
+   "id": "s141",
+   "chapter": "Why Computers Add Instead",
+   "start": 786.02,
+   "end": 792.29,
+   "text": "Winner, times twenty, is about plus thirteen. Urgent, times three, is about plus five."
+  },
+  {
+   "id": "s142",
+   "chapter": "Why Computers Add Instead",
+   "start": 792.64,
+   "end": 795.85,
+   "text": "And the prior, three to seven, starts us at about minus four."
+  },
+  {
+   "id": "s143",
+   "chapter": "Why Computers Add Instead",
+   "start": 796.65,
+   "end": 804.1,
+   "text": "Now the boss's email is just addition. Minus four, plus five, plus ten, minus ten. Plus one point."
+  },
+  {
+   "id": "s144",
+   "chapter": "Why Computers Add Instead",
+   "start": 805.1,
+   "end": 814.88,
+   "text": "Positive means it leans spam. Negative means it leans real. Our email is at plus one. Leaning spam, but only just. Same story as before."
+  },
+  {
+   "id": "s145",
+   "chapter": "Why Computers Add Instead",
+   "start": 815.23,
+   "end": 820.6,
+   "text": "And the ninety percent bar? Nine to one is a little under ten times, so about plus ten points."
+  },
+  {
+   "id": "s146",
+   "chapter": "Why Computers Add Instead",
+   "start": 820.95,
+   "end": 829.66,
+   "text": "The boss's email has one point. The free winner urgent email has twenty-four. Easy to compare, and no tiny numbers anywhere."
+  },
+  {
+   "id": "s147",
+   "chapter": "Why Computers Add Instead",
+   "start": 830.66,
+   "end": 838.63,
+   "text": "That's what real spam filters do. They add up points for every word. And the computer is never asked to store a number with four hundred zeros."
+  },
+  {
+   "id": "s148",
+   "chapter": "Why Computers Add Instead",
+   "start": 838.98,
+   "end": 847.4,
+   "text": "Computers usually use a slightly different kind of logarithm, but the idea is exactly the same. Multiplying becomes adding."
+  },
+  {
+   "id": "s149",
+   "chapter": "The Zero Problem",
+   "start": 848.0,
+   "end": 849.83,
+   "text": "One more trap, and it's a big one."
+  },
+  {
+   "id": "s150",
+   "chapter": "The Zero Problem",
+   "start": 850.18,
+   "end": 856.43,
+   "text": "Say the word lottery shows up in twelve spam emails in our training pile. And in zero real ones."
+  },
+  {
+   "id": "s151",
+   "chapter": "The Zero Problem",
+   "start": 856.78,
+   "end": 861.74,
+   "text": "Then your aunt writes to you: I didn't win the lottery, but I'm coming to visit."
+  },
+  {
+   "id": "s152",
+   "chapter": "The Zero Problem",
+   "start": 862.09,
+   "end": 866.08,
+   "text": "The real score gets multiplied by zero out of seven hundred. Zero."
+  },
+  {
+   "id": "s153",
+   "chapter": "The Zero Problem",
+   "start": 866.43,
+   "end": 873.56,
+   "text": "And once a score is zero, nothing can save it. No matter how many friendly words follow, zero times anything is still zero."
+  },
+  {
+   "id": "s154",
+   "chapter": "The Zero Problem",
+   "start": 873.91,
+   "end": 877.34,
+   "text": "One unseen word, and your aunt's email is one hundred percent spam."
+  },
+  {
+   "id": "s155",
+   "chapter": "The Zero Problem",
+   "start": 878.34,
+   "end": 882.78,
+   "text": "The fix is simple. Pretend you saw every word one extra time in each pile."
+  },
+  {
+   "id": "s156",
+   "chapter": "The Zero Problem",
+   "start": 883.13,
+   "end": 888.29,
+   "text": "Add one to every count, and two to every total, so the fractions stay fair."
+  },
+  {
+   "id": "s157",
+   "chapter": "The Zero Problem",
+   "start": 888.64,
+   "end": 896.4,
+   "text": "Now lottery is about thirty times more common in spam. A strong clue, about plus fifteen points. But not an automatic verdict."
+  },
+  {
+   "id": "s158",
+   "chapter": "The Zero Problem",
+   "start": 897.4,
+   "end": 906.11,
+   "text": "This trick is called add one smoothing, or Laplace smoothing. It's a rule of thumb, not a law, but almost every Naive Bayes filter uses some version of it."
+  },
+  {
+   "id": "s159",
+   "chapter": "Why It Works Anyway",
+   "start": 906.71,
+   "end": 908.88,
+   "text": "Now, back to the assumption we know is wrong."
+  },
+  {
+   "id": "s160",
+   "chapter": "Why It Works Anyway",
+   "start": 909.23,
+   "end": 914.84,
+   "text": "Remember free and winner? Let's compare what naive Bayes expects with what really happened."
+  },
+  {
+   "id": "s161",
+   "chapter": "Why It Works Anyway",
+   "start": 915.19,
+   "end": 923.01,
+   "text": "If the words were independent, the number of spam emails with both would be three hundred, times a half, times a fifth. Thirty."
+  },
+  {
+   "id": "s162",
+   "chapter": "Why It Works Anyway",
+   "start": 923.36,
+   "end": 930.0,
+   "text": "But we counted fifty-four. Almost twice as many. In spam, free and winner travel together."
+  },
+  {
+   "id": "s163",
+   "chapter": "Why It Works Anyway",
+   "start": 930.35,
+   "end": 939.15,
+   "text": "So naive Bayes counts the same clue twice. It treats free and winner like two separate witnesses, when really they're one witness repeating themselves."
+  },
+  {
+   "id": "s164",
+   "chapter": "Why It Works Anyway",
+   "start": 940.15,
+   "end": 950.04,
+   "text": "The result is overconfidence. For an email with both words, naive Bayes says almost ninety-nine percent spam. The real counts say about ninety-six."
+  },
+  {
+   "id": "s165",
+   "chapter": "Why It Works Anyway",
+   "start": 950.39,
+   "end": 954.78,
+   "text": "But here's the key. Both say spam. The decision is the same."
+  },
+  {
+   "id": "s166",
+   "chapter": "Why It Works Anyway",
+   "start": 955.98,
+   "end": 960.47,
+   "text": "A filter doesn't need the exact probability. It only needs to know which side wins."
+  },
+  {
+   "id": "s167",
+   "chapter": "Why It Works Anyway",
+   "start": 960.82,
+   "end": 971.67,
+   "text": "And when the clues are strong, double-counting usually pushes the needle further in the direction it was already going. The answer gets more extreme, but it often stays on the same side."
+  },
+  {
+   "id": "s168",
+   "chapter": "Why It Works Anyway",
+   "start": 972.47,
+   "end": 978.48,
+   "text": "That's not a guarantee. When an email is close to the line, the overconfidence can tip it the wrong way."
+  },
+  {
+   "id": "s169",
+   "chapter": "Why It Works Anyway",
+   "start": 978.83,
+   "end": 984.84,
+   "text": "But in practice, for sorting text, it works surprisingly well. And it has three big strengths."
+  },
+  {
+   "id": "s170",
+   "chapter": "Why It Works Anyway",
+   "start": 985.19,
+   "end": 990.85,
+   "text": "It's fast. Training is just counting. One pass through the emails, and you're done."
+  },
+  {
+   "id": "s171",
+   "chapter": "Why It Works Anyway",
+   "start": 991.2,
+   "end": 995.38,
+   "text": "It needs little data, because it only learns one count per word, per pile."
+  },
+  {
+   "id": "s172",
+   "chapter": "Why It Works Anyway",
+   "start": 995.73,
+   "end": 1002.3,
+   "text": "And it's easy to explain. You can point at every single word and say exactly how many points it added."
+  },
+  {
+   "id": "s173",
+   "chapter": "Why It Works Anyway",
+   "start": 1002.9,
+   "end": 1012.05,
+   "text": "So treat its output as a good guess at which side wins, not as an exact probability. A ninety-nine percent from naive Bayes is usually less sure than it sounds."
+  },
+  {
+   "id": "s174",
+   "chapter": "Where You'll Use It",
+   "start": 1013.05,
+   "end": 1015.25,
+   "text": "So where does this show up beyond your inbox?"
+  },
+  {
+   "id": "s175",
+   "chapter": "Where You'll Use It",
+   "start": 1015.6,
+   "end": 1025.11,
+   "text": "In machine learning, naive Bayes is the classic first model for text. Before you try anything fancy, you train this in seconds, and see how far simple counting gets you."
+  },
+  {
+   "id": "s176",
+   "chapter": "Where You'll Use It",
+   "start": 1025.46,
+   "end": 1029.51,
+   "text": "If a big, slow model can't beat it, that tells you something important."
+  },
+  {
+   "id": "s177",
+   "chapter": "Where You'll Use It",
+   "start": 1029.86,
+   "end": 1040.49,
+   "text": "In data science, it sorts piles of text that nobody has time to read. Customer reviews into happy or unhappy. Support tickets into billing, delivery, or bugs."
+  },
+  {
+   "id": "s178",
+   "chapter": "Where You'll Use It",
+   "start": 1040.84,
+   "end": 1049.44,
+   "text": "In finance, the same counting can tag news headlines as good or bad for a company, or sort bank transactions into categories from their descriptions."
+  },
+  {
+   "id": "s179",
+   "chapter": "Where You'll Use It",
+   "start": 1049.79,
+   "end": 1057.99,
+   "text": "In computer science, beyond spam filters, it's used to guess what language a piece of text is written in, and to route messages to the right place."
+  },
+  {
+   "id": "s180",
+   "chapter": "Where You'll Use It",
+   "start": 1058.34,
+   "end": 1065.03,
+   "text": "Every one of these is the same recipe. Count words in labelled examples, then let each word push the needle."
+  },
+  {
+   "id": "s181",
+   "chapter": "Common Mistakes",
+   "start": 1066.03,
+   "end": 1069.38,
+   "text": "Let's go through the most common mistakes people make with naive Bayes."
+  },
+  {
+   "id": "s182",
+   "chapter": "Common Mistakes",
+   "start": 1069.73,
+   "end": 1071.89,
+   "text": "Mistake one. Forgetting the prior."
+  },
+  {
+   "id": "s183",
+   "chapter": "Common Mistakes",
+   "start": 1072.24,
+   "end": 1080.83,
+   "text": "If you only look at the words, you're assuming spam and real email are equally common. They're not. Change the prior, and the answer changes."
+  },
+  {
+   "id": "s184",
+   "chapter": "Common Mistakes",
+   "start": 1081.63,
+   "end": 1090.12,
+   "text": "Same email, same words. Seventy-five percent instead of fifty-six. The prior matters, just like it did in our Bayes video."
+  },
+  {
+   "id": "s185",
+   "chapter": "Common Mistakes",
+   "start": 1090.47,
+   "end": 1093.68,
+   "text": "Mistake two. Mixing up the two directions."
+  },
+  {
+   "id": "s186",
+   "chapter": "Common Mistakes",
+   "start": 1094.03,
+   "end": 1102.51,
+   "text": "Free is in half of all spam. That is not the same as: half the emails with free are spam. In our inbox it was eighty-one percent."
+  },
+  {
+   "id": "s187",
+   "chapter": "Common Mistakes",
+   "start": 1103.31,
+   "end": 1106.08,
+   "text": "Mistake three. Trusting the percentage too much."
+  },
+  {
+   "id": "s188",
+   "chapter": "Common Mistakes",
+   "start": 1106.43,
+   "end": 1113.69,
+   "text": "Because of the naive assumption, the numbers come out overconfident. Use them to rank and to decide, not as exact odds."
+  },
+  {
+   "id": "s189",
+   "chapter": "Common Mistakes",
+   "start": 1114.04,
+   "end": 1116.56,
+   "text": "And a bonus mistake. Forgetting smoothing."
+  },
+  {
+   "id": "s190",
+   "chapter": "Common Mistakes",
+   "start": 1116.91,
+   "end": 1124.44,
+   "text": "One word that never appeared in training can force a score to zero, and decide the whole email on its own. Always add one."
+  },
+  {
+   "id": "s191",
+   "chapter": "The Recipe",
+   "start": 1125.44,
+   "end": 1127.2,
+   "text": "Here's the whole method on one card."
+  },
+  {
+   "id": "s192",
+   "chapter": "The Recipe",
+   "start": 1127.55,
+   "end": 1133.96,
+   "text": "Step one. Count your piles. How many examples are spam, and how many are real. That's your prior."
+  },
+  {
+   "id": "s193",
+   "chapter": "The Recipe",
+   "start": 1134.31,
+   "end": 1140.16,
+   "text": "Step two. Count each word in each pile, and add one so nothing is ever zero."
+  },
+  {
+   "id": "s194",
+   "chapter": "The Recipe",
+   "start": 1140.51,
+   "end": 1147.64,
+   "text": "Step three. Turn each word into a clue strength. How many times more common is it in spam than in real email?"
+  },
+  {
+   "id": "s195",
+   "chapter": "The Recipe",
+   "start": 1147.99,
+   "end": 1154.61,
+   "text": "Step four. Turn strengths into points, and add up the prior and every word in the email."
+  },
+  {
+   "id": "s196",
+   "chapter": "The Recipe",
+   "start": 1154.96,
+   "end": 1161.02,
+   "text": "Step five. Compare the total to your line, and choose that line by which mistake costs more."
+  },
+  {
+   "id": "s197",
+   "chapter": "The Recipe",
+   "start": 1162.02,
+   "end": 1169.89,
+   "text": "Every word is a small piece of evidence. On its own, it proves nothing. Added up, it tells you almost everything."
+  },
+  {
+   "id": "s198",
+   "chapter": "Subscribe",
+   "start": 1171.39,
+   "end": 1179.04,
+   "text": "Look around your world, and notice how often you judge something by a few words. A headline, a text message, a review."
+  },
+  {
+   "id": "s199",
+   "chapter": "Subscribe",
+   "start": 1179.64,
+   "end": 1185.47,
+   "text": "If this lesson made things clear for you, please subscribe to Math Lab TV, so we can keep building together."
+  },
+  {
+   "id": "s200",
+   "chapter": "Next Time",
+   "start": 1186.27,
+   "end": 1187.99,
+   "text": "But here's a puzzle for next time."
+  },
+  {
+   "id": "s201",
+   "chapter": "Next Time",
+   "start": 1188.34,
+   "end": 1201.4,
+   "text": "Naive Bayes counted free and winner as two separate clues, even though they travel together. What if, instead of counting each word alone, a model learned all the points together, so nothing gets counted twice?"
+  },
+  {
+   "id": "s202",
+   "chapter": "Next Time",
+   "start": 1201.75,
+   "end": 1209.77,
+   "text": "That model turns points into a probability with one beautiful S shaped curve. It's called logistic regression, and it's next."
+  },
+  {
+   "id": "s203",
+   "chapter": "Next Time",
+   "start": 1210.12,
+   "end": 1211.93,
+   "text": "I will see you in the next video."
+  }
+ ]
+}

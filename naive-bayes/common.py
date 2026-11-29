@@ -125,7 +125,7 @@ class Base(MovingCameraScene):
             self.play(anim, run_time=rt)
             w = t_global - self.now()
             if w > 2.0:   # rest between idle highlights so the screen never feels busy
-                self.wait(min(1.6, w - 0.5))
+                self.wait(min(0.6, w - 0.5))
                 w = t_global - self.now()
         if w > 1 / 30:
             self.wait(w)

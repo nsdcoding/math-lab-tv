@@ -175,7 +175,7 @@ seg(c, "A clue strength above one pushes toward spam. Below one pushes toward re
     "Number line of clue strengths: 1/10, 1, 3, 10, 20; left side blue 'pushes to real', right side orange 'pushes to spam'.")
 seg(c, "So let's give each of our four words its strength.",
     "Table of the four words returns, with a new column 'strength'.")
-seg(c, "Free, ten. Winner, one fifth against one hundredth. That's twenty.",
+seg(c, "The word free gets ten. Winner, one fifth against one hundredth. That's twenty.",
     "free ×10, winner ×20 fill in.")
 seg(c, "Urgent, three in ten against one in ten. That's three.",
     "urgent ×3.")
@@ -260,7 +260,7 @@ seg(c, "Nine hundred against seven hundred. The needle has crossed the middle, j
     "Meter at 56%; beam tilts slightly to spam.", 0.8)
 seg(c, "Second word. Free.",
     "FREE tile drops.")
-seg(c, "Half the spam says free. Half of nine hundred is four hundred and fifty.",
+seg(c, "Half of all spam emails say free. Half of nine hundred is four hundred and fifty.",
     "Spam tally 900 → 450; '× 1/2'.")
 seg(c, "One in twenty real emails says free. One twentieth of seven hundred is thirty-five.",
     "Real tally 700 → 35; '× 1/20'. A y-axis rescale (zoom) so both bars stay visible.")
@@ -282,7 +282,7 @@ seg(c, "There's the number from the start of the video. Fifty-six percent. Now y
     "Hook's meter image flashes back beside it; check mark.")
 seg(c, "We can trace the same walk with odds. Start at three to seven. Urgent multiplies by three: nine to seven.",
     "Odds track on a horizontal axis: 3:7 → ×3 → 9:7.")
-seg(c, "Free multiplies by ten: ninety to seven. Meeting divides by ten: back to nine to seven.",
+seg(c, "The word free multiplies by ten: ninety to seven. The word meeting divides by ten: back to nine to seven.",
     "90:7 → ×1/10 → 9:7. The needle path is drawn as a zig-zag line on the meter.")
 seg(c, "Same answer, two ways. The order of the words doesn't matter. Multiplication doesn't care about order.",
     "Tiles shuffle order: MEETING · URGENT · FREE → same 9:7.", 1.0)
@@ -338,7 +338,7 @@ seg(c, "A logarithm turns multiplying into adding. Instead of multiplying clue s
     "Rule chip: '× becomes +'. Arrows from factors to points.")
 seg(c, "Here's a simple way to think about it. Count how many times you multiply by ten, and call each ten, ten points.",
     "Ladder on a y-axis: ×10 = 10 points, ×100 = 20 points, ×1/10 = −10 points.")
-seg(c, "So free, which multiplies the odds by ten, is worth plus ten points.",
+seg(c, "So the word free, which multiplies the odds by ten, is worth plus ten points.",
     "free: ×10 → +10 points (orange bar up).")
 seg(c, "Meeting, which divides by ten, is worth minus ten points.",
     "meeting: ×1/10 → −10 points (blue bar down).")

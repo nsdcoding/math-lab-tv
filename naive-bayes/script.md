@@ -1,6 +1,6 @@
 # How Spam Filters Work: Naive Bayes Explained
 
-203 segments · 3241 words · est. 21.4 min (voice ≈165 wpm + 107 s pauses) · target 20–30 min
+203 segments · 3252 words · est. 21.5 min (voice ≈165 wpm + 107 s pauses) · target 20–30 min
 
 
 ## The Email That Vanished  ·  145 words, ~53 s
@@ -126,7 +126,7 @@
 - **s054** Now let's look at that same step in a way that will scale to many words.
   - *Visual:* Transition: the two blocks shrink into two tallies labelled 'spam' and 'real'.
 
-## Each Word Moves the Needle  ·  197 words, ~72 s
+## Each Word Moves the Needle  ·  200 words, ~73 s
 
 - **s055** Instead of a percentage, let's keep score as odds. Spam against real.
   - *Visual:* Two tally columns: 'spam' (orange) and 'real' (blue), on a shared y-axis 'weight'.
@@ -148,7 +148,7 @@
   - *Visual:* Number line of clue strengths: 1/10, 1, 3, 10, 20; left side blue 'pushes to real', right side orange 'pushes to spam'.
 - **s064** So let's give each of our four words its strength.
   - *Visual:* Table of the four words returns, with a new column 'strength'.
-- **s065** Free, ten. Winner, one fifth against one hundredth. That's twenty.
+- **s065** The word free gets ten. Winner, one fifth against one hundredth. That's twenty.
   - *Visual:* free ×10, winner ×20 fill in.
 - **s066** Urgent, three in ten against one in ten. That's three.
   - *Visual:* urgent ×3.
@@ -213,7 +213,7 @@
 - **s093** Then compare the two. Whichever score is bigger wins. And the chance of spam is the spam score, divided by both scores added together. ⏸1.2s
   - *Visual:* P(spam | words) = score(spam) / (score(spam) + score(real)), answer in violet.
 
-## Classifying the Boss's Email  ·  323 words, ~117 s
+## Classifying the Boss's Email  ·  329 words, ~120 s
 
 - **s094** Now let's run the boss's email through this, all the way.
   - *Visual:* Email card returns: 'URGENT: free lunch at the team meeting, 12:00'.
@@ -233,7 +233,7 @@
   - *Visual:* Meter at 56%; beam tilts slightly to spam.
 - **s102** Second word. Free.
   - *Visual:* FREE tile drops.
-- **s103** Half the spam says free. Half of nine hundred is four hundred and fifty.
+- **s103** Half of all spam emails say free. Half of nine hundred is four hundred and fifty.
   - *Visual:* Spam tally 900 → 450; '× 1/2'.
 - **s104** One in twenty real emails says free. One twentieth of seven hundred is thirty-five.
   - *Visual:* Real tally 700 → 35; '× 1/20'. A y-axis rescale (zoom) so both bars stay visible.
@@ -255,7 +255,7 @@
   - *Visual:* Hook's meter image flashes back beside it; check mark.
 - **s113** We can trace the same walk with odds. Start at three to seven. Urgent multiplies by three: nine to seven.
   - *Visual:* Odds track on a horizontal axis: 3:7 → ×3 → 9:7.
-- **s114** Free multiplies by ten: ninety to seven. Meeting divides by ten: back to nine to seven.
+- **s114** The word free multiplies by ten: ninety to seven. The word meeting divides by ten: back to nine to seven.
   - *Visual:* 90:7 → ×1/10 → 9:7. The needle path is drawn as a zig-zag line on the meter.
 - **s115** Same answer, two ways. The order of the words doesn't matter. Multiplication doesn't care about order. ⏸1.0s
   - *Visual:* Tiles shuffle order: MEETING · URGENT · FREE → same 9:7.
@@ -291,7 +291,7 @@
 - **s129** Same arithmetic, same filter. One email stays, one goes. The only thing we changed was where we drew the line. ⏸1.0s
   - *Visual:* Two emails side by side with their meters: 56% (inbox) and 99.6% (spam), cut-off at 90%.
 
-## Why Computers Add Instead  ·  306 words, ~111 s
+## Why Computers Add Instead  ·  308 words, ~112 s
 
 - **s130** There's a practical problem we've been hiding.
   - *Visual:* A longer email scrolls in.
@@ -311,7 +311,7 @@
   - *Visual:* Rule chip: '× becomes +'. Arrows from factors to points.
 - **s138** Here's a simple way to think about it. Count how many times you multiply by ten, and call each ten, ten points.
   - *Visual:* Ladder on a y-axis: ×10 = 10 points, ×100 = 20 points, ×1/10 = −10 points.
-- **s139** So free, which multiplies the odds by ten, is worth plus ten points.
+- **s139** So the word free, which multiplies the odds by ten, is worth plus ten points.
   - *Visual:* free: ×10 → +10 points (orange bar up).
 - **s140** Meeting, which divides by ten, is worth minus ten points.
   - *Visual:* meeting: ×1/10 → −10 points (blue bar down).

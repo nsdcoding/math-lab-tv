@@ -1,0 +1,51 @@
+[
+ {
+  "id": "s065",
+  "text": "The word free gets ten. Winner, one fifth against one hundredth. That's twenty.",
+  "heard": "The word free gets ten. Winner, one fifth of one hundred. That's twenty.",
+  "diffs": [
+   [
+    "against",
+    ""
+   ],
+   [
+    "hundredth",
+    "hundred"
+   ]
+  ]
+ },
+ {
+  "id": "s103",
+  "text": "Half of all spam emails say free. Half of nine hundred is four hundred and fifty.",
+  "heard": "Half of all spam email say free. Half of nine hundred is four hundred and fifty.",
+  "diffs": [
+   [
+    "emails",
+    "email"
+   ]
+  ]
+ },
+ {
+  "id": "s114",
+  "text": "The word free multiplies by ten: ninety to seven. The word meeting divides by ten: back to nine to seven.",
+  "heard": "The word free multiplies by ten ninety to seven. The word meeting divides by ten back to nine to seven.",
+  "diffs": []
+ },
+ {
+  "id": "s139",
+  "text": "So the word free, which multiplies the odds by ten, is worth plus ten points.",
+  "heard": "So the word free, which multiplies the odds by ten, is worth plus ten points.",
+  "diffs": []
+ },
+ {
+  "id": "s178",
+  "text": "In finance, the same counting can tag news headlines as good or bad for a company, or sort bank transactions into categories from their descriptions.",
+  "heard": "<<STT FAILED>>",
+  "diffs": [
+   [
+    "finance same counting can tag news headlines as good or bad for company or sort bank transactions into categories from their descriptions",
+    "stt failed"
+   ]
+  ]
+ }
+]

@@ -450,7 +450,7 @@
   {
     "id": "s065",
     "chapter": "Each Word Moves the Needle",
-    "text": "Free, ten. Winner, one fifth against one hundredth. That's twenty.",
+    "text": "The word free gets ten. Winner, one fifth against one hundredth. That's twenty.",
     "visual": "free ×10, winner ×20 fill in.",
     "pause_after": 0.35
   },
@@ -716,7 +716,7 @@
   {
     "id": "s103",
     "chapter": "Classifying the Boss's Email",
-    "text": "Half the spam says free. Half of nine hundred is four hundred and fifty.",
+    "text": "Half of all spam emails say free. Half of nine hundred is four hundred and fifty.",
     "visual": "Spam tally 900 → 450; '× 1/2'.",
     "pause_after": 0.35
   },
@@ -793,7 +793,7 @@
   {
     "id": "s114",
     "chapter": "Classifying the Boss's Email",
-    "text": "Free multiplies by ten: ninety to seven. Meeting divides by ten: back to nine to seven.",
+    "text": "The word free multiplies by ten: ninety to seven. The word meeting divides by ten: back to nine to seven.",
     "visual": "90:7 → ×1/10 → 9:7. The needle path is drawn as a zig-zag line on the meter.",
     "pause_after": 0.35
   },
@@ -968,7 +968,7 @@
   {
     "id": "s139",
     "chapter": "Why Computers Add Instead",
-    "text": "So free, which multiplies the odds by ten, is worth plus ten points.",
+    "text": "So the word free, which multiplies the odds by ten, is worth plus ten points.",
     "visual": "free: ×10 → +10 points (orange bar up).",
     "pause_after": 0.35
   },

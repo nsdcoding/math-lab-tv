@@ -1,28 +1,40 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from common import *
+from nb import *
 
-# FILL: the topic title card (identical to the one that ends the hook scene) and the three previews.
-TITLE = ("TOPIC NAME", "explained simply, with real examples")
+TITLE = ("NAIVE BAYES", "how spam filters decide")
 PREVIEWS = [  # (number colour, caption)  -- one per "Today you will learn" sentence
-    (AQUA, "first thing you will learn"),
-    (VIOLET, "second thing you will learn"),
-    (ORANGE_, "third thing you will learn"),
+    (AQUA, "words as evidence"),
+    (VIOLET, "the naive assumption"),
+    (ORANGE_, "one email, start to finish"),
 ]
 
 
 def preview_visual(k):
-    """FILL: a small visual (fits roughly 9 x 3 units, centred near UP*0.2) from the running example for preview k."""
-    return VGroup(RoundedRectangle(corner_radius=0.2, width=4, height=2).set_stroke(INK2, 3),
-                  T(f"preview {k + 1}", 30, INK2))
+    if k == 0:
+        em = email_card(["free", "winner", "meeting"], sender="someone", size=30)
+        st = strength_line(5.0)
+        st.next_to(em, RIGHT, buff=0.6)
+        tri = Triangle(fill_opacity=1, stroke_width=0, color=VIOLET).scale(0.15).rotate(PI).move_to(st.p(3) + UP * 0.35)
+        return VGroup(em, st, tri)
+    if k == 1:
+        a = word_tile("free", SPAM); b = word_tile("winner", SPAM)
+        VGroup(a, b).arrange(RIGHT, buff=2.2)
+        l1 = Line(a.get_right(), a.get_right() + RIGHT * 0.85).set_stroke(INK2, 4)
+        l2 = Line(b.get_left() + LEFT * 0.85, b.get_left()).set_stroke(INK2, 4)
+        lab = T("treated as unrelated", 26, INK2).next_to(VGroup(a, b), DOWN, buff=0.45)
+        return VGroup(a, b, l1, l2, lab)
+    m, v = spam_meter(7.0, value=56, step=20)
+    return VGroup(m.m, m.ptr.copy().clear_updaters())
 
 
 class S02Welcome(Base):
     CHAPTER = "Welcome"
 
     def construct(self):
+        self.idle(auto_idle(self))
         seg_welcome, *seg_items = self.ch["segs"]          # welcome line, then the three "you will learn" lines
-        title = title_card(*TITLE)
+        title = the_title()
         self.add(title)
         # ── "Welcome to Math Lab TV. Where math is something you can see." (word for word) ──
         self.at(seg_welcome, 0.0)

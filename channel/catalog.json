@@ -693,7 +693,7 @@
    "series": "ai-ml",
    "order": 24,
    "phase": 3,
-   "status": "planned",
+   "status": "in-production",
    "visual": "an email's words dropping into two tallies, each word swinging a needle toward spam or not spam, the final probability settling",
    "covers": "words as evidence, the naive independence assumption stated and admitted to be false, multiplying likelihoods, the prior as how much spam you actually get, a three word email classified all the way through, why logs are used instead of products, why it works so well despite the wrong assumption",
    "links": {
@@ -707,7 +707,10 @@
     ],
     "overlaps": []
    },
-   "production": null,
+   "production": {
+    "folder": "naive-bayes",
+    "branch": "claude/confident-edison-3l0pk1"
+   },
    "youtube": null,
    "notes": ""
   },

@@ -1,0 +1,1423 @@
+[
+  {
+    "id": "s001",
+    "chapter": "The Email That Vanished",
+    "text": "Monday morning. Your boss sends the whole team a short email.",
+    "visual": "Illustration sticker: an office worker at a laptop, coffee in hand; chip 'illustration'. An email card slides in.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s002",
+    "chapter": "The Email That Vanished",
+    "text": "Urgent. Free lunch at the team meeting. Twelve o'clock.",
+    "visual": "Email card text: 'URGENT: free lunch at the team meeting, 12:00'. The words URGENT, free, meeting get thin underlines.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s003",
+    "chapter": "The Email That Vanished",
+    "text": "Everyone shows up. Except you.",
+    "visual": "Row of 8 chair icons at a table fill with people; one chair stays empty, tinted red.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s004",
+    "chapter": "The Email That Vanished",
+    "text": "Because that email never reached your inbox. It went straight to your spam folder.",
+    "visual": "The email card slides from 'Inbox' into a folder labelled 'Spam'; folder count ticks 41 → 42.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s005",
+    "chapter": "The Email That Vanished",
+    "text": "Nobody wrote a rule that said: block emails from your boss.",
+    "visual": "A rule card 'block: boss' appears, then a red chip 'no such rule' beside it.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s006",
+    "chapter": "The Email That Vanished",
+    "text": "The filter decided on its own. It looked at the words, did a little arithmetic, and came out at about fifty-six percent spam.",
+    "visual": "A spam-meter speedometer (0% to 100%) swings and settles at 56%, just past the 50% line.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s007",
+    "chapter": "The Email That Vanished",
+    "text": "Fifty-six percent. Barely over half. But over half is enough to send it to the spam folder.",
+    "visual": "The 50% mark on the meter glows warn; arrow from the needle to the Spam folder.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s008",
+    "chapter": "The Email That Vanished",
+    "text": "Today, we're going to do that arithmetic ourselves, step by step, with real counts.",
+    "visual": "Three word tiles URGENT · FREE · MEETING drop onto a table with two columns 'spam' and 'real'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s009",
+    "chapter": "The Email That Vanished",
+    "text": "We'll see exactly why the filter got it wrong, and how to fix it.",
+    "visual": "Meter needle swings back below the bar; chip 'fixed'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s010",
+    "chapter": "The Email That Vanished",
+    "text": "It's one of the methods that made early spam filters really work, and it's still one of the fastest tools in machine learning.",
+    "visual": "Timeline axis with a marker 'early spam filters' and a marker 'today'; a ML chip.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s011",
+    "chapter": "The Email That Vanished",
+    "text": "It's called Naive Bayes.",
+    "visual": "Title card: 'NAIVE BAYES' / 'how spam filters decide'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s012",
+    "chapter": "Welcome",
+    "text": "Welcome to Math Lab TV. Where math is something you can see.",
+    "visual": "Logo (violet rounded square with a green bell curve) + MATH LAB TV + tagline 'where math is something you can see'.",
+    "pause_after": 0.7
+  },
+  {
+    "id": "s013",
+    "chapter": "Welcome",
+    "text": "Today you will learn how every word in an email becomes a piece of evidence.",
+    "visual": "Big ① + mini email whose words each nudge a small needle + caption 'words as evidence'; small logo top-right.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s014",
+    "chapter": "Welcome",
+    "text": "You will see the one naive assumption that makes it all work, and why it's wrong.",
+    "visual": "Big ② + two word tiles joined by a chain that snaps + caption 'the naive assumption'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s015",
+    "chapter": "Welcome",
+    "text": "And you will classify a real email yourself, all the way to the answer.",
+    "visual": "Big ③ + mini meter settling + caption 'one email, start to finish'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s016",
+    "chapter": "Words Are Evidence",
+    "text": "At the end of our confusion matrix video, I left you with a puzzle.",
+    "visual": "Card cue (top-right): 'The Confusion Matrix Explained'. Chip 'from: The Confusion Matrix'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s017",
+    "chapter": "Words Are Evidence",
+    "text": "We had a spam filter that was right about ninety-six times out of a hundred. That video is in the card at the top.",
+    "visual": "Mini 2×2 spam grid 270 · 30 · 10 · 690 with precision ≈ 96% in violet.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s018",
+    "chapter": "Words Are Evidence",
+    "text": "But how does a filter decide, in the first place, that an email is spam?",
+    "visual": "Question chip 'how does it decide?' under the grid.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s019",
+    "chapter": "Words Are Evidence",
+    "text": "Think about how you decide. You glance at the email, and certain words jump out at you.",
+    "visual": "Email card fades in; eye icon; three words light up one after another.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s020",
+    "chapter": "Words Are Evidence",
+    "text": "Free. Winner. Claim your prize. Click here.",
+    "visual": "Word tiles FREE · WINNER · CLAIM YOUR PRIZE · CLICK HERE pop onto the email (fade, no bounce).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s021",
+    "chapter": "Words Are Evidence",
+    "text": "None of those words proves anything. Your friend can write free. Your bank can write urgent.",
+    "visual": "Two real-looking emails: a friend's note with 'free' and a bank notice with 'urgent'; both tagged 'real'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s022",
+    "chapter": "Words Are Evidence",
+    "text": "But each word shifts your suspicion a little. Some push toward spam. Some push away from it.",
+    "visual": "A needle on a horizontal axis 'not spam ← → spam'; word tiles push it left or right.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s023",
+    "chapter": "Words Are Evidence",
+    "text": "That is the whole idea. Every word is a clue. A piece of evidence.",
+    "visual": "Heading 'every word is evidence' in warn.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s024",
+    "chapter": "Words Are Evidence",
+    "text": "And there is one more thing you know before you read a single word: how much spam you usually get.",
+    "visual": "Inbox bar: 3 of 10 envelopes tinted orange. Label 'before reading: how common is spam?'",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s025",
+    "chapter": "Words Are Evidence",
+    "text": "If almost nothing in your inbox is spam, even a suspicious word shouldn't convince you too quickly.",
+    "visual": "Inbox bar with 1 of 100 orange; needle barely moves on a suspicious word.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s026",
+    "chapter": "Words Are Evidence",
+    "text": "In our Bayes video, a positive test for a rare condition meant only about a one in twelve chance, because the condition was so rare. The same idea applies here.",
+    "visual": "Card cue: 'Bayes' Theorem Explained Simply'. Mini 1,000-dot grid: 9 orange vs 99 blue, '1 in 12'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s027",
+    "chapter": "Words Are Evidence",
+    "text": "That starting belief has a name. The prior. What you believe before you look at the evidence.",
+    "visual": "Definition card: 'PRIOR = what you believe before the evidence'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s028",
+    "chapter": "Words Are Evidence",
+    "text": "So a spam filter has two jobs. Start from the prior. Then let every word push the needle, one word at a time.",
+    "visual": "Two-step strip: '① start at the prior' → '② each word pushes the needle'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s029",
+    "chapter": "The Training Inbox",
+    "text": "To learn which words are clues, a filter needs examples.",
+    "visual": "An empty bar chart frame with y-axis 'number of emails' 0–700.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s030",
+    "chapter": "The Training Inbox",
+    "text": "So imagine we collect one thousand old emails, and a person labels each one: spam, or real.",
+    "visual": "1,000 small envelope dots fill a 40 × 25 grid; a stamp labels them.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s031",
+    "chapter": "The Training Inbox",
+    "text": "Three hundred of them are spam. Seven hundred are real.",
+    "visual": "Dots sort into two bars: spam 300 (orange), real 700 (blue), with ticks every 100.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s032",
+    "chapter": "The Training Inbox",
+    "text": "That's the same mix as the spam filter in our confusion matrix video. Three spam emails in every ten.",
+    "visual": "Chip '3 in 10 are spam' in warn.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s033",
+    "chapter": "The Training Inbox",
+    "text": "That gives us our prior. Before reading a single word, the chance that an email is spam is three in ten. Thirty percent.",
+    "visual": "Prior meter at 30%. Formula in Inter: '300 / 1,000 = 30%'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s034",
+    "chapter": "The Training Inbox",
+    "text": "Now, to keep this clear, our filter will watch just four words. Real filters watch thousands, but the arithmetic is exactly the same.",
+    "visual": "Four word chips: free · winner · urgent · meeting. Small note 'real filters: thousands of words'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s035",
+    "chapter": "The Training Inbox",
+    "text": "For each word, we count how many emails in each pile contain it.",
+    "visual": "Table header: word | in spam (of 300) | in real (of 700).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s036",
+    "chapter": "The Training Inbox",
+    "text": "Free shows up in one hundred and fifty of the three hundred spam emails. That's half of them.",
+    "visual": "Row 'free': 150 of 300 → 1/2. A half-filled orange bar.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s037",
+    "chapter": "The Training Inbox",
+    "text": "And in only thirty-five of the seven hundred real ones. That's one in twenty.",
+    "visual": "Same row: 35 of 700 → 1/20. A thin blue bar.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s038",
+    "chapter": "The Training Inbox",
+    "text": "Winner. Sixty of the spam emails, that's one in five. And just seven real emails, one in a hundred.",
+    "visual": "Row 'winner': 60/300 = 1/5 · 7/700 = 1/100.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s039",
+    "chapter": "The Training Inbox",
+    "text": "Urgent. Ninety spam emails, three in ten. And seventy real ones, one in ten.",
+    "visual": "Row 'urgent': 90/300 = 3/10 · 70/700 = 1/10.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s040",
+    "chapter": "The Training Inbox",
+    "text": "And meeting. Only six spam emails, one in fifty. But one hundred and forty real ones. One in five.",
+    "visual": "Row 'meeting': 6/300 = 1/50 · 140/700 = 1/5. Bars flip: blue longer than orange.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s041",
+    "chapter": "The Training Inbox",
+    "text": "These fractions have a name too. They're called likelihoods. How likely is this word, if the email is spam? And how likely, if it's real?",
+    "visual": "Definition card: 'LIKELIHOOD = how often the word shows up in that pile'. Notation P(free | spam) = 1/2 with plain-word label 'chance of free, given spam'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s042",
+    "chapter": "The Training Inbox",
+    "text": "That little vertical bar is read as given. So this reads: the chance of seeing free, given that the email is spam.",
+    "visual": "The '|' glyph gets an underline and a tag 'given'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s043",
+    "chapter": "The Training Inbox",
+    "text": "Watch out for one thing here. Free is in half the spam. That does not mean half the emails with free are spam. Those are different questions.",
+    "visual": "Two chips side by side: 'free, given spam = 1/2' vs 'spam, given free = ?' with a red '≠' chip between them.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s044",
+    "chapter": "The Training Inbox",
+    "text": "The second one is the question we actually care about. And to answer it, we need Bayes.",
+    "visual": "The '?' chip highlights in violet.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s045",
+    "chapter": "One Word: Free",
+    "text": "Let's start small. An email arrives, and the only word our filter recognises is: free.",
+    "visual": "Email card with only FREE highlighted; other words greyed.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s046",
+    "chapter": "One Word: Free",
+    "text": "We could reach for the Bayes formula, but there's an easier way. We just count.",
+    "visual": "Formula card ghosted in the corner; a counting chip takes the stage.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s047",
+    "chapter": "One Word: Free",
+    "text": "Go back to our thousand emails. Which of them contain the word free?",
+    "visual": "The 1,000 envelope grid returns; everything dims.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s048",
+    "chapter": "One Word: Free",
+    "text": "From the spam pile, one hundred and fifty.",
+    "visual": "150 orange dots light up.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s049",
+    "chapter": "One Word: Free",
+    "text": "From the real pile, thirty-five.",
+    "visual": "35 blue dots light up.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s050",
+    "chapter": "One Word: Free",
+    "text": "So, one hundred and eighty-five emails contain free. One hundred and fifty of them are spam.",
+    "visual": "The 185 lit dots slide together into one block; '150 + 35 = 185'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s051",
+    "chapter": "One Word: Free",
+    "text": "One hundred and fifty out of one hundred and eighty-five. That's about eighty-one percent.",
+    "visual": "Fraction 150 / 185 ≈ 81% in violet; meter swings from 30% to 81%.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s052",
+    "chapter": "One Word: Free",
+    "text": "One word moved us from thirty percent all the way to eighty-one.",
+    "visual": "Arrow on the meter: 30% → 81%.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s053",
+    "chapter": "One Word: Free",
+    "text": "This is exactly what we did in our Bayes video. Nine people who were really sick, against ninety-nine false alarms. Here, one hundred and fifty spam emails against thirty-five real ones.",
+    "visual": "Side by side: '9 vs 99 → 1 in 12' and '150 vs 35 → 81%'. Chip 'same idea'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s054",
+    "chapter": "One Word: Free",
+    "text": "Now let's look at that same step in a way that will scale to many words.",
+    "visual": "Transition: the two blocks shrink into two tallies labelled 'spam' and 'real'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s055",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Instead of a percentage, let's keep score as odds. Spam against real.",
+    "visual": "Two tally columns: 'spam' (orange) and 'real' (blue), on a shared y-axis 'weight'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s056",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Before any words, the odds are three hundred to seven hundred. Or simply: three to seven.",
+    "visual": "Tallies: 300 vs 700 → '3 : 7'. A balance beam tilts toward real.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s057",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Now, how much more common is free in spam than in real email?",
+    "visual": "Two fractions: 1/2 (spam) and 1/20 (real).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s058",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Half, versus one in twenty. That's ten times more common in spam.",
+    "visual": "1/2 ÷ 1/20 = 10. Label 'likelihood ratio = 10'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s059",
+    "chapter": "Each Word Moves the Needle",
+    "text": "This number is the strength of the clue. It's called the likelihood ratio.",
+    "visual": "Definition card: 'LIKELIHOOD RATIO = how many times more common in spam than in real'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s060",
+    "chapter": "Each Word Moves the Needle",
+    "text": "And here is the rule. To update the odds, multiply them by the strength of the clue.",
+    "visual": "Rule card in warn: 'new odds = old odds × clue strength'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s061",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Three to seven, times ten, is thirty to seven.",
+    "visual": "3 : 7 × 10 = 30 : 7. The beam tips toward spam.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s062",
+    "chapter": "Each Word Moves the Needle",
+    "text": "And thirty out of thirty-seven is, again, about eighty-one percent. The same answer we got by counting.",
+    "visual": "30 / (30 + 7) ≈ 81%. Check mark beside the earlier 150/185.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s063",
+    "chapter": "Each Word Moves the Needle",
+    "text": "A clue strength above one pushes toward spam. Below one pushes toward real. Exactly one changes nothing.",
+    "visual": "Number line of clue strengths: 1/10, 1, 3, 10, 20; left side blue 'pushes to real', right side orange 'pushes to spam'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s064",
+    "chapter": "Each Word Moves the Needle",
+    "text": "So let's give each of our four words its strength.",
+    "visual": "Table of the four words returns, with a new column 'strength'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s065",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Free, ten. Winner, one fifth against one hundredth. That's twenty.",
+    "visual": "free ×10, winner ×20 fill in.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s066",
+    "chapter": "Each Word Moves the Needle",
+    "text": "Urgent, three in ten against one in ten. That's three.",
+    "visual": "urgent ×3.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s067",
+    "chapter": "Each Word Moves the Needle",
+    "text": "And meeting, one in fifty against one in five. That's one tenth. Meeting pushes away from spam, ten times over.",
+    "visual": "meeting ×1/10, in blue.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s068",
+    "chapter": "Each Word Moves the Needle",
+    "text": "So now every word is a little lever. Winner pushes hard toward spam. Meeting pushes just as hard back toward real.",
+    "visual": "Four levers on a needle gauge, each labelled with its strength.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s069",
+    "chapter": "Two Words and a Wall",
+    "text": "But real emails have more than one word. So what do we do with two?",
+    "visual": "Email card with FREE and WINNER both highlighted.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s070",
+    "chapter": "Two Words and a Wall",
+    "text": "The honest answer would be: count again. Find the emails that contain both free and winner.",
+    "visual": "Venn-style tallies: 'free' circle and 'winner' circle, overlap highlighted.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s071",
+    "chapter": "Two Words and a Wall",
+    "text": "In our training inbox, fifty-four spam emails contain both. And just two real ones.",
+    "visual": "Overlap count: spam 54 · real 2.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s072",
+    "chapter": "Two Words and a Wall",
+    "text": "Fifty-four out of fifty-six. About ninety-six percent spam.",
+    "visual": "54 / 56 ≈ 96% in violet.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s073",
+    "chapter": "Two Words and a Wall",
+    "text": "That worked. But look how small the numbers got. Two real emails. That's barely anything to go on.",
+    "visual": "The '2' gets a red chip 'tiny sample'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s074",
+    "chapter": "Two Words and a Wall",
+    "text": "Now try three words. Our boss's email: urgent, free, and meeting, all together.",
+    "visual": "Three overlapping circles: urgent, free, meeting.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s075",
+    "chapter": "Two Words and a Wall",
+    "text": "Out of our thousand emails, exactly one spam email contains all three. And exactly one real email.",
+    "visual": "Centre overlap: spam 1 · real 1.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s076",
+    "chapter": "Two Words and a Wall",
+    "text": "One against one. Fifty-fifty. But you would never trust a decision built on two emails.",
+    "visual": "Meter at 50% with a red chip 'built on 2 emails'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s077",
+    "chapter": "Two Words and a Wall",
+    "text": "And a real email doesn't have three words. It has fifty, or two hundred.",
+    "visual": "Email card grows into a long paragraph, dozens of words highlighted.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s078",
+    "chapter": "Two Words and a Wall",
+    "text": "Almost no email in your training pile will match that exact combination. The count is zero, nearly every time.",
+    "visual": "Counter drops to 0 for both piles; a wall graphic slides in labelled 'no data'.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s079",
+    "chapter": "Two Words and a Wall",
+    "text": "To get past this wall, we need a shortcut.",
+    "visual": "A dashed arrow curves over the wall, labelled 'shortcut?'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s080",
+    "chapter": "The Naive Assumption",
+    "text": "Here's the shortcut. We pretend that, inside each pile, the words have nothing to do with each other.",
+    "visual": "Spam pile and real pile, each with word tiles drifting separately.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s081",
+    "chapter": "The Naive Assumption",
+    "text": "In other words, knowing that a spam email says free tells you nothing about whether it also says winner.",
+    "visual": "Two separate dice-like tiles labelled 'free?' and 'winner?' rolled independently.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s082",
+    "chapter": "The Naive Assumption",
+    "text": "This is called independence. Like two coin flips. The first flip tells you nothing about the second.",
+    "visual": "Two coins flip side by side; caption 'independent: one tells you nothing about the other'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s083",
+    "chapter": "The Naive Assumption",
+    "text": "And when things are independent, you can multiply their chances.",
+    "visual": "Rule chip: 'independent → multiply'. 1/2 × 1/2 = 1/4 for two heads.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s084",
+    "chapter": "The Naive Assumption",
+    "text": "So instead of counting emails with every word combination, we only need each word's count on its own, and we multiply.",
+    "visual": "Three single-word bars × × → a product box.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s085",
+    "chapter": "The Naive Assumption",
+    "text": "That's the whole trick. And it's also why the method is called naive.",
+    "visual": "Title chip: 'NAIVE = assumes the words are independent'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s086",
+    "chapter": "The Naive Assumption",
+    "text": "Because it's not true.",
+    "visual": "Red chip beside it: 'not true'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s087",
+    "chapter": "The Naive Assumption",
+    "text": "Spam emails that say free very often say winner too. Real emails that say meeting very often say tomorrow, or agenda.",
+    "visual": "Word pairs linked with lines: free–winner, meeting–agenda.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s088",
+    "chapter": "The Naive Assumption",
+    "text": "Words travel in groups. Everyone knows it. Naive Bayes ignores it on purpose.",
+    "visual": "The link lines fade; the tiles stand alone again. Chip 'ignored on purpose'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s089",
+    "chapter": "The Naive Assumption",
+    "text": "Hold on to that, because later we'll see what this costs us, and why the method works anyway.",
+    "visual": "Small bookmark chip 'come back to this'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s090",
+    "chapter": "The Naive Assumption",
+    "text": "Put the two ideas together, and you get the full rule.",
+    "visual": "Formula card assembles.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s091",
+    "chapter": "The Naive Assumption",
+    "text": "Spam score: the prior for spam, times each word's likelihood in spam.",
+    "visual": "LaTeX: score(spam) = P(spam) × P(w₁|spam) × P(w₂|spam) × …; labels under each part: 'prior', 'word 1, given spam', 'word 2, given spam'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s092",
+    "chapter": "The Naive Assumption",
+    "text": "Real score: the prior for real, times each word's likelihood in real email.",
+    "visual": "LaTeX: score(real) = P(real) × P(w₁|real) × P(w₂|real) × …",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s093",
+    "chapter": "The Naive Assumption",
+    "text": "Then compare the two. Whichever score is bigger wins. And the chance of spam is the spam score, divided by both scores added together.",
+    "visual": "P(spam | words) = score(spam) / (score(spam) + score(real)), answer in violet.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s094",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Now let's run the boss's email through this, all the way.",
+    "visual": "Email card returns: 'URGENT: free lunch at the team meeting, 12:00'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s095",
+    "chapter": "Classifying the Boss's Email",
+    "text": "The filter only knows our four words. Lunch, team, and twelve o'clock are just ignored. So the evidence is: urgent, free, and meeting.",
+    "visual": "Unknown words grey out; three tiles lift off the email: URGENT, FREE, MEETING.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s096",
+    "chapter": "Classifying the Boss's Email",
+    "text": "To make the numbers easy to see, let's imagine ten thousand emails arriving with the same three in ten spam mix.",
+    "visual": "Two tallies on a y-axis 0–7,000: spam 3,000 (orange), real 7,000 (blue). Chip 'imagine 10,000 emails'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s097",
+    "chapter": "Classifying the Boss's Email",
+    "text": "That's three thousand spam, and seven thousand real.",
+    "visual": "Tallies labelled 3,000 and 7,000.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s098",
+    "chapter": "Classifying the Boss's Email",
+    "text": "First word. Urgent.",
+    "visual": "URGENT tile drops toward the tallies.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s099",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Three in ten spam emails say urgent. Three in ten of three thousand is nine hundred.",
+    "visual": "Spam tally shrinks 3,000 → 900; '× 3/10'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s100",
+    "chapter": "Classifying the Boss's Email",
+    "text": "One in ten real emails say urgent. One in ten of seven thousand is seven hundred.",
+    "visual": "Real tally shrinks 7,000 → 700; '× 1/10'. Needle swings toward spam.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s101",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Nine hundred against seven hundred. The needle has crossed the middle, just, toward spam.",
+    "visual": "Meter at 56%; beam tilts slightly to spam.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s102",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Second word. Free.",
+    "visual": "FREE tile drops.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s103",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Half the spam says free. Half of nine hundred is four hundred and fifty.",
+    "visual": "Spam tally 900 → 450; '× 1/2'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s104",
+    "chapter": "Classifying the Boss's Email",
+    "text": "One in twenty real emails says free. One twentieth of seven hundred is thirty-five.",
+    "visual": "Real tally 700 → 35; '× 1/20'. A y-axis rescale (zoom) so both bars stay visible.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s105",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Four hundred and fifty against thirty-five. Now it looks very much like spam. About ninety-three percent.",
+    "visual": "Needle swings to 93%.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s106",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Third word. Meeting.",
+    "visual": "MEETING tile drops; the needle trembles.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s107",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Only one in fifty spam emails mentions a meeting. One fiftieth of four hundred and fifty is nine.",
+    "visual": "Spam tally 450 → 9; '× 1/50'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s108",
+    "chapter": "Classifying the Boss's Email",
+    "text": "But one in five real emails does. One fifth of thirty-five is seven.",
+    "visual": "Real tally 35 → 7; '× 1/5'. Needle swings back hard.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s109",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Nine against seven.",
+    "visual": "Final tallies: 9 vs 7, big numbers.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s110",
+    "chapter": "Classifying the Boss's Email",
+    "text": "So out of every ten thousand emails, the filter expects about nine spam emails and seven real emails that look like this one.",
+    "visual": "Caption: 'per 10,000 emails: 9 spam · 7 real with these three words'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s111",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Nine out of sixteen. That's fifty-six and a quarter percent spam.",
+    "visual": "9 / (9 + 7) = 9/16 = 56.25% in violet; meter settles at 56%.",
+    "pause_after": 1.5
+  },
+  {
+    "id": "s112",
+    "chapter": "Classifying the Boss's Email",
+    "text": "There's the number from the start of the video. Fifty-six percent. Now you've seen exactly where it comes from.",
+    "visual": "Hook's meter image flashes back beside it; check mark.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s113",
+    "chapter": "Classifying the Boss's Email",
+    "text": "We can trace the same walk with odds. Start at three to seven. Urgent multiplies by three: nine to seven.",
+    "visual": "Odds track on a horizontal axis: 3:7 → ×3 → 9:7.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s114",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Free multiplies by ten: ninety to seven. Meeting divides by ten: back to nine to seven.",
+    "visual": "90:7 → ×1/10 → 9:7. The needle path is drawn as a zig-zag line on the meter.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s115",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Same answer, two ways. The order of the words doesn't matter. Multiplication doesn't care about order.",
+    "visual": "Tiles shuffle order: MEETING · URGENT · FREE → same 9:7.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s116",
+    "chapter": "Classifying the Boss's Email",
+    "text": "Look at what happened. Free and meeting cancelled each other out completely. The email was left with just urgent, and the prior.",
+    "visual": "FREE ×10 and MEETING ×1/10 slide together and vanish: '10 × 1/10 = 1'. Remaining: '3:7 × 3'.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s117",
+    "chapter": "Where to Draw the Line",
+    "text": "Fifty-six percent. So, spam or not spam?",
+    "visual": "Meter at 56% with a vertical line at 50% labelled 'cut-off'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s118",
+    "chapter": "Where to Draw the Line",
+    "text": "Our filter used the simplest rule. Over fifty percent goes to the spam folder.",
+    "visual": "Rule chip 'over 50% → spam'. The email slides into Spam.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s119",
+    "chapter": "Where to Draw the Line",
+    "text": "That's how you missed lunch.",
+    "visual": "Empty chair icon returns, tinted red.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s120",
+    "chapter": "Where to Draw the Line",
+    "text": "But fifty percent isn't a law of nature. It's a choice. And in our confusion matrix video, we saw which mistake hurts more for a spam filter.",
+    "visual": "Card cue: 'The Confusion Matrix Explained'. Mini grid with the false-positive box highlighted in orange.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s121",
+    "chapter": "Where to Draw the Line",
+    "text": "A spam email in your inbox is a small annoyance. You delete it.",
+    "visual": "Missed spam envelope with a small bin icon: 'annoying'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s122",
+    "chapter": "Where to Draw the Line",
+    "text": "A real email in your spam folder might be a job offer, a bill, or your boss telling you about lunch.",
+    "visual": "Three real envelopes tumbling into Spam: 'costly'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s123",
+    "chapter": "Where to Draw the Line",
+    "text": "So most filters raise the bar. Say, only send it to spam if the filter is at least ninety percent sure.",
+    "visual": "Cut-off line slides from 50% to 90% on the meter.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s124",
+    "chapter": "Where to Draw the Line",
+    "text": "In odds, ninety percent means nine to one.",
+    "visual": "Chip: '90% = 9 : 1'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s125",
+    "chapter": "Where to Draw the Line",
+    "text": "Our boss's email is at nine to seven. Nowhere near nine to one. It stays in the inbox.",
+    "visual": "9:7 marker sits well left of the 9:1 line; email slides back to Inbox with a check.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s126",
+    "chapter": "Where to Draw the Line",
+    "text": "Now compare an email that says: free, winner, urgent.",
+    "visual": "New email card: 'FREE gift! You're a WINNER. URGENT: reply today.'",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s127",
+    "chapter": "Where to Draw the Line",
+    "text": "Three to seven, times ten, times twenty, times three. That's eighteen hundred to seven.",
+    "visual": "3:7 × 10 × 20 × 3 = 1,800 : 7 builds step by step.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s128",
+    "chapter": "Where to Draw the Line",
+    "text": "About ninety-nine point six percent. Way over the bar. Spam folder.",
+    "visual": "Meter slams to 99.6%; email drops into Spam.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s129",
+    "chapter": "Where to Draw the Line",
+    "text": "Same arithmetic, same filter. One email stays, one goes. The only thing we changed was where we drew the line.",
+    "visual": "Two emails side by side with their meters: 56% (inbox) and 99.6% (spam), cut-off at 90%.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s130",
+    "chapter": "Why Computers Add Instead",
+    "text": "There's a practical problem we've been hiding.",
+    "visual": "A longer email scrolls in.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s131",
+    "chapter": "Why Computers Add Instead",
+    "text": "Our email had three words. A real one might have two hundred.",
+    "visual": "Word counter ticks to 200.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s132",
+    "chapter": "Why Computers Add Instead",
+    "text": "Most words are rare, so each likelihood is small. Say one in a hundred.",
+    "visual": "A row of 200 small fractions '1/100' stretches across.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s133",
+    "chapter": "Why Computers Add Instead",
+    "text": "Multiply two hundred of those together, and you get a number with about four hundred zeros after the decimal point.",
+    "visual": "0.000…0001 with a counter of zeros racing to 400.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s134",
+    "chapter": "Why Computers Add Instead",
+    "text": "A typical computer can't store a number that small. Below about three hundred zeros, it simply rounds to zero.",
+    "visual": "Number line (log scale, labelled 'zeros after the point'): 0 to 400; a red zone past 308 labelled 'computer rounds to 0'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s135",
+    "chapter": "Why Computers Add Instead",
+    "text": "So both scores become zero, and zero against zero tells you nothing.",
+    "visual": "Spam score 0 · real score 0 → '0 / 0 = ?' red chip.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s136",
+    "chapter": "Why Computers Add Instead",
+    "text": "The fix is an old trick. Logarithms.",
+    "visual": "Heading 'LOGARITHMS' in warn.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s137",
+    "chapter": "Why Computers Add Instead",
+    "text": "A logarithm turns multiplying into adding. Instead of multiplying clue strengths, we add up points.",
+    "visual": "Rule chip: '× becomes +'. Arrows from factors to points.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s138",
+    "chapter": "Why Computers Add Instead",
+    "text": "Here's a simple way to think about it. Count how many times you multiply by ten, and call each ten, ten points.",
+    "visual": "Ladder on a y-axis: ×10 = 10 points, ×100 = 20 points, ×1/10 = −10 points.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s139",
+    "chapter": "Why Computers Add Instead",
+    "text": "So free, which multiplies the odds by ten, is worth plus ten points.",
+    "visual": "free: ×10 → +10 points (orange bar up).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s140",
+    "chapter": "Why Computers Add Instead",
+    "text": "Meeting, which divides by ten, is worth minus ten points.",
+    "visual": "meeting: ×1/10 → −10 points (blue bar down).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s141",
+    "chapter": "Why Computers Add Instead",
+    "text": "Winner, times twenty, is about plus thirteen. Urgent, times three, is about plus five.",
+    "visual": "winner +13, urgent +5 (rounded); chip 'rounded'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s142",
+    "chapter": "Why Computers Add Instead",
+    "text": "And the prior, three to seven, starts us at about minus four.",
+    "visual": "prior −4 bar in blue.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s143",
+    "chapter": "Why Computers Add Instead",
+    "text": "Now the boss's email is just addition. Minus four, plus five, plus ten, minus ten. Plus one point.",
+    "visual": "Points bar chart on an axis −20 to +30: −4, +5, +10, −10 stack into a running total ending at +1.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s144",
+    "chapter": "Why Computers Add Instead",
+    "text": "Positive means it leans spam. Negative means it leans real. Our email is at plus one. Leaning spam, but only just. Same story as before.",
+    "visual": "Total +1 sits just above a zero line labelled 'even odds'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s145",
+    "chapter": "Why Computers Add Instead",
+    "text": "And the ninety percent bar? Nine to one is a little under ten times, so about plus ten points.",
+    "visual": "Dashed line at about +10 labelled '90% bar'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s146",
+    "chapter": "Why Computers Add Instead",
+    "text": "The boss's email has one point. The free winner urgent email has twenty-four. Easy to compare, and no tiny numbers anywhere.",
+    "visual": "Two total bars: +1 (under the line) and +24 (far over).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s147",
+    "chapter": "Why Computers Add Instead",
+    "text": "That's what real spam filters do. They add up points for every word. And the computer is never asked to store a number with four hundred zeros.",
+    "visual": "Two-hundred-word email turns into a long column of small point bars adding up.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s148",
+    "chapter": "Why Computers Add Instead",
+    "text": "Computers usually use a slightly different kind of logarithm, but the idea is exactly the same. Multiplying becomes adding.",
+    "visual": "Small footnote chip: 'computers often use natural logs: same idea'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s149",
+    "chapter": "The Zero Problem",
+    "text": "One more trap, and it's a big one.",
+    "visual": "Warning chip in red.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s150",
+    "chapter": "The Zero Problem",
+    "text": "Say the word lottery shows up in twelve spam emails in our training pile. And in zero real ones.",
+    "visual": "Row 'lottery': 12 of 300 spam · 0 of 700 real.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s151",
+    "chapter": "The Zero Problem",
+    "text": "Then your aunt writes to you: I didn't win the lottery, but I'm coming to visit.",
+    "visual": "A warm real email from 'Aunt' with 'lottery' highlighted.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s152",
+    "chapter": "The Zero Problem",
+    "text": "The real score gets multiplied by zero out of seven hundred. Zero.",
+    "visual": "Real tally × 0/700 → 0.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s153",
+    "chapter": "The Zero Problem",
+    "text": "And once a score is zero, nothing can save it. No matter how many friendly words follow, zero times anything is still zero.",
+    "visual": "Friendly words (family, visit, love) multiply into a 0 that never changes.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s154",
+    "chapter": "The Zero Problem",
+    "text": "One unseen word, and your aunt's email is one hundred percent spam.",
+    "visual": "Meter slams to 100%; red chip 'one word decided everything'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s155",
+    "chapter": "The Zero Problem",
+    "text": "The fix is simple. Pretend you saw every word one extra time in each pile.",
+    "visual": "Each count gets '+1'. Chip 'add one'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s156",
+    "chapter": "The Zero Problem",
+    "text": "Add one to every count, and two to every total, so the fractions stay fair.",
+    "visual": "lottery: (12 + 1)/(300 + 2) vs (0 + 1)/(700 + 2).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s157",
+    "chapter": "The Zero Problem",
+    "text": "Now lottery is about thirty times more common in spam. A strong clue, about plus fifteen points. But not an automatic verdict.",
+    "visual": "Clue strength ≈ 30, ≈ +15 points; the meter settles somewhere sensible once the friendly words add their points.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s158",
+    "chapter": "The Zero Problem",
+    "text": "This trick is called add one smoothing, or Laplace smoothing. It's a rule of thumb, not a law, but almost every Naive Bayes filter uses some version of it.",
+    "visual": "Definition card: 'ADD-ONE (LAPLACE) SMOOTHING: never let a count be zero'. Tag 'rule of thumb'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s159",
+    "chapter": "Why It Works Anyway",
+    "text": "Now, back to the assumption we know is wrong.",
+    "visual": "Bookmark chip 'come back to this' returns.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s160",
+    "chapter": "Why It Works Anyway",
+    "text": "Remember free and winner? Let's compare what naive Bayes expects with what really happened.",
+    "visual": "Two columns: 'naive expects' and 'really happened', spam and real rows.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s161",
+    "chapter": "Why It Works Anyway",
+    "text": "If the words were independent, the number of spam emails with both would be three hundred, times a half, times a fifth. Thirty.",
+    "visual": "300 × 1/2 × 1/5 = 30 in the 'naive expects' column.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s162",
+    "chapter": "Why It Works Anyway",
+    "text": "But we counted fifty-four. Almost twice as many. In spam, free and winner travel together.",
+    "visual": "'really happened': 54. Bar 54 next to bar 30 on a y-axis 0–60.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s163",
+    "chapter": "Why It Works Anyway",
+    "text": "So naive Bayes counts the same clue twice. It treats free and winner like two separate witnesses, when really they're one witness repeating themselves.",
+    "visual": "Two witness icons merge into one with an echo: 'same clue, counted twice'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s164",
+    "chapter": "Why It Works Anyway",
+    "text": "The result is overconfidence. For an email with both words, naive Bayes says almost ninety-nine percent spam. The real counts say about ninety-six.",
+    "visual": "Two meters: naive 98.8% vs real 96.4%.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s165",
+    "chapter": "Why It Works Anyway",
+    "text": "But here's the key. Both say spam. The decision is the same.",
+    "visual": "Both meters well above the 50% line; check marks on both.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s166",
+    "chapter": "Why It Works Anyway",
+    "text": "A filter doesn't need the exact probability. It only needs to know which side wins.",
+    "visual": "Beam scale: spam side down in both cases.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s167",
+    "chapter": "Why It Works Anyway",
+    "text": "And when the clues are strong, double-counting usually pushes the needle further in the direction it was already going. The answer gets more extreme, but it often stays on the same side.",
+    "visual": "Needle overshoots further right but stays in the same zone.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s168",
+    "chapter": "Why It Works Anyway",
+    "text": "That's not a guarantee. When an email is close to the line, the overconfidence can tip it the wrong way.",
+    "visual": "A borderline email near the cut-off; needle tips over; red chip 'close calls can flip'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s169",
+    "chapter": "Why It Works Anyway",
+    "text": "But in practice, for sorting text, it works surprisingly well. And it has three big strengths.",
+    "visual": "Three strength cards slide in.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s170",
+    "chapter": "Why It Works Anyway",
+    "text": "It's fast. Training is just counting. One pass through the emails, and you're done.",
+    "visual": "Card 1: 'FAST: training = counting'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s171",
+    "chapter": "Why It Works Anyway",
+    "text": "It needs little data, because it only learns one count per word, per pile.",
+    "visual": "Card 2: 'LITTLE DATA: one count per word per pile'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s172",
+    "chapter": "Why It Works Anyway",
+    "text": "And it's easy to explain. You can point at every single word and say exactly how many points it added.",
+    "visual": "Card 3: 'EXPLAINABLE: every word's points'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s173",
+    "chapter": "Why It Works Anyway",
+    "text": "So treat its output as a good guess at which side wins, not as an exact probability. A ninety-nine percent from naive Bayes is usually less sure than it sounds.",
+    "visual": "Takeaway chip in violet: 'trust the decision more than the exact %'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s174",
+    "chapter": "Where You'll Use It",
+    "text": "So where does this show up beyond your inbox?",
+    "visual": "Four domain tiles ML · DS · Finance · CS appear around the email card.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s175",
+    "chapter": "Where You'll Use It",
+    "text": "In machine learning, naive Bayes is the classic first model for text. Before you try anything fancy, you train this in seconds, and see how far simple counting gets you.",
+    "visual": "ML tile: a stopwatch '≈ seconds' beside a 'baseline' bar; caption 'the first model to beat'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s176",
+    "chapter": "Where You'll Use It",
+    "text": "If a big, slow model can't beat it, that tells you something important.",
+    "visual": "Two bars: 'naive Bayes' vs 'big model', nearly equal; chip 'worth checking'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s177",
+    "chapter": "Where You'll Use It",
+    "text": "In data science, it sorts piles of text that nobody has time to read. Customer reviews into happy or unhappy. Support tickets into billing, delivery, or bugs.",
+    "visual": "DS tile: review cards sliding into 'happy' and 'unhappy' bins; tickets into three bins.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s178",
+    "chapter": "Where You'll Use It",
+    "text": "In finance, the same counting can tag news headlines as good or bad for a company, or sort bank transactions into categories from their descriptions.",
+    "visual": "Finance tile: headline strips with words like 'beats', 'loss', 'recall' nudging a needle; transaction lines sorted into categories.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s179",
+    "chapter": "Where You'll Use It",
+    "text": "In computer science, beyond spam filters, it's used to guess what language a piece of text is written in, and to route messages to the right place.",
+    "visual": "CS tile: text snippets sorted into 'English', 'Spanish', 'French' boxes by letter-pair clues.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s180",
+    "chapter": "Where You'll Use It",
+    "text": "Every one of these is the same recipe. Count words in labelled examples, then let each word push the needle.",
+    "visual": "All four tiles connect back to the needle gauge.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s181",
+    "chapter": "Common Mistakes",
+    "text": "Let's go through the most common mistakes people make with naive Bayes.",
+    "visual": "Heading 'COMMON MISTAKES' with red accent.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s182",
+    "chapter": "Common Mistakes",
+    "text": "Mistake one. Forgetting the prior.",
+    "visual": "Card ①: 'forgetting the prior'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s183",
+    "chapter": "Common Mistakes",
+    "text": "If you only look at the words, you're assuming spam and real email are equally common. They're not. Change the prior, and the answer changes.",
+    "visual": "Boss email: with the 3:7 prior → 56%; with an even 1:1 prior → 75%. Two meters.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s184",
+    "chapter": "Common Mistakes",
+    "text": "Same email, same words. Seventy-five percent instead of fifty-six. The prior matters, just like it did in our Bayes video.",
+    "visual": "Chip 'prior matters'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s185",
+    "chapter": "Common Mistakes",
+    "text": "Mistake two. Mixing up the two directions.",
+    "visual": "Card ②: 'mixing up the directions'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s186",
+    "chapter": "Common Mistakes",
+    "text": "Free is in half of all spam. That is not the same as: half the emails with free are spam. In our inbox it was eighty-one percent.",
+    "visual": "'free, given spam = 50%' vs 'spam, given free = 81%' with a red '≠' chip.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s187",
+    "chapter": "Common Mistakes",
+    "text": "Mistake three. Trusting the percentage too much.",
+    "visual": "Card ③: 'trusting the % too much'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s188",
+    "chapter": "Common Mistakes",
+    "text": "Because of the naive assumption, the numbers come out overconfident. Use them to rank and to decide, not as exact odds.",
+    "visual": "Meter showing 99.99% with a blur halo; chip 'overconfident'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s189",
+    "chapter": "Common Mistakes",
+    "text": "And a bonus mistake. Forgetting smoothing.",
+    "visual": "Bonus card: 'no smoothing'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s190",
+    "chapter": "Common Mistakes",
+    "text": "One word that never appeared in training can force a score to zero, and decide the whole email on its own. Always add one.",
+    "visual": "Aunt's email at 100% with a zero; '+1' fixes it.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s191",
+    "chapter": "The Recipe",
+    "text": "Here's the whole method on one card.",
+    "visual": "Recipe card, two columns: bold step | one-line explanation.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s192",
+    "chapter": "The Recipe",
+    "text": "Step one. Count your piles. How many examples are spam, and how many are real. That's your prior.",
+    "visual": "① COUNT THE PILES · prior = 300 : 700.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s193",
+    "chapter": "The Recipe",
+    "text": "Step two. Count each word in each pile, and add one so nothing is ever zero.",
+    "visual": "② COUNT EACH WORD · +1 smoothing.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s194",
+    "chapter": "The Recipe",
+    "text": "Step three. Turn each word into a clue strength. How many times more common is it in spam than in real email?",
+    "visual": "③ CLUE STRENGTH · free ×10, meeting ×1/10.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s195",
+    "chapter": "The Recipe",
+    "text": "Step four. Turn strengths into points, and add up the prior and every word in the email.",
+    "visual": "④ ADD UP POINTS · −4 + 5 + 10 − 10 = +1.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s196",
+    "chapter": "The Recipe",
+    "text": "Step five. Compare the total to your line, and choose that line by which mistake costs more.",
+    "visual": "⑤ DRAW THE LINE · 90% bar ≈ +10 points.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s197",
+    "chapter": "The Recipe",
+    "text": "Every word is a small piece of evidence. On its own, it proves nothing. Added up, it tells you almost everything.",
+    "visual": "Closing line on the card in violet.",
+    "pause_after": 1.5
+  },
+  {
+    "id": "s198",
+    "chapter": "Subscribe",
+    "text": "Look around your world, and notice how often you judge something by a few words. A headline, a text message, a review.",
+    "visual": "Four everyday cards: headline, text bubble, review stars, email; each with one word highlighted.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s199",
+    "chapter": "Subscribe",
+    "text": "If this lesson made things clear for you, please subscribe to Math Lab TV, so we can keep building together.",
+    "visual": "Logo + red SUBSCRIBE button; a cursor clicks it; it turns grey 'SUBSCRIBED ✓'; 'so we can keep building together' appears.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s200",
+    "chapter": "Next Time",
+    "text": "But here's a puzzle for next time.",
+    "visual": "Small logo top-centre; puzzle icon.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s201",
+    "chapter": "Next Time",
+    "text": "Naive Bayes counted free and winner as two separate clues, even though they travel together. What if, instead of counting each word alone, a model learned all the points together, so nothing gets counted twice?",
+    "visual": "Points bars for free and winner shrinking slightly as a 'learned together' arrow passes over them.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s202",
+    "chapter": "Next Time",
+    "text": "That model turns points into a probability with one beautiful S shaped curve. It's called logistic regression, and it's next.",
+    "visual": "An S-curve draws on xy axes (x: points, y: probability 0–1); 'next: Logistic Regression' chip under the logo.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s203",
+    "chapter": "Next Time",
+    "text": "I will see you in the next video.",
+    "visual": "Logo + next chip hold.",
+    "pause_after": 2.0
+  }
+]

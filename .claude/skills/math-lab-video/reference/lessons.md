@@ -36,3 +36,25 @@
   live in other repositories; nothing from them is used here.
 - Links to files must include the branch (`https://github.com/nsdcoding/math-lab-tv/blob/<branch>/<path>`).
 - Files under 100 MB can be committed (a 15-min 1080p MP4 is ~60 MB).
+
+## Motion and flicker (Hypothesis Testing)
+- Never fade with an overshooting rate function (`ease_out_back`): opacity goes above 1 and an image blinks out
+  for a few frames. Use `ease_out_cubic` for fades; overshoot is fine for pure motion (a needle, a scale).
+- Animating mobjects that already sit inside a group with LaggedStart/AnimationGroup made Manim re-add them on
+  top of everything (cards drew over their own labels). `Base` now skips AnimationGroup wrappers and restores the
+  drawing order after every play.
+- (Superseded by the owner's no-bouncing rule, Prosecutor's Fallacy) Idle actors used to be pulses; now use
+  `highlight()` (underline / brace / ring) or a real beat, and let the screen rest between them.
+- Gauges: use `speedometer()` (zones, ticks, end labels, needle on a hub), not a bare arc and line.
+- Images (stickers) placed partly off-frame are drawn in the wrong place for a frame or two. Never slide an
+  image in from off-screen: FadeIn(img, shift=...) from just inside the frame.
+
+## Prosecutor's Fallacy
+- `Indicate(...)` on a pill, chip or card flooded its filled box with colour. The owner also found the pulsing and
+  breathing too bouncy: common.py now maps `pulse`/`Indicate`/`Wiggle` to `highlight()` (underline, curly brace or
+  ring), drops `FadeIn(scale=...)`, and has no "breathing" fallback in `until()`.
+- `group.animate.set_opacity(x)` also sets the fill of outline-only circles (rings) in the group; restoring to 1
+  turns them into solid discs. Dim only the parts you mean (e.g. `p[0].animate.set_opacity(0.35)`).
+- When inserting script lines after voicing, check the new segment's `chapter` in script.json: a line placed
+  after a chapter's `c = ...` assignment silently joins the next chapter.
+- A recipe card too wide for a side column: swap each explanation for the worked value in place instead.

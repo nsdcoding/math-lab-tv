@@ -132,6 +132,19 @@ one sentence first (`python3 tts.py test "…" out.wav`).
   (mistakes/traps), ink #f0efec / #c3c2b7 / muted #898781. Give each key concept ONE colour and keep it.
 - EVERY explanation sits on real x/y axes with numbered ticks and axis titles. Squares and areas use equal
   x/y scale so cells can be counted.
+- **No second without something happening** (owner's rule): a new beat roughly every second, each tied to the
+  words being spoken (`self.word(sid, "word")`), with motion graphics, transitions (`push`, slides, zooms) and
+  camera moves. Register idle actors for long waits (`self.idle(...)`: coin flips, friends dropping into a chart,
+  `glint`, `highlight`); between them the screen rests calmly. Check long still stretches with
+  `python3 motion_check.py <scene.mp4>` and fill them with real beats, never with bouncing.
+- **No bouncing** (owner's rule): nothing grows-and-shrinks, hops, wiggles or pops in. To draw the eye use
+  `highlight(mob)` (common.py): an underline under text, chips and rows, a curly brace beside tall cards, a thin
+  ring around small dots. `pulse`, `Indicate` and `Wiggle` are mapped to it, and `FadeIn(scale=...)` ignores the scale.
+- **Callbacks name the card**: whenever the narration says "in our X video", it also says the video is in the
+  card at the top, and `card_cue(title, mini)` shows the tile in the top-right corner. List those timestamps in
+  the package so the owner can add the YouTube cards.
+- Highlight with `highlight()` (never a bounce). Never put a cross or
+  strike over text: use a red chip beside it. Shapes must not overlap either (the checker's `box_overlap`).
 - A new visual beat every 2–3 s: comparisons, metaphors (balance beam, water levelling, number-line walks),
   counters, stacking dots, on-screen symbol definitions, and the final recipe card. Keep variety high.
 - Camera: MovingCameraScene with zooms and pans, always kept inside the subtitle-safe area. Fade out
@@ -177,7 +190,7 @@ something code cannot draw well, and only where the visual plan (approved at che
   (scaling a group pushes them apart); `qa_mute` objects hidden under an opaque overlay; mark deliberate
   strike-throughs and highlight boxes `qa_ignore` with a comment. More in `reference/lessons.md`.
 
-⏸ **CHECKPOINT 2**: render a ~2–3 minute sample with audio (`python3 build.py sample <cut-sid>`: hook,
+⏸ **CHECKPOINT 2**: run `motion_check.py` on every scene first, then render a ~2–3 minute sample with audio (`python3 build.py sample <cut-sid>`: hook,
 welcome, why it matters and the start of the lesson). Send it, commit, push, and wait for approval before the
 full render.
 
@@ -212,8 +225,10 @@ full render.
 - Fill the topic's `production` record in `channel/catalog.json`: folder, branch, length, video, package,
   youtube_title, running_example, hook, callbacks (slugs referenced), teaser_next (slug teased).
 - `python3 channel/channel.py set <slug> produced` and `render`.
-- When the owner later sends the YouTube URL: `python3 channel/channel.py link <slug> <url>`, re-run
-  `package.py` of every video the command lists (their descriptions gain the link), commit and push.
+- When the owner later says the video is uploaded and sends the YouTube URL (in chat):
+  `python3 channel/channel.py link <slug> <url>`. It records the link, marks the video published and re-runs
+  every video's `package.py`, so all descriptions list every live video. Commit, push, and give the owner the
+  updated description text of every already-live video that changed, to paste into YouTube Studio.
 
 ## Delivery and where the work lives
 

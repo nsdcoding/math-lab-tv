@@ -133,7 +133,7 @@ Language: English · Captions: upload out/captions.srt (English)
 Audience: Not made for kids
 License: Standard YouTube License · Allow embedding: on
 Chapters: automatic from the description timestamps (first at 0:00, all ≥ 10 s)
-Thumbnails: thumbnail_A.png and thumbnail_B.png for "Test & compare"
+Thumbnail: thumbnail.png (keyword, formula, example, "in 20 mins")
 Cards (the narration points to them): see cards below
 End screen: link the next video in the last 20 s · Comments: on · pin pinned_comment.txt
 Video length: {ts(total)} ({total:.1f} s)

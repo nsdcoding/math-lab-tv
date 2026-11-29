@@ -57,7 +57,8 @@ def points_svg(w=560, h=330):
            f'<line x1="{ox}" y1="{top}" x2="{ox}" y2="{bot}" stroke="{C["ink2"]}" stroke-width="3"/>']
     for v in (-5, 0, 5, 10):
         out.append(f'<text x="{ox - 10}" y="{y(v) + 7}" text-anchor="end" font-size="20" fill="{C["ink2"]}">{v:+d}</text>'.replace("+0", "0"))
-    tot, bw = 0, 80
+    tot = 0
+    bw = (w - ox - 25 - 4 * 22 - 10) / 5
     for k, (nm, d, col) in enumerate(steps + [("total", None, C["violet"])]):
         x = ox + 25 + k * (bw + 22)
         a, b = (tot, tot + d) if d is not None else (0, tot)
@@ -159,9 +160,28 @@ def thumb_b():
     return BASE % dict(C, body=body)
 
 
+def thumb_simple():
+    """Owner's request: only the keyword, the example and the formula, plus "in 20 mins"."""
+    f, fh = formula_svg(540)
+    pts, pw, ph = points_svg(540, 290)
+    body = f"""
+<div class="h" style="position:absolute;left:44px;top:34px;font-size:100px;white-space:nowrap;color:{C['violet']}">NAIVE BAYES EXPLAINED</div>
+<div class="h" style="position:absolute;left:48px;top:140px;font-size:58px;white-space:nowrap;letter-spacing:-1px;color:{C['warn']}">WITH EXAMPLE &amp; FORMULA</div>
+<div class="card" style="position:absolute;left:44px;top:250px;width:590px;height:{fh + 96:.0f}px">
+  <div style="position:absolute;left:24px;top:24px">{f}</div>
+  {"".join(f'<div class="lab" style="position:absolute;left:{int(x * 0.86)}px;bottom:16px;color:{C[col]}">{txt}</div>' for txt, col, x in FORMULA_LABELS)}
+</div>
+<div class="h" style="position:absolute;left:48px;top:{250 + fh + 140:.0f}px;font-size:80px;letter-spacing:-1px;color:{C['aqua']}">IN 20 MINS</div>
+<div class="card" style="position:absolute;left:660px;top:250px;width:{pw + 20}px;height:{ph + 58}px">
+  <div style="position:absolute;left:20px;top:12px;font-size:22px;font-weight:800;color:{C['ink2']}">example: “URGENT: free lunch at the meeting”</div>
+  <svg style="position:absolute;left:10px;top:46px" width="{pw}" height="{ph}" viewBox="0 0 {pw} {ph}">{pts}</svg>
+</div>"""
+    return BASE % dict(C, body=body)
+
+
 if __name__ == "__main__":
     shots = []
-    for name, html in (("thumbnail_A.png", thumb_a()), ("thumbnail_B.png", thumb_b())):
+    for name, html in (("thumbnail.png", thumb_simple()),):
         h = HERE / "build" / name.replace(".png", ".html"); h.write_text(html); shots.append((str(h.resolve()), str(OUT / name)))
     js = HERE / "build" / "shot.js"
     js.write_text("""const { chromium } = require('playwright');
@@ -170,6 +190,5 @@ for (const [src, dst] of JSON.parse(process.argv[2])) { await p.goto('file://' +
 await b.close(); })();""")
     subprocess.run(["node", str(js), json.dumps(shots)], check=True)
     from PIL import Image
-    for n in ("A", "B"):
-        im = Image.open(OUT / f"thumbnail_{n}.png"); print(n, im.size)
-        im.resize((320, 180), Image.LANCZOS).save(HERE / "build" / f"thumb_{n}_phone.png")
+    im = Image.open(OUT / "thumbnail.png"); print(im.size)
+    im.resize((320, 180), Image.LANCZOS).save(HERE / "build" / "thumb_phone.png")

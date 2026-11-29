@@ -59,7 +59,7 @@ Training inbox: 1,000 emails, 300 spam and 700 real (prior 3 : 7).
 
 📺 RELATED VIDEOS
 • Bayes' Theorem Explained Simply, With Real Examples | Machine Learning, Data Science, Finance & CS: https://www.youtube.com/watch?v=QpYlwLb8UmE
-• Next: Probability for Machine Learning: The Basics You Actually Need (coming soon, subscribe so you don't miss it)
+• Next: Logistic Regression Explained: Who Survived the Titanic? (coming soon, subscribe so you don't miss it)
 
 🎓 MORE FROM MATH LAB TV
 • Standard Deviation Explained Visually | Stats, Machine Learning & Data Science: https://www.youtube.com/watch?v=N5MXIQOKjoQ

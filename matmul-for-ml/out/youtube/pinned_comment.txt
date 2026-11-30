@@ -1,0 +1,9 @@
+📌 Quick summary: each cell of a matrix product is one row of the first matrix dotted with one column of the second (3:40). Check the shapes first: (n × k) · (k × m) gives n × m (6:48). One neural-network layer is one matrix multiplication (10:45).
+
+Worth adding:
+1️⃣ "Most of an AI's computing is matrix multiplication" (1:58) is a rule of thumb for modern neural networks, not an exact figure; the bar on screen is an illustration.
+2️⃣ Real layers also add a bias and apply an activation (the "bend", 11:57). Those are cheap steps; the multiplication is the heavy part.
+3️⃣ Code conventions vary: many libraries store a layer's weights one row per output, which is why you often see inputs @ W.T (10:27). In NumPy, * is cell-by-cell and @ is matrix multiplication.
+4️⃣ With ordinary numbers order never matters; with matrices A·B and B·A are usually different, even when both shapes fit.
+
+Where else have you seen "amounts × prices" hiding in plain sight? 👇

@@ -297,7 +297,7 @@
    "series": "ai-ml",
    "order": 9,
    "phase": 1,
-   "status": "in-production",
+   "status": "produced",
    "visual": "a batch of data rows sliding across a weight matrix, each dot product lighting the row and column it came from, the output shape assembling",
    "covers": "the row by column rule shown as a row of dot products, shapes and why the inner dimensions must match, a worked two by three times three by two, one layer of a network as a single multiplication, why order matters, what the transpose is for, why hardware is built to do exactly this",
    "links": {
@@ -314,7 +314,15 @@
    },
    "production": {
     "folder": "matmul-for-ml",
-    "branch": "claude/lucid-franklin-8nsimw"
+    "branch": "claude/lucid-franklin-8nsimw",
+    "length": "19:24",
+    "video": "matmul-for-ml/out/matmul_for_ml.mp4",
+    "package": "matmul-for-ml/out/youtube/",
+    "youtube_title": "Matrix Multiplication for Machine Learning: A Visual Guide | Data Science, Finance & CS",
+    "running_example": "Maya [4,1,2] and Leo [2,3,1] buy apples, bread, milk; Corner Shop prices [1,3,2], Big Market [2,2,1]: A(2x3)·B(3x2) = [[11,12],[13,11]]; layer: third shopper Sam [1,2,3] -> [13,9]",
+    "hook": "Two flatmates, two shopping lists, two shops: four little sums say Maya should use the Corner Shop and Leo the Big Market",
+    "callbacks": [],
+    "teaser_next": "linear-regression"
    },
    "youtube": null,
    "notes": ""

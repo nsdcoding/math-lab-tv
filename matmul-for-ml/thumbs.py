@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Two 1280x720 thumbnails (A/B) for YouTube Test & compare, rendered from HTML with Playwright.
-TEMPLATE: FILL HEADLINE, FORMULA_TEX, FORMULA_LABELS, TILES, HOOK_HTML and diagram_svg() (thumbnail B).
 Generated stickers (scripts/sticker.py) may be placed with <img src="file://..."> when they add a human element.
 
 Both lead with the keyword headline "BAYES' THEOREM / EXPLAINED VISUALLY" and the colour-coded formula
@@ -18,24 +17,20 @@ MINS = round(json.loads((HERE / "timings.json").read_text())["total"] / 60)
 C = dict(bg="#1a1a19", blue="#3987e5", orange="#d95926", aqua="#199e70", violet="#9085e9", warn="#fab219",
          ink="#f0efec", ink2="#c3c2b7", muted="#898781", red="#d03b3b", card="#22221f")
 
-# ── FILL per video ────────────────────────────────────────────────────
-HEADLINE = ("BAYES'<br>THEOREM", "EXPLAINED VISUALLY")       # keyword headline (big, 2 lines) + subline
-HEADLINE_ONE_LINE = "BAYES' THEOREM"                           # thumbnail B
-FORMULA_TEX = r"{\color{vio}P(A\mid B)} = \frac{{\color{aq}P(B\mid A)}\,{\color{wa}P(A)}}{P(B)}"  # colours: vio aq wa ink
-FORMULA_LABELS = [("the real chance", "violet", 34), ("test hit rate", "aqua", 250), ("base rate", "warn", 420)]  # (text, colour, x)
-TILES = [("MACHINE LEARNING", "precision vs recall", "violet", "ICON_ML"),
-         ("DATA SCIENCE", "update beliefs with data", "aqua", "ICON_DS"),
-         ("FINANCE", "fraud alerts &amp; signals", "warn", "ICON_FIN"),
-         ("COMPUTER SCIENCE", "naive Bayes spam filters", "blue", "ICON_CS")]
-HOOK_HTML = ("a <span style='color:#199e70'>positive</span> test: <span style='color:#898781;text-decoration:line-through;"
-             "text-decoration-color:#d03b3b;text-decoration-thickness:4px'>90%</span> → <span style='color:#9085e9'>8%</span>")
-
-# EXAMPLE diagram for thumbnail B (Bayes): the same crowd as the video (common.py): 40 x 25, sick = column 0 top ten rows, 99 scattered false alarms
-COLS, ROWS = 40, 25
-SICK = [(0, ROWS - 1 - k) for k in range(10)]
-_sick = set(SICK)
-HEALTHY = [(c, r) for r in range(ROWS - 1, -1, -1) for c in range(COLS) if (c, r) not in _sick]
-FALSE_POS = [HEALTHY[k] for k in sorted(np.random.default_rng(7).choice(990, 99, replace=False))]
+# ── per video ────────────────────────────────────────────────────
+HEADLINE = ("MATRIX<br>MULTIPLICATION", "EXPLAINED VISUALLY")
+HEADLINE_ONE_LINE = "MATRIX MULTIPLICATION"
+FORMULA_TEX = r"{\color{vio}(AB)_{ij}} = {\color{wa}\sum_{k}}\, {\color{bl}A_{ik}}\, {\color{or}B_{kj}}"
+FORMULA_LABELS = [("answer cell", "violet", 22), ("add up", "warn", 196), ("row of A", "blue", 300), ("col of B", "orange", 420)]
+TILES = [("MACHINE LEARNING", "1 layer = 1 multiply", "violet", "ICON_ML"),
+         ("DATA SCIENCE", "score users × films", "aqua", "ICON_DS"),
+         ("FINANCE", "every portfolio, every day", "warn", "ICON_FIN"),
+         ("COMPUTER SCIENCE", "3D graphics &amp; GPUs", "blue", "ICON_CS")]
+HOOK_HTML = ("<span style='color:#3987e5'>row</span> meets <span style='color:#d95926'>column</span> → "
+             "<span style='color:#9085e9'>one answer cell</span>")
+A_VALS = [[4, 1, 2], [2, 3, 1]]
+B_VALS = [[1, 2], [3, 2], [2, 1]]
+R_VALS = [[11, 12], [13, 11]]
 
 
 def formula_svg(width):
@@ -43,7 +38,7 @@ def formula_svg(width):
     d = HERE / "build" / "tex"; d.mkdir(parents=True, exist_ok=True)
     (d / "f.tex").write_text(r"""\documentclass[preview,border=2pt]{standalone}
 \usepackage{xcolor,amsmath}
-\definecolor{vio}{HTML}{9085E9}\definecolor{aq}{HTML}{199E70}\definecolor{wa}{HTML}{FAB219}\definecolor{ink}{HTML}{F0EFEC}
+\definecolor{vio}{HTML}{9085E9}\definecolor{aq}{HTML}{199E70}\definecolor{wa}{HTML}{FAB219}\definecolor{ink}{HTML}{F0EFEC}\definecolor{bl}{HTML}{3987E5}\definecolor{or}{HTML}{D95926}
 \begin{document}
 \color{ink}$\displaystyle """ + FORMULA_TEX + r"""$
 \end{document}
@@ -58,26 +53,35 @@ def formula_svg(width):
     return svg, h
 
 
-def crowd_svg(cell):
-    """The 1,000-person grid: 9 real positives (orange, ringed), 99 false alarms (blue, ringed), rest dimmed."""
-    tp, fp = set(SICK[:9]), set(FALSE_POS)
+def mat_svg(vals, x0, y0, cell, col, hi_row=None, hi_col=None, hi_cell=None, fs=40):
+    """A bracketed matrix of numbered cells; highlighted row/column/cell get a thick yellow border."""
     out = []
-    for r in range(ROWS):
-        for c in range(COLS):
-            x, y = c * cell, (ROWS - 1 - r) * cell
-            k = (c, r)
-            if k in tp:
-                col, op = C["orange"], 1
-            elif k in fp:
-                col, op = C["blue"], 1
-            elif k in _sick:
-                col, op = C["orange"], 0.35
-            else:
-                col, op = "#4a4a46", 1
-            out.append(f'<rect x="{x + 1}" y="{y + 1}" width="{cell - 2}" height="{cell - 2}" fill="{col}" opacity="{op}"/>')
-            if k in tp or k in fp:
-                out.append(f'<rect x="{x - 0.5}" y="{y - 0.5}" width="{cell + 1}" height="{cell + 1}" fill="none" stroke="{C["aqua"]}" stroke-width="2"/>')
-    return "\n".join(out), COLS * cell, ROWS * cell
+    R, Cn = len(vals), len(vals[0]); g = 8
+    for i in range(R):
+        for j in range(Cn):
+            x, y = x0 + j * (cell + g), y0 + i * (cell + g)
+            hi = (i == hi_row) or (j == hi_col) or ((i, j) == hi_cell)
+            out.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="8" fill="{C["card"]}" '
+                       f'stroke="{C["warn"] if hi else "#4a4a46"}" stroke-width="{5 if hi else 2}"/>')
+            out.append(f'<text x="{x + cell / 2}" y="{y + cell / 2 + fs * 0.36}" text-anchor="middle" font-size="{fs}" '
+                       f'font-weight="800" fill="{col}">{vals[i][j]}</text>')
+    w = Cn * cell + (Cn - 1) * g; h = R * cell + (R - 1) * g
+    for xb, d in ((x0 - 10, 1), (x0 + w + 10, -1)):
+        out.append(f'<polyline points="{xb + 14 * d},{y0 - 8} {xb},{y0 - 8} {xb},{y0 + h + 8} {xb + 14 * d},{y0 + h + 8}" '
+                   f'fill="none" stroke="{col}" stroke-width="5"/>')
+    return "\n".join(out), w, h
+
+
+def diagram_svg():
+    cell = 74
+    yA = 20 + (3 * cell + 16 - (2 * cell + 8)) / 2
+    a, aw, ah = mat_svg(A_VALS, 20, yA, cell, C["blue"], hi_row=0)
+    b, bw, bh = mat_svg(B_VALS, aw + 110, 20, cell, C["orange"], hi_col=0)
+    r, rw, rh = mat_svg(R_VALS, aw + 110 + bw + 110, yA, cell, C["violet"], hi_cell=(0, 0))
+    dot = f'<text x="{aw + 65}" y="{yA + ah / 2 + 20}" text-anchor="middle" font-size="60" font-weight="900" fill="{C["ink"]}">·</text>'
+    eq = f'<text x="{aw + 110 + bw + 55}" y="{yA + ah / 2 + 18}" text-anchor="middle" font-size="54" font-weight="700" fill="{C["muted"]}">=</text>'
+    W = aw + 110 + bw + 110 + rw + 30
+    return a + b + r + dot + eq, W, 20 + bh + 20
 
 
 def tile(title, outcome, col, icon):
@@ -96,28 +100,25 @@ def ICON_ML(col):   # small neural network: 3 -> 4 -> 2 nodes
     return lines + dots
 
 
-def ICON_DS(col):   # prior (wide) narrowing into posterior (tall)
-    import math
-    def path(mu, sd, peak):
-        pts = [(x, 72 - peak * math.exp(-0.5 * ((x - mu) / sd) ** 2)) for x in range(4, 107, 3)]
-        return "M" + " L".join(f"{x:.0f},{y:.1f}" for x, y in pts)
-    return (f'<line x1="4" y1="72" x2="106" y2="72" stroke="{C["ink2"]}" stroke-width="3"/>'
-            f'<path d="{path(62, 22, 26)}" fill="none" stroke="{C["warn"]}" stroke-width="4"/>'
-            f'<path d="{path(48, 9, 60)}" fill="none" stroke="{C["violet"]}" stroke-width="4"/>')
+def ICON_DS(col):   # users x films score grid with one top cell
+    out = []
+    for i in range(3):
+        for j in range(4):
+            top = (i, j) == (1, 2)
+            out.append(f'<rect x="{12 + j * 22}" y="{8 + i * 22}" width="18" height="18" rx="3" fill="{C["warn"] if top else "none"}" stroke="{col}" stroke-width="3"/>')
+    return "".join(out)
 
 
-def ICON_FIN(col):  # credit card with an alert badge
-    return (f'<rect x="6" y="14" width="76" height="50" rx="8" fill="none" stroke="{col}" stroke-width="4"/>'
-            f'<rect x="6" y="26" width="76" height="10" fill="{col}" opacity="0.7"/>'
-            f'<circle cx="86" cy="58" r="17" fill="{C["red"]}"/>'
-            f'<rect x="83.5" y="47" width="5" height="13" rx="2" fill="{C["ink"]}"/><circle cx="86" cy="66" r="3" fill="{C["ink"]}"/>')
+def ICON_FIN(col):  # rising price line over bars
+    bars = "".join(f'<rect x="{14 + k * 22}" y="{70 - h}" width="14" height="{h}" fill="{col}" opacity="0.6"/>' for k, h in enumerate([20, 32, 26, 46]))
+    return bars + f'<polyline points="10,52 32,40 54,46 76,22 100,10" fill="none" stroke="{C["ink"]}" stroke-width="4"/>'
 
 
-def ICON_CS(col):   # envelope with a red flag
-    return (f'<rect x="8" y="18" width="70" height="48" rx="5" fill="none" stroke="{col}" stroke-width="4"/>'
-            f'<polyline points="8,20 43,46 78,20" fill="none" stroke="{col}" stroke-width="4"/>'
-            f'<line x1="92" y1="10" x2="92" y2="70" stroke="{C["ink2"]}" stroke-width="4"/>'
-            f'<polygon points="92,10 108,17 92,26" fill="{C["red"]}"/>')
+
+def ICON_CS(col):   # wireframe cube
+    f = [(30, 26), (74, 26), (74, 70), (30, 70)]; b = [(x + 18, y - 18) for x, y in f]
+    ln = lambda p, q: f'<line x1="{p[0]}" y1="{p[1]}" x2="{q[0]}" y2="{q[1]}" stroke="{col}" stroke-width="4"/>'
+    return "".join(ln(f[k], f[(k + 1) % 4]) + ln(b[k], b[(k + 1) % 4]) + ln(f[k], b[k]) for k in range(4))
 
 
 BASE = """<!doctype html><html><head><meta charset="utf-8"><style>
@@ -133,44 +134,41 @@ svg text{font-family:'Inter'}
 def thumb_a():
     f, fh = formula_svg(470)
     body = f"""
-<div class="h" style="position:absolute;left:50px;top:34px;font-size:124px;color:{C['violet']}">{HEADLINE[0]}</div>
-<div class="h" style="position:absolute;left:54px;top:268px;font-size:58px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
-<div class="card" style="position:absolute;left:50px;top:362px;width:600px;height:{fh + 92:.0f}px">
+<div class="h" style="position:absolute;left:50px;top:40px;font-size:70px;color:{C['violet']}">{HEADLINE[0]}</div>
+<div class="h" style="position:absolute;left:54px;top:196px;font-size:52px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
+<div class="card" style="position:absolute;left:50px;top:300px;width:600px;height:{fh + 92:.0f}px">
   <div style="position:absolute;left:62px;top:22px">{f}</div>
   {"".join(f'<div class="lab" style="position:absolute;left:{x}px;bottom:16px;color:{C[col]}">{txt}</div>' for txt, col, x in FORMULA_LABELS)}
 </div>
-<div style="position:absolute;left:54px;top:{362 + fh + 92 + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>
+<div style="position:absolute;left:54px;top:{300 + fh + 92 + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>
 <div style="position:absolute;left:720px;top:40px;font-size:30px;font-weight:900;letter-spacing:1px;color:{C['ink2']}">WHERE YOU'LL USE IT</div>
 <div style="position:absolute;left:720px;top:96px;display:grid;grid-template-columns:250px 250px;gap:18px">
   {"".join(tile(a, b, C[col], globals()[ic]) for a, b, col, ic in TILES)}
 </div>
-<div style="position:absolute;left:720px;top:532px;font-size:30px;font-weight:800;color:{C['ink']}">
+<div style="position:absolute;left:720px;top:536px;font-size:26px;font-weight:800;color:{C['ink']}">
   {HOOK_HTML}</div>"""
     return BASE % dict(C, body=body)
 
 
-def thumb_b():   # FILL: replace crowd_svg and the right-hand panel with this video's running-example diagram
+def thumb_b():
     f, fh = formula_svg(400)
-    grid, gw, gh = crowd_svg(13)
+    dg, dw, dh = diagram_svg()
     body = f"""
-<div class="h" style="position:absolute;left:50px;top:30px;font-size:112px;color:{C['violet']}">{HEADLINE_ONE_LINE}</div>
-<div class="h" style="position:absolute;left:54px;top:146px;font-size:56px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
-<div class="card" style="position:absolute;left:836px;top:156px;width:396px;height:{fh + 40:.0f}px">
-  <div style="position:absolute;left:18px;top:20px">{f.replace("width='400'", "width='360'").replace(f"height='{fh:.0f}'", f"height='{fh * 0.9:.0f}'")}</div></div>
-<div style="position:absolute;left:54px;top:236px;font-size:30px;font-weight:800">1,000 people take the test</div>
-<svg style="position:absolute;left:54px;top:286px" width="{gw}" height="{gh}" viewBox="0 0 {gw} {gh}">{grid}</svg>
-<div style="position:absolute;left:{54 + gw + 30}px;top:340px;font-size:64px;color:{C['ink2']}">→</div>
-<div style="position:absolute;left:{54 + gw + 110}px;top:318px;line-height:1.05">
-  <div style="font-size:30px;font-weight:800;color:{C['aqua']}">108 test POSITIVE</div>
-  <div class="h" style="font-size:70px;margin-top:14px"><span style="color:{C['orange']}">9</span>
-    <span style="font-size:34px;color:{C['orange']};letter-spacing:0">really have it</span></div>
-  <div class="h" style="font-size:70px;margin-top:6px"><span style="color:{C['blue']}">99</span>
-    <span style="font-size:34px;color:{C['blue']};letter-spacing:0">false alarms</span></div>
-  <div style="margin-top:18px;display:flex;align-items:baseline;gap:16px">
-    <span class="h" style="font-size:96px;color:{C['violet']}">8%</span>
-    <span style="font-size:30px;font-weight:800;color:{C['violet']}">real chance</span></div>
+<div class="h" style="position:absolute;left:50px;top:30px;font-size:82px;color:{C['violet']}">{HEADLINE_ONE_LINE}</div>
+<div class="h" style="position:absolute;left:54px;top:122px;font-size:50px;letter-spacing:-1px;color:{C['warn']}">{HEADLINE[1]}</div>
+<div style="position:absolute;left:54px;top:200px;font-size:28px;font-weight:800;color:{C['ink2']}">
+  <span style="color:{C['blue']}">baskets</span> · <span style="color:{C['orange']}">prices</span> = <span style="color:{C['violet']}">totals</span></div>
+<svg style="position:absolute;left:40px;top:250px" width="{dw}" height="{dh}" viewBox="0 0 {dw} {dh}">{dg}</svg>
+<div style="position:absolute;left:{60 + dw}px;top:270px;line-height:1.1">
+  <div style="font-size:30px;font-weight:800;color:{C['ink2']}">Maya at the Corner Shop</div>
+  <div class="h" style="font-size:52px;margin-top:14px;letter-spacing:-1px">
+    <span style="color:{C['blue']}">4</span>×<span style="color:{C['orange']}">1</span> +
+    <span style="color:{C['blue']}">1</span>×<span style="color:{C['orange']}">3</span> +
+    <span style="color:{C['blue']}">2</span>×<span style="color:{C['orange']}">2</span></div>
+  <div style="margin-top:10px;display:flex;align-items:baseline;gap:16px">
+    <span class="h" style="font-size:110px;color:{C['violet']}">= 11</span></div>
 </div>
-<div style="position:absolute;left:54px;top:{286 + gh + 26:.0f}px" class="badge">Explained in {MINS} minutes</div>"""
+<div style="position:absolute;left:54px;top:{250 + dh + 30:.0f}px" class="badge">Explained in {MINS} minutes</div>"""
     return BASE % dict(C, body=body)
 
 

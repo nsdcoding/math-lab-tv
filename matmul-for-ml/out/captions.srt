@@ -1,0 +1,1627 @@
+1
+00:00:00,600 --> 00:00:04,122
+Maya and Leo share a flat, and every Saturday they each go food
+
+2
+00:00:04,122 --> 00:00:04,730
+shopping.
+
+3
+00:00:05,080 --> 00:00:07,882
+Maya needs four apples, one loaf of bread,
+
+4
+00:00:07,882 --> 00:00:09,520
+and two cartons of milk.
+
+5
+00:00:09,870 --> 00:00:12,457
+Leo needs two apples, three loaves of bread,
+
+6
+00:00:12,457 --> 00:00:14,180
+and one carton of milk.
+
+7
+00:00:14,530 --> 00:00:16,519
+There are two shops on their street.
+
+8
+00:00:16,519 --> 00:00:18,950
+The Corner Shop, and the Big Market.
+
+9
+00:00:19,300 --> 00:00:22,686
+At the Corner Shop, apples are one dollar each,
+
+10
+00:00:22,686 --> 00:00:25,020
+bread is three dollars, and milk is two.
+
+11
+00:00:25,370 --> 00:00:28,304
+At the Big Market, apples are two dollars,
+
+12
+00:00:28,304 --> 00:00:31,030
+bread is two dollars, and milk is just one.
+
+13
+00:00:31,380 --> 00:00:33,280
+So, which shop should each of them go to?
+
+14
+00:00:34,280 --> 00:00:36,840
+Maya at the Corner Shop pays eleven dollars.
+
+15
+00:00:36,840 --> 00:00:38,450
+At the Big Market, twelve.
+
+16
+00:00:38,800 --> 00:00:40,889
+Leo at the Corner Shop pays thirteen.
+
+17
+00:00:40,889 --> 00:00:42,990
+At the Big Market, eleven.
+
+18
+00:00:43,340 --> 00:00:44,402
+So they should split up.
+
+19
+00:00:44,402 --> 00:00:47,655
+Maya saves a dollar at the Corner Shop, and Leo saves two at the
+
+20
+00:00:47,655 --> 00:00:48,380
+Big Market.
+
+21
+00:00:49,380 --> 00:00:51,207
+That took four little sums.
+
+22
+00:00:51,207 --> 00:00:52,070
+Not hard.
+
+23
+00:00:52,420 --> 00:00:55,260
+But now imagine a million shoppers, a thousand items,
+
+24
+00:00:55,260 --> 00:00:56,280
+and a thousand shops.
+
+25
+00:00:56,630 --> 00:00:58,908
+That is the exact kind of sum an AI does,
+
+26
+00:00:58,908 --> 00:01:01,780
+billions of times, every time it answers you.
+
+27
+00:01:02,780 --> 00:01:06,535
+The tool that does all of those sums in one go is called matrix
+
+28
+00:01:06,535 --> 00:01:07,860
+multiplication.
+
+29
+00:01:08,860 --> 00:01:10,564
+Welcome to Math Lab TV.
+
+30
+00:01:10,564 --> 00:01:13,010
+Where math is something you can see.
+
+31
+00:01:13,710 --> 00:01:16,305
+Today you will learn how to multiply two matrices,
+
+32
+00:01:16,305 --> 00:01:18,730
+by matching every row with every column.
+
+33
+00:01:19,080 --> 00:01:21,067
+You will see the shape rule that tells you,
+
+34
+00:01:21,067 --> 00:01:24,060
+in one glance, whether a multiplication works.
+
+35
+00:01:24,410 --> 00:01:27,736
+And you will see why one layer of a neural network is a single
+
+36
+00:01:27,736 --> 00:01:31,110
+matrix multiplication, and why chips are built for it.
+
+37
+00:01:31,710 --> 00:01:33,970
+Why should you care about this one operation?
+
+38
+00:01:34,320 --> 00:01:37,720
+Because almost everything in machine learning is a table of
+
+39
+00:01:37,720 --> 00:01:38,340
+numbers.
+
+40
+00:01:38,690 --> 00:01:41,588
+A photo is a table of pixel brightness values.
+
+41
+00:01:41,588 --> 00:01:43,868
+A spreadsheet of customers is a table.
+
+42
+00:01:43,868 --> 00:01:48,030
+Even a sentence, inside an AI, becomes a table of numbers.
+
+43
+00:01:48,380 --> 00:01:52,661
+And a model, at its heart, is also just tables of numbers,
+
+44
+00:01:52,661 --> 00:01:53,560
+called weights.
+
+45
+00:01:53,910 --> 00:01:57,044
+Matrix multiplication is how the data table meets the weight
+
+46
+00:01:57,044 --> 00:01:57,460
+table.
+
+47
+00:01:58,260 --> 00:02:01,841
+When you chat with an AI, or your phone recognises a face,
+
+48
+00:02:01,841 --> 00:02:05,620
+most of the computing it does is exactly this operation.
+
+49
+00:02:06,620 --> 00:02:10,886
+So if you understand this one idea, you understand the engine
+
+50
+00:02:10,886 --> 00:02:12,230
+room of modern AI.
+
+51
+00:02:12,580 --> 00:02:13,669
+And here's the good news.
+
+52
+00:02:13,669 --> 00:02:16,500
+You already did it, a minute ago, with Maya's shopping.
+
+53
+00:02:17,500 --> 00:02:19,000
+Let's start with the smallest piece.
+
+54
+00:02:19,350 --> 00:02:21,974
+Look at Maya's list. It's just three numbers,
+
+55
+00:02:21,974 --> 00:02:25,280
+in a fixed order. Four, one, two.
+
+56
+00:02:25,630 --> 00:02:29,414
+In maths, an ordered list of numbers like this is called a
+
+57
+00:02:29,414 --> 00:02:30,080
+vector.
+
+58
+00:02:30,430 --> 00:02:33,810
+The order matters. The first number is always apples,
+
+59
+00:02:33,810 --> 00:02:36,980
+the second is always bread, the third is always milk.
+
+60
+00:02:37,330 --> 00:02:39,642
+The Corner Shop's prices are a vector too.
+
+61
+00:02:39,642 --> 00:02:41,000
+One, three, two.
+
+62
+00:02:41,350 --> 00:02:43,488
+Now, how do you get Maya's total?
+
+63
+00:02:43,488 --> 00:02:44,770
+You match up the pairs.
+
+64
+00:02:45,120 --> 00:02:47,168
+Four apples at one dollar each.
+
+65
+00:02:47,168 --> 00:02:48,200
+That's four dollars.
+
+66
+00:02:48,550 --> 00:02:50,629
+One loaf at three dollars.
+
+67
+00:02:50,629 --> 00:02:51,380
+That's three.
+
+68
+00:02:51,730 --> 00:02:54,005
+Two cartons of milk at two dollars.
+
+69
+00:02:54,005 --> 00:02:54,910
+That's four more.
+
+70
+00:02:55,260 --> 00:02:58,620
+Then add them all up. Four, plus three, plus four.
+
+71
+00:02:58,620 --> 00:03:00,080
+Eleven dollars.
+
+72
+00:03:01,280 --> 00:03:04,067
+Multiply the matching pairs, then add them up.
+
+73
+00:03:04,067 --> 00:03:05,780
+That's called a dot product.
+
+74
+00:03:06,780 --> 00:03:10,060
+People often write it with a small dot between the two lists.
+
+75
+00:03:10,410 --> 00:03:12,689
+And there's a bigger idea hiding in here.
+
+76
+00:03:12,689 --> 00:03:16,170
+A dot product measures how much one list lines up with another.
+
+77
+00:03:16,520 --> 00:03:20,010
+Maya buys lots of apples, and apples are cheap at the Corner
+
+78
+00:03:20,010 --> 00:03:22,494
+Shop. So the big numbers meet small numbers,
+
+79
+00:03:22,494 --> 00:03:23,940
+and her total stays low.
+
+80
+00:03:24,290 --> 00:03:27,793
+Leo buys lots of bread, and bread is expensive there.
+
+81
+00:03:27,793 --> 00:03:31,040
+Big meets big, and his total climbs to thirteen.
+
+82
+00:03:32,040 --> 00:03:36,207
+Keep that in mind. Later, a neural network will use exactly this
+
+83
+00:03:36,207 --> 00:03:39,533
+to ask: how well does this input match the pattern I'm looking
+
+84
+00:03:39,533 --> 00:03:39,960
+for?
+
+85
+00:03:40,960 --> 00:03:44,058
+One dot product gives one total.
+
+86
+00:03:44,058 --> 00:03:46,370
+But we wanted all four totals.
+
+87
+00:03:46,370 --> 00:03:48,380
+Two shoppers, at two shops.
+
+88
+00:03:48,730 --> 00:03:51,789
+So let's stack the shopping lists on top of each other,
+
+89
+00:03:51,789 --> 00:03:53,320
+one row per shopper.
+
+90
+00:03:53,670 --> 00:03:57,425
+A rectangle of numbers like this is called a matrix.
+
+91
+00:03:57,425 --> 00:04:00,170
+This one has two rows and three columns.
+
+92
+00:04:00,520 --> 00:04:03,091
+We call it a two by three matrix.
+
+93
+00:04:03,091 --> 00:04:04,837
+Rows first, then columns.
+
+94
+00:04:04,837 --> 00:04:05,580
+Always.
+
+95
+00:04:06,380 --> 00:04:08,570
+Let's call it A, for the baskets.
+
+96
+00:04:08,920 --> 00:04:12,190
+Now stand the prices up, one column per shop.
+
+97
+00:04:12,540 --> 00:04:16,137
+Each row is one item, each column is one shop.
+
+98
+00:04:16,137 --> 00:04:17,936
+That makes it three by two.
+
+99
+00:04:17,936 --> 00:04:20,180
+Let's call it B, for the prices.
+
+100
+00:04:20,530 --> 00:04:23,538
+Here is the whole rule of matrix multiplication,
+
+101
+00:04:23,538 --> 00:04:24,830
+in one sentence.
+
+102
+00:04:25,430 --> 00:04:28,295
+Each answer cell is a row from the first matrix,
+
+103
+00:04:28,295 --> 00:04:30,720
+dotted with a column from the second.
+
+104
+00:04:31,920 --> 00:04:35,900
+Top left cell. Maya's row, meets the Corner Shop column.
+
+105
+00:04:36,250 --> 00:04:41,550
+Four times one, plus one times three, plus two times two.
+
+106
+00:04:41,550 --> 00:04:42,640
+Eleven.
+
+107
+00:04:43,440 --> 00:04:46,549
+Top right cell. Maya's row again, but now it meets the Big
+
+108
+00:04:46,549 --> 00:04:47,590
+Market column.
+
+109
+00:04:47,940 --> 00:04:52,964
+Four times two, plus one times two, plus two times one.
+
+110
+00:04:52,964 --> 00:04:54,987
+Eight, plus two, plus two.
+
+111
+00:04:54,987 --> 00:04:55,480
+Twelve.
+
+112
+00:04:56,280 --> 00:05:00,000
+Bottom left. Leo's row, meets the Corner Shop column.
+
+113
+00:05:00,350 --> 00:05:05,977
+Two times one, plus three times three, plus one times two.
+
+114
+00:05:05,977 --> 00:05:08,189
+Two, plus nine, plus two.
+
+115
+00:05:08,189 --> 00:05:09,030
+Thirteen.
+
+116
+00:05:09,830 --> 00:05:13,710
+And bottom right. Leo's row, meets the Big Market column.
+
+117
+00:05:14,060 --> 00:05:18,406
+Two times two, plus three times two, plus one times one.
+
+118
+00:05:18,406 --> 00:05:20,449
+Four, plus six, plus one.
+
+119
+00:05:20,449 --> 00:05:21,360
+Eleven.
+
+120
+00:05:22,560 --> 00:05:25,723
+And there it is. The same four totals we worked out for Maya and
+
+121
+00:05:25,723 --> 00:05:27,450
+Leo, now in one neat table.
+
+122
+00:05:28,950 --> 00:05:31,026
+Notice what each cell remembers.
+
+123
+00:05:31,026 --> 00:05:33,566
+The row it sits in tells you which shopper.
+
+124
+00:05:33,566 --> 00:05:35,410
+The column tells you which shop.
+
+125
+00:05:35,760 --> 00:05:40,434
+So, row two, column one, is always Leo's total at the Corner
+
+126
+00:05:40,434 --> 00:05:40,890
+Shop.
+
+127
+00:05:41,890 --> 00:05:43,568
+Here's a trick to picture it.
+
+128
+00:05:43,568 --> 00:05:46,520
+Imagine Maya's row tipping over, and sliding down the shop
+
+129
+00:05:46,520 --> 00:05:48,600
+column, like a key fitting a lock.
+
+130
+00:05:48,950 --> 00:05:52,020
+Every cell is just one key, in one lock.
+
+131
+00:05:53,020 --> 00:05:55,260
+We write the whole thing as A times B.
+
+132
+00:05:55,260 --> 00:05:57,720
+Or just A B, with nothing between them.
+
+133
+00:05:58,070 --> 00:06:01,847
+And here's the formula version, if you want it.
+
+134
+00:06:01,847 --> 00:06:06,100
+The cell in row i, column j, is the sum over k,
+
+135
+00:06:06,100 --> 00:06:08,630
+of A i k times B k j.
+
+136
+00:06:08,980 --> 00:06:12,981
+In plain words: i picks the row, j picks the column,
+
+137
+00:06:12,981 --> 00:06:17,259
+and k walks along the items, apples, bread and milk.
+
+138
+00:06:17,259 --> 00:06:20,820
+The big Greek letter sigma means add them all up.
+
+139
+00:06:21,820 --> 00:06:26,040
+It looks scary, but it is exactly what we just did by hand.
+
+140
+00:06:26,390 --> 00:06:30,198
+Try one yourself. Pause the video, and work out what Maya would
+
+141
+00:06:30,198 --> 00:06:34,010
+pay at the Big Market if its bread dropped to one dollar.
+
+142
+00:06:36,010 --> 00:06:41,284
+Four times two, plus one times one, plus two times one.
+
+143
+00:06:41,284 --> 00:06:43,572
+Eight, plus one, plus two.
+
+144
+00:06:43,572 --> 00:06:45,912
+Eleven. Now it's a tie.
+
+145
+00:06:45,912 --> 00:06:47,760
+Eleven at both shops.
+
+146
+00:06:48,760 --> 00:06:52,149
+Now, you can't multiply just any two matrices.
+
+147
+00:06:52,149 --> 00:06:53,730
+The shapes have to fit.
+
+148
+00:06:54,080 --> 00:06:56,412
+Write the shapes next to each other.
+
+149
+00:06:56,412 --> 00:06:58,730
+Two by three, times three by two.
+
+150
+00:06:59,080 --> 00:07:01,793
+The two inside numbers must be the same.
+
+151
+00:07:01,793 --> 00:07:03,480
+Here, both are three.
+
+152
+00:07:04,280 --> 00:07:08,430
+Why? Because Maya's row has three items, and each shop column
+
+153
+00:07:08,430 --> 00:07:13,110
+has three prices. Every item needs exactly one price.
+
+154
+00:07:13,460 --> 00:07:16,340
+Watch what happens if a shop only lists two prices.
+
+155
+00:07:16,690 --> 00:07:18,806
+Maya's milk has nothing to pair with.
+
+156
+00:07:18,806 --> 00:07:21,160
+The dot product can't be finished.
+
+157
+00:07:22,160 --> 00:07:24,320
+That's why the inside numbers must match.
+
+158
+00:07:24,320 --> 00:07:26,479
+It isn't a rule someone invented.
+
+159
+00:07:26,479 --> 00:07:29,070
+It's just that every item needs a price.
+
+160
+00:07:29,420 --> 00:07:32,423
+And the two outside numbers give you the shape of the answer.
+
+161
+00:07:32,423 --> 00:07:33,200
+Two by two.
+
+162
+00:07:34,200 --> 00:07:36,354
+Two shoppers, by two shops.
+
+163
+00:07:36,354 --> 00:07:38,860
+Exactly the shape of our table.
+
+164
+00:07:39,210 --> 00:07:41,421
+Here's the general rule.
+
+165
+00:07:41,421 --> 00:07:48,340
+An n by k matrix, times a k by m matrix, gives an n by m matrix.
+
+166
+00:07:48,690 --> 00:07:51,079
+n is how many rows of data you have.
+
+167
+00:07:51,079 --> 00:07:53,074
+m is how many outputs you want.
+
+168
+00:07:53,074 --> 00:07:56,670
+And k is the thing they share, which gets used up in the adding.
+
+169
+00:07:57,670 --> 00:08:00,597
+You can even count how much work it takes.
+
+170
+00:08:00,597 --> 00:08:03,524
+Each answer cell needs three multiplications,
+
+171
+00:08:03,524 --> 00:08:05,221
+and there are four cells.
+
+172
+00:08:05,221 --> 00:08:07,410
+Twelve multiplications in all.
+
+173
+00:08:07,760 --> 00:08:11,622
+In general, it's rows, times shared, times columns.
+
+174
+00:08:11,622 --> 00:08:14,831
+Remember that number, because it gets very big,
+
+175
+00:08:14,831 --> 00:08:15,690
+very fast.
+
+176
+00:08:16,690 --> 00:08:19,022
+Let's practise the rule with some shapes.
+
+177
+00:08:19,022 --> 00:08:21,340
+Three by four, times four by five?
+
+178
+00:08:21,690 --> 00:08:24,374
+The inside numbers match, so it works.
+
+179
+00:08:24,374 --> 00:08:26,340
+The answer is three by five.
+
+180
+00:08:26,690 --> 00:08:28,720
+Two by three, times two by three?
+
+181
+00:08:29,070 --> 00:08:31,721
+Inside, we have a three and a two.
+
+182
+00:08:31,721 --> 00:08:33,880
+They don't match, so it doesn't work.
+
+183
+00:08:34,880 --> 00:08:37,320
+Hold on to that one. It's coming back in a moment.
+
+184
+00:08:37,670 --> 00:08:41,803
+With ordinary numbers, three times five is the same as five
+
+185
+00:08:41,803 --> 00:08:44,200
+times three. Order doesn't matter.
+
+186
+00:08:44,550 --> 00:08:46,400
+With matrices, it usually does.
+
+187
+00:08:47,400 --> 00:08:50,890
+Let's try B times A. Prices first, then baskets.
+
+188
+00:08:51,240 --> 00:08:54,838
+Check the shapes. Three by two, times two by three.
+
+189
+00:08:54,838 --> 00:08:58,460
+The inside numbers are both two, so it does fit.
+
+190
+00:08:58,810 --> 00:09:01,416
+But the outside numbers say the answer is three by three.
+
+191
+00:09:01,416 --> 00:09:03,000
+A totally different size.
+
+192
+00:09:04,000 --> 00:09:06,530
+And what does the top left cell mean?
+
+193
+00:09:06,530 --> 00:09:09,927
+The Corner Shop's apple price times Maya's apples,
+
+194
+00:09:09,927 --> 00:09:13,612
+plus the Big Market's apple price times Leo's apples.
+
+195
+00:09:13,612 --> 00:09:16,940
+Eight. A bill that nobody ever pays.
+
+196
+00:09:17,290 --> 00:09:20,651
+The arithmetic works, but the answer means nothing for our
+
+197
+00:09:20,651 --> 00:09:21,290
+shoppers.
+
+198
+00:09:22,290 --> 00:09:24,689
+Think of it like getting dressed.
+
+199
+00:09:24,689 --> 00:09:26,711
+Socks, then shoes, is fine.
+
+200
+00:09:26,711 --> 00:09:30,640
+Shoes, then socks, is a very different result.
+
+201
+00:09:30,990 --> 00:09:33,911
+So in A B, the order carries meaning.
+
+202
+00:09:33,911 --> 00:09:36,613
+Rows of the first meet columns of the second.
+
+203
+00:09:36,613 --> 00:09:39,760
+Swap them, and you're asking a different question.
+
+204
+00:09:40,760 --> 00:09:42,651
+Remember the shape that didn't fit?
+
+205
+00:09:42,651 --> 00:09:44,750
+It happens all the time in real life.
+
+206
+00:09:45,100 --> 00:09:47,310
+Shops don't write their prices as columns.
+
+207
+00:09:47,310 --> 00:09:49,740
+On a price board, each shop is a row.
+
+208
+00:09:50,090 --> 00:09:53,842
+So now we have baskets, two by three, and price boards,
+
+209
+00:09:53,842 --> 00:09:57,632
+two by three. The inside numbers are three and two.
+
+210
+00:09:57,632 --> 00:09:58,110
+Stuck.
+
+211
+00:09:58,910 --> 00:10:01,143
+The fix is called the transpose.
+
+212
+00:10:01,143 --> 00:10:04,350
+You flip the table, so its rows become columns.
+
+213
+00:10:04,700 --> 00:10:08,173
+The Corner Shop row becomes the Corner Shop column.
+
+214
+00:10:08,173 --> 00:10:10,240
+Same numbers, just standing up.
+
+215
+00:10:10,590 --> 00:10:13,122
+We write it with a small T, up high.
+
+216
+00:10:13,122 --> 00:10:14,040
+B transpose.
+
+217
+00:10:14,390 --> 00:10:18,606
+Now the shapes are two by three, times three by two.
+
+218
+00:10:18,606 --> 00:10:20,444
+The inside numbers match.
+
+219
+00:10:20,444 --> 00:10:24,170
+And we get exactly the same answer as before.
+
+220
+00:10:25,170 --> 00:10:27,320
+Flip it twice, and you're back where you started.
+
+221
+00:10:27,670 --> 00:10:29,644
+This is not just a tidy trick.
+
+222
+00:10:29,644 --> 00:10:32,715
+Many machine learning libraries store weights the price board
+
+223
+00:10:32,715 --> 00:10:34,690
+way, one row per output.
+
+224
+00:10:35,040 --> 00:10:37,980
+So inside the code, you will see the data multiplied by the
+
+225
+00:10:37,980 --> 00:10:39,780
+transpose of the weights, all the time.
+
+226
+00:10:40,780 --> 00:10:43,215
+Whenever the shapes don't fit, don't panic.
+
+227
+00:10:43,215 --> 00:10:45,430
+Check whether one of them just needs a flip.
+
+228
+00:10:45,780 --> 00:10:48,515
+Now for the big one. What does this have to do with neural
+
+229
+00:10:48,515 --> 00:10:49,070
+networks?
+
+230
+00:10:49,420 --> 00:10:51,143
+Here's a tiny network layer.
+
+231
+00:10:51,143 --> 00:10:53,087
+Three numbers go in, on the left.
+
+232
+00:10:53,087 --> 00:10:55,030
+Two numbers come out, on the right.
+
+233
+00:10:55,380 --> 00:10:56,831
+Each line carries a weight.
+
+234
+00:10:56,831 --> 00:11:00,130
+A number that says how much that input counts for that output.
+
+235
+00:11:00,480 --> 00:11:02,404
+Let's put in Maya's basket.
+
+236
+00:11:02,404 --> 00:11:04,200
+Four, one, two.
+
+237
+00:11:04,550 --> 00:11:07,104
+And let's use the shop prices as the weights.
+
+238
+00:11:07,104 --> 00:11:09,870
+The Corner Shop's prices go to output one.
+
+239
+00:11:09,870 --> 00:11:12,000
+The Big Market's go to output two.
+
+240
+00:11:12,350 --> 00:11:15,084
+Each output takes every input, times its weight,
+
+241
+00:11:15,084 --> 00:11:15,960
+and adds them up.
+
+242
+00:11:16,310 --> 00:11:19,466
+That's a dot product. Output one is eleven.
+
+243
+00:11:19,466 --> 00:11:20,730
+Output two is twelve.
+
+244
+00:11:21,730 --> 00:11:24,360
+Each output is a little unit called a neuron.
+
+245
+00:11:24,360 --> 00:11:27,210
+And at its core, a neuron is just a dot product.
+
+246
+00:11:28,210 --> 00:11:29,754
+Remember the match idea.
+
+247
+00:11:29,754 --> 00:11:33,160
+A neuron gives a big output when the input lines up with its
+
+248
+00:11:33,160 --> 00:11:36,060
+weights. So each neuron is a little pattern detector.
+
+249
+00:11:36,860 --> 00:11:38,394
+Now look at the weights.
+
+250
+00:11:38,394 --> 00:11:41,463
+Line them up, one column per neuron.
+
+251
+00:11:41,463 --> 00:11:43,260
+That's our price matrix B.
+
+252
+00:11:44,260 --> 00:11:46,285
+So the whole layer is just one thing.
+
+253
+00:11:46,285 --> 00:11:48,730
+The input row, times the weight matrix.
+
+254
+00:11:49,080 --> 00:11:51,943
+In a real network, the weights aren't shop prices.
+
+255
+00:11:51,943 --> 00:11:54,787
+They are numbers the network learned from data.
+
+256
+00:11:54,787 --> 00:11:57,430
+But the multiplication is identical.
+
+257
+00:11:57,780 --> 00:12:01,022
+Real layers also add one extra number to each output,
+
+258
+00:12:01,022 --> 00:12:04,063
+and then bend the result a little, so the network can learn
+
+259
+00:12:04,063 --> 00:12:05,913
+curves, not just straight lines.
+
+260
+00:12:05,913 --> 00:12:08,752
+Those are quick steps after the multiplication.
+
+261
+00:12:08,752 --> 00:12:11,390
+The heavy lifting is the multiplication.
+
+262
+00:12:12,390 --> 00:12:15,930
+And now the best part. What if we have lots of inputs at once?
+
+263
+00:12:16,280 --> 00:12:19,151
+Say a third shopper, Sam, buys one apple,
+
+264
+00:12:19,151 --> 00:12:21,580
+two loaves, and three cartons of milk.
+
+265
+00:12:21,930 --> 00:12:24,718
+Stack all three rows into one data matrix.
+
+266
+00:12:24,718 --> 00:12:25,580
+Three by three.
+
+267
+00:12:25,930 --> 00:12:29,500
+Then slide the whole batch across the weight matrix in one go.
+
+268
+00:12:29,850 --> 00:12:32,014
+Every row meets every column.
+
+269
+00:12:32,014 --> 00:12:33,983
+Out comes a three by two answer.
+
+270
+00:12:33,983 --> 00:12:37,170
+Every shopper, at every shop, all at once.
+
+271
+00:12:38,170 --> 00:12:41,083
+Sam pays thirteen at the Corner Shop, and only nine at the Big
+
+272
+00:12:41,083 --> 00:12:41,640
+Market.
+
+273
+00:12:41,990 --> 00:12:45,535
+In machine learning, that stack of rows is called a batch.
+
+274
+00:12:45,535 --> 00:12:48,641
+And pushing a whole batch through a layer is one matrix
+
+275
+00:12:48,641 --> 00:12:49,970
+multiplication.
+
+276
+00:12:50,970 --> 00:12:53,960
+Now let's scale it up. Picture small black and white photos of
+
+277
+00:12:53,960 --> 00:12:57,170
+handwritten digits, twenty eight by twenty eight pixels.
+
+278
+00:12:57,520 --> 00:13:00,148
+That's seven hundred and eighty four brightness values per
+
+279
+00:13:00,148 --> 00:13:02,840
+photo. Each photo becomes one long row.
+
+280
+00:13:03,190 --> 00:13:05,086
+Take a batch of sixty four photos.
+
+281
+00:13:05,086 --> 00:13:08,100
+That's a sixty four by seven hundred eighty four matrix.
+
+282
+00:13:08,450 --> 00:13:11,137
+Send it through a layer with one hundred and twenty eight
+
+283
+00:13:11,137 --> 00:13:14,620
+neurons. The weight matrix is seven hundred eighty four by one
+
+284
+00:13:14,620 --> 00:13:15,800
+hundred twenty eight.
+
+285
+00:13:16,150 --> 00:13:19,526
+The inside numbers match, and the answer is sixty four by one
+
+286
+00:13:19,526 --> 00:13:22,566
+hundred twenty eight. One hundred twenty eight outputs,
+
+287
+00:13:22,566 --> 00:13:23,900
+for every photo.
+
+288
+00:13:24,900 --> 00:13:28,863
+And the work? Rows, times shared, times columns.
+
+289
+00:13:28,863 --> 00:13:33,156
+That's over six million multiplications, for one layer,
+
+290
+00:13:33,156 --> 00:13:34,660
+on one small batch.
+
+291
+00:13:36,160 --> 00:13:39,674
+Big AI models have many layers, far wider than this,
+
+292
+00:13:39,674 --> 00:13:43,660
+and see huge batches. The numbers become astronomical.
+
+293
+00:13:44,010 --> 00:13:45,519
+And layers chain together.
+
+294
+00:13:45,519 --> 00:13:49,392
+The answer from one layer becomes the input rows of the next,
+
+295
+00:13:49,392 --> 00:13:51,760
+and the same shape rule checks every link.
+
+296
+00:13:52,110 --> 00:13:55,048
+Our sixty four by one hundred twenty eight answer,
+
+297
+00:13:55,048 --> 00:13:58,568
+times a next weight matrix of one hundred twenty eight by ten,
+
+298
+00:13:58,568 --> 00:14:00,147
+gives sixty four by ten.
+
+299
+00:14:00,147 --> 00:14:04,056
+Ten scores for every photo, one for each digit from zero to
+
+300
+00:14:04,056 --> 00:14:04,470
+nine.
+
+301
+00:14:05,470 --> 00:14:07,330
+So how can a computer possibly keep up?
+
+302
+00:14:07,680 --> 00:14:09,787
+Look back at our four answer cells.
+
+303
+00:14:09,787 --> 00:14:12,130
+Did Maya's total need Leo's total first?
+
+304
+00:14:12,480 --> 00:14:16,720
+No. Every cell only needs its own row and its own column.
+
+305
+00:14:16,720 --> 00:14:18,840
+No cell waits for any other.
+
+306
+00:14:19,840 --> 00:14:22,430
+That means all the cells can be worked out at the same time.
+
+307
+00:14:22,780 --> 00:14:26,093
+A normal processor has a handful of powerful cores,
+
+308
+00:14:26,093 --> 00:14:27,860
+a bit like a few brilliant chefs.
+
+309
+00:14:28,210 --> 00:14:31,239
+A graphics chip has thousands of simpler cores.
+
+310
+00:14:31,239 --> 00:14:34,750
+More like a stadium full of people who can each do one quick
+
+311
+00:14:34,750 --> 00:14:36,140
+multiplication.
+
+312
+00:14:36,490 --> 00:14:39,370
+For matrix multiplication, the stadium wins.
+
+313
+00:14:39,370 --> 00:14:42,640
+Hand every person one cell, and the whole table fills in
+
+314
+00:14:42,640 --> 00:14:43,470
+together.
+
+315
+00:14:44,470 --> 00:14:46,637
+Modern AI chips go one step further.
+
+316
+00:14:46,637 --> 00:14:49,557
+They have special circuits that multiply a whole small block of
+
+317
+00:14:49,557 --> 00:14:51,140
+a matrix in a single step.
+
+318
+00:14:51,490 --> 00:14:55,396
+A big matrix gets cut into tiles, and the tiles stream through
+
+319
+00:14:55,396 --> 00:14:58,370
+those circuits, like cars through a row of toll booths.
+
+320
+00:14:58,720 --> 00:15:01,997
+So the hardware isn't built for AI in some mysterious way.
+
+321
+00:15:01,997 --> 00:15:05,712
+It's built to do this one operation, row meets column,
+
+322
+00:15:05,712 --> 00:15:07,460
+as fast as physics allows.
+
+323
+00:15:08,460 --> 00:15:10,811
+Once you see a row meeting a column, you start seeing it
+
+324
+00:15:10,811 --> 00:15:11,640
+everywhere.
+
+325
+00:15:11,990 --> 00:15:15,563
+In machine learning, it's every layer, just like we saw.
+
+326
+00:15:15,563 --> 00:15:18,720
+Data rows, times weights, one batch at a time.
+
+327
+00:15:19,070 --> 00:15:21,860
+In data science, think of a movie streaming app.
+
+328
+00:15:21,860 --> 00:15:25,718
+Each user is a row of tastes, say how much they like action,
+
+329
+00:15:25,718 --> 00:15:27,220
+comedy and drama.
+
+330
+00:15:27,570 --> 00:15:30,483
+Each film is a column describing how much action,
+
+331
+00:15:30,483 --> 00:15:32,360
+comedy and drama it has.
+
+332
+00:15:32,710 --> 00:15:36,586
+One multiplication scores every user against every film.
+
+333
+00:15:36,586 --> 00:15:39,730
+The highest score in your row is what gets recommended to you.
+
+334
+00:15:40,730 --> 00:15:42,659
+It's Maya and the shops again.
+
+335
+00:15:42,659 --> 00:15:46,271
+A user is a shopping list, a film is a shop,
+
+336
+00:15:46,271 --> 00:15:48,200
+and the score is the total.
+
+337
+00:15:48,550 --> 00:15:52,562
+In finance, swap apples and bread for shares in companies.
+
+338
+00:15:52,562 --> 00:15:55,640
+Each person's row says how many shares they own.
+
+339
+00:15:55,990 --> 00:15:58,741
+Each column is the share prices on a different day.
+
+340
+00:15:58,741 --> 00:16:01,893
+Multiply, and you get every person's portfolio value,
+
+341
+00:16:01,893 --> 00:16:03,960
+on every day, in one go.
+
+342
+00:16:04,960 --> 00:16:07,447
+In computer science, think of a video game.
+
+343
+00:16:07,447 --> 00:16:11,016
+Every corner of a three D model is a row of three numbers,
+
+344
+00:16:11,016 --> 00:16:11,980
+its position.
+
+345
+00:16:12,330 --> 00:16:15,778
+Multiply all those rows by one small three by three matrix,
+
+346
+00:16:15,778 --> 00:16:17,720
+and the whole model turns at once.
+
+347
+00:16:18,720 --> 00:16:22,021
+This is why video games could draw rich three D worlds long
+
+348
+00:16:22,021 --> 00:16:26,690
+before AI was popular. The same chips, doing the same operation.
+
+349
+00:16:27,040 --> 00:16:29,384
+Different worlds. Same move.
+
+350
+00:16:29,384 --> 00:16:32,680
+Rows of things, meeting columns of weights.
+
+351
+00:16:33,680 --> 00:16:36,730
+Let's look at the mistakes almost every beginner makes.
+
+352
+00:16:37,080 --> 00:16:40,200
+Mistake one. Multiplying cell by cell.
+
+353
+00:16:40,550 --> 00:16:43,648
+It's tempting to just multiply the numbers that sit in the same
+
+354
+00:16:43,648 --> 00:16:46,992
+position. Maya's four apples, times the Corner Shop's one
+
+355
+00:16:46,992 --> 00:16:48,400
+dollar, and so on.
+
+356
+00:16:48,750 --> 00:16:50,410
+You get four, three, four.
+
+357
+00:16:50,410 --> 00:16:52,850
+Three separate costs, never added up.
+
+358
+00:16:52,850 --> 00:16:54,070
+That isn't Maya's total.
+
+359
+00:16:55,070 --> 00:16:58,340
+Cell by cell multiplication is a real operation with its own
+
+360
+00:16:58,340 --> 00:17:00,778
+uses, but it is a different one.
+
+361
+00:17:00,778 --> 00:17:03,580
+In a lot of code, a star symbol means cell by cell,
+
+362
+00:17:03,580 --> 00:17:06,162
+while matrix multiplication gets its own symbol,
+
+363
+00:17:06,162 --> 00:17:07,290
+often an at sign.
+
+364
+00:17:08,290 --> 00:17:10,690
+Mistake two. Ignoring the shapes.
+
+365
+00:17:11,040 --> 00:17:15,421
+Before you calculate anything, write the shapes side by side.
+
+366
+00:17:15,421 --> 00:17:17,119
+Inside numbers must match.
+
+367
+00:17:17,119 --> 00:17:19,310
+Outside numbers give the answer.
+
+368
+00:17:19,660 --> 00:17:22,329
+A huge share of bugs in machine learning code turn out to be
+
+369
+00:17:22,329 --> 00:17:25,303
+shape errors. That's a rule of thumb, not a statistic,
+
+370
+00:17:25,303 --> 00:17:27,480
+but checking the shapes first will save you hours.
+
+371
+00:17:28,480 --> 00:17:31,090
+Mistake three. Assuming the order doesn't matter.
+
+372
+00:17:31,440 --> 00:17:35,201
+A times B gave us a two by two table of totals.
+
+373
+00:17:35,201 --> 00:17:38,710
+B times A gave a three by three table of nonsense.
+
+374
+00:17:39,060 --> 00:17:42,418
+When you write the multiplication, say out loud what the rows
+
+375
+00:17:42,418 --> 00:17:44,520
+are and what the columns are.
+
+376
+00:17:44,520 --> 00:17:47,470
+If the sentence doesn't make sense, the order is wrong.
+
+377
+00:17:48,470 --> 00:17:52,210
+And a bonus one. Thinking matrix multiplication is something
+
+378
+00:17:52,210 --> 00:17:55,834
+mysterious. It's not. Every single cell is one dot product.
+
+379
+00:17:55,834 --> 00:17:56,610
+Nothing more.
+
+380
+00:17:57,610 --> 00:18:00,770
+So here's the recipe for multiplying any two matrices.
+
+381
+00:18:01,120 --> 00:18:04,701
+One. Check the shapes. Write them side by side.
+
+382
+00:18:04,701 --> 00:18:06,780
+The inside numbers must match.
+
+383
+00:18:07,130 --> 00:18:10,750
+Two. Read the answer's shape from the outside numbers.
+
+384
+00:18:11,100 --> 00:18:14,995
+Three. For each answer cell, take its row from the first matrix
+
+385
+00:18:14,995 --> 00:18:17,190
+and its column from the second.
+
+386
+00:18:17,540 --> 00:18:21,300
+Four. Multiply the matching pairs, and add them all up.
+
+387
+00:18:21,300 --> 00:18:23,190
+That number goes in the cell.
+
+388
+00:18:23,540 --> 00:18:26,501
+Five. Keep the order. And if the shapes don't fit,
+
+389
+00:18:26,501 --> 00:18:28,830
+check whether one table just needs a transpose.
+
+390
+00:18:29,830 --> 00:18:32,715
+Every cell is one row meeting one column.
+
+391
+00:18:32,715 --> 00:18:36,200
+That's all it is, even inside the biggest AI on the planet.
+
+392
+00:18:38,200 --> 00:18:42,160
+Look around your world, and notice how many things are really a
+
+393
+00:18:42,160 --> 00:18:45,460
+list of amounts, meeting a list of prices or weights.
+
+394
+00:18:45,460 --> 00:18:48,980
+A receipt. A recipe. A playlist that knows your taste.
+
+395
+00:18:49,580 --> 00:18:51,715
+If this lesson made things clear for you,
+
+396
+00:18:51,715 --> 00:18:54,702
+please subscribe to Math Lab TV, so we can keep building
+
+397
+00:18:54,702 --> 00:18:55,560
+together.
+
+398
+00:18:56,360 --> 00:18:57,910
+But here's a puzzle for next time.
+
+399
+00:18:58,260 --> 00:19:01,810
+Today, we knew the prices, and worked out the totals.
+
+400
+00:19:02,160 --> 00:19:05,218
+But in machine learning, nobody hands you the weights.
+
+401
+00:19:05,218 --> 00:19:07,250
+All you get is a pile of receipts.
+
+402
+00:19:07,600 --> 00:19:10,563
+So how do you work backwards, from lots of receipts,
+
+403
+00:19:10,563 --> 00:19:12,675
+to the prices that best explain them?
+
+404
+00:19:12,675 --> 00:19:14,156
+That's how a model learns.
+
+405
+00:19:14,156 --> 00:19:16,678
+And it starts with drawing the best straight line through your
+
+406
+00:19:16,678 --> 00:19:18,590
+data. Linear regression.
+
+407
+00:19:19,590 --> 00:19:21,350
+I will see you in the next video.

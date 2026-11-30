@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "s001",
+    "chapter": "Two Shopping Lists",
+    "text": "Maya and Leo share a flat, and every Saturday they each go food shopping.",
+    "visual": "Two simple Manim character tokens (circle head + body, blue tint) labelled 'Maya' and 'Leo', side by side, each with a basket icon.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s002",
+    "chapter": "Two Shopping Lists",
+    "text": "Maya needs four apples, one loaf of bread, and two cartons of milk.",
+    "visual": "Maya's list card: apples 4, bread 1, milk 2 (blue numbers) with small item icons.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s003",
+    "chapter": "Two Shopping Lists",
+    "text": "Leo needs two apples, three loaves of bread, and one carton of milk.",
+    "visual": "Leo's list card under Maya's: apples 2, bread 3, milk 1.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s004",
+    "chapter": "Two Shopping Lists",
+    "text": "There are two shops on their street. The Corner Shop, and the Big Market.",
+    "visual": "Two shop-front outlines (Manim: rectangle, awning stripes, sign 'Corner Shop' / 'Big Market').",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s005",
+    "chapter": "Two Shopping Lists",
+    "text": "At the Corner Shop, apples are one dollar each, bread is three dollars, and milk is two.",
+    "visual": "Price tags hang under Corner Shop: apples 1, bread 3, milk 2 (orange).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s006",
+    "chapter": "Two Shopping Lists",
+    "text": "At the Big Market, apples are two dollars, bread is two dollars, and milk is just one.",
+    "visual": "Price tags under Big Market: apples 2, bread 2, milk 1 (orange).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s007",
+    "chapter": "Two Shopping Lists",
+    "text": "So, which shop should each of them go to?",
+    "visual": "A question mark between the lists and the shops; dotted arrows from each person to each shop (four arrows).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s008",
+    "chapter": "Two Shopping Lists",
+    "text": "Maya at the Corner Shop pays eleven dollars. At the Big Market, twelve.",
+    "visual": "Bar chart on axes (y 'total cost ($)' 0–14, ticks every 2; x 'shop'): Maya's two bars rise to 11 and 12.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s009",
+    "chapter": "Two Shopping Lists",
+    "text": "Leo at the Corner Shop pays thirteen. At the Big Market, eleven.",
+    "visual": "Leo's two bars rise beside them: 13 and 11.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s010",
+    "chapter": "Two Shopping Lists",
+    "text": "So they should split up. Maya saves a dollar at the Corner Shop, and Leo saves two at the Big Market.",
+    "visual": "The cheaper bar of each person glows violet with a tick; '−$1' and '−$2' chips.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s011",
+    "chapter": "Two Shopping Lists",
+    "text": "That took four little sums. Not hard.",
+    "visual": "The four totals collapse into a neat 2 by 2 grid of numbers: 11, 12 / 13, 11 (violet).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s012",
+    "chapter": "Two Shopping Lists",
+    "text": "But now imagine a million shoppers, a thousand items, and a thousand shops.",
+    "visual": "The grid explodes outward into a huge faint grid that fills the frame (labelled 'shape only').",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s013",
+    "chapter": "Two Shopping Lists",
+    "text": "That is the exact kind of sum an AI does, billions of times, every time it answers you.",
+    "visual": "The huge grid dims; a chat bubble icon pulses in the centre over it.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s014",
+    "chapter": "Two Shopping Lists",
+    "text": "The tool that does all of those sums in one go is called matrix multiplication.",
+    "visual": "Title card: 'MATRIX MULTIPLICATION' (violet) with subtitle 'for machine learning, a visual guide'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s015",
+    "chapter": "Welcome",
+    "text": "Welcome to Math Lab TV. Where math is something you can see.",
+    "visual": "Logo (violet rounded square with a green bell curve) + MATH LAB TV + tagline 'where math is something you can see'.",
+    "pause_after": 0.7
+  },
+  {
+    "id": "s016",
+    "chapter": "Welcome",
+    "text": "Today you will learn how to multiply two matrices, by matching every row with every column.",
+    "visual": "Small logo top-right. Big ① (blue); mini row sliding across a mini column; caption 'row meets column'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s017",
+    "chapter": "Welcome",
+    "text": "You will see the shape rule that tells you, in one glance, whether a multiplication works.",
+    "visual": "Big ② (warn); '2×3 · 3×2' with the inner 3s highlighted; caption 'the shape rule'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s018",
+    "chapter": "Welcome",
+    "text": "And you will see why one layer of a neural network is a single matrix multiplication, and why chips are built for it.",
+    "visual": "Big ③ (violet); mini network layer (3 dots → 2 dots); caption 'one layer, one multiplication'.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s019",
+    "chapter": "Why It Matters",
+    "text": "Why should you care about this one operation?",
+    "visual": "The three preview icons shrink into a row at the top.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s020",
+    "chapter": "Why It Matters",
+    "text": "Because almost everything in machine learning is a table of numbers.",
+    "visual": "A spreadsheet-like grid draws on: rows 'examples', columns 'features'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s021",
+    "chapter": "Why It Matters",
+    "text": "A photo is a table of pixel brightness values. A spreadsheet of customers is a table. Even a sentence, inside an AI, becomes a table of numbers.",
+    "visual": "Three cards fill in turn: a tiny 6×6 grey pixel grid with values, a customer table, a sentence whose words turn into rows of numbers (each card labelled 'illustration').",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s022",
+    "chapter": "Why It Matters",
+    "text": "And a model, at its heart, is also just tables of numbers, called weights.",
+    "visual": "An orange table labelled 'weights' slides in beside the blue data tables.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s023",
+    "chapter": "Why It Matters",
+    "text": "Matrix multiplication is how the data table meets the weight table.",
+    "visual": "Blue data table and orange weight table move together; a violet result table appears between them.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s024",
+    "chapter": "Why It Matters",
+    "text": "When you chat with an AI, or your phone recognises a face, most of the computing it does is exactly this operation.",
+    "visual": "A horizontal stacked bar on an axis 0–100 labelled 'share of the work (illustration)': a long violet section 'matrix multiplication' and a short grey section 'everything else'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s025",
+    "chapter": "Why It Matters",
+    "text": "So if you understand this one idea, you understand the engine room of modern AI.",
+    "visual": "A simple engine-gear outline with the violet result grid at its centre.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s026",
+    "chapter": "Why It Matters",
+    "text": "And here's the good news. You already did it, a minute ago, with Maya's shopping.",
+    "visual": "The shopping grid 11, 12 / 13, 11 flies back in from the corner.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s027",
+    "chapter": "Lists and Dot Products",
+    "text": "Let's start with the smallest piece.",
+    "visual": "Everything clears; Maya's list returns alone in the centre.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s028",
+    "chapter": "Lists and Dot Products",
+    "text": "Maya's shopping list is just three numbers, in a fixed order. Four, one, two.",
+    "visual": "The list becomes a horizontal row of three cells [4 | 1 | 2] in blue, with headers apples / bread / milk above.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s029",
+    "chapter": "Lists and Dot Products",
+    "text": "In maths, an ordered list of numbers like this is called a vector.",
+    "visual": "Defcard: 'vector = an ordered list of numbers' next to the row.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s030",
+    "chapter": "Lists and Dot Products",
+    "text": "The order matters. The first number is always apples, the second is always bread, the third is always milk.",
+    "visual": "Each header links to its cell with a thin line; the cells pulse left to right.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s031",
+    "chapter": "Lists and Dot Products",
+    "text": "The Corner Shop's prices are a vector too. One, three, two.",
+    "visual": "An orange vertical column of three cells [1 / 3 / 2] appears to the right, same item order, labelled 'Corner Shop prices'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s032",
+    "chapter": "Lists and Dot Products",
+    "text": "Now, how do you get Maya's total? You match up the pairs.",
+    "visual": "The blue row rotates into a column and sits next to the orange column; matching pairs connected by warn lines.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s033",
+    "chapter": "Lists and Dot Products",
+    "text": "Four apples at one dollar each. That's four dollars.",
+    "visual": "Pair 1 lights: 4 × 1 = 4.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s034",
+    "chapter": "Lists and Dot Products",
+    "text": "One loaf at three dollars. That's three.",
+    "visual": "Pair 2 lights: 1 × 3 = 3.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s035",
+    "chapter": "Lists and Dot Products",
+    "text": "Two cartons of milk at two dollars. That's four more.",
+    "visual": "Pair 3 lights: 2 × 2 = 4.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s036",
+    "chapter": "Lists and Dot Products",
+    "text": "Then add them all up. Four, plus three, plus four. Eleven dollars.",
+    "visual": "The three products stack as blocks on a small axis (y 'dollars' 0–12, ticks every 2): 4, then 3, then 4, reaching 11 (violet).",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s037",
+    "chapter": "Lists and Dot Products",
+    "text": "Multiply the matching pairs, then add them up. That's called a dot product.",
+    "visual": "Defcard: 'dot product = multiply matching pairs, then add them up'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s038",
+    "chapter": "Lists and Dot Products",
+    "text": "People often write it with a small dot between the two lists.",
+    "visual": "Formula: [4, 1, 2] · [1, 3, 2] = 11; the dot is circled and labelled 'dot product'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s039",
+    "chapter": "Lists and Dot Products",
+    "text": "And there's a bigger idea hiding in here. A dot product measures how much one list lines up with another.",
+    "visual": "Two horizontal bar profiles (axis 'amount', items on x): basket bars vs price bars, side by side.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s040",
+    "chapter": "Lists and Dot Products",
+    "text": "Maya buys lots of apples, and apples are cheap at the Corner Shop. So the big numbers meet small numbers, and her total stays low.",
+    "visual": "Apple bar (tall blue) meets apple price (short orange); the product block is small.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s041",
+    "chapter": "Lists and Dot Products",
+    "text": "Leo buys lots of bread, and bread is expensive there. Big meets big, and his total climbs to thirteen.",
+    "visual": "Leo's row [2, 3, 1] replaces Maya's; bread pair 3 × 3 = 9 glows warn; stacked blocks 2 + 9 + 2 reach 13.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s042",
+    "chapter": "Lists and Dot Products",
+    "text": "Keep that in mind. Later, a neural network will use exactly this to ask: how well does this input match the pattern I'm looking for?",
+    "visual": "A small 'match meter' gauge appears and points high for the bread-heavy match; then fades.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s043",
+    "chapter": "Row Meets Column",
+    "text": "One dot product gives one total. But we wanted all four totals. Two shoppers, at two shops.",
+    "visual": "Four empty violet cells in a 2 by 2 grid with row labels Maya / Leo and column labels Corner / Market.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s044",
+    "chapter": "Row Meets Column",
+    "text": "So let's stack the shopping lists on top of each other, one row per shopper.",
+    "visual": "Maya's row [4 1 2] and Leo's row [2 3 1] stack into a blue 2 by 3 matrix with brackets.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s045",
+    "chapter": "Row Meets Column",
+    "text": "A rectangle of numbers like this is called a matrix. This one has two rows and three columns.",
+    "visual": "Defcard: 'matrix = a rectangle of numbers'; brace under it '3 columns', brace at side '2 rows'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s046",
+    "chapter": "Row Meets Column",
+    "text": "We call it a two by three matrix. Rows first, then columns. Always.",
+    "visual": "Label '2 × 3' under it, with 'rows' and 'columns' tags under the 2 and the 3.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s047",
+    "chapter": "Row Meets Column",
+    "text": "Let's call it A, for the baskets.",
+    "visual": "A bold blue 'A' label sits to the left: 'A = baskets'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s048",
+    "chapter": "Row Meets Column",
+    "text": "Now stand the prices up, one column per shop.",
+    "visual": "The orange price vectors become columns side by side: Corner [1 3 2], Market [2 2 1]; brackets form a 3 by 2 matrix.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s049",
+    "chapter": "Row Meets Column",
+    "text": "Each row is one item, each column is one shop. That makes it three by two. Let's call it B, for the prices.",
+    "visual": "Labels: rows apples / bread / milk, columns Corner / Market; '3 × 2' underneath; bold orange 'B = prices'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s050",
+    "chapter": "Row Meets Column",
+    "text": "Here is the whole rule of matrix multiplication, in one sentence.",
+    "visual": "Layout: A on the left, B top-right, the empty result grid bottom-right, aligned so A's rows face the result rows and B's columns sit above the result columns.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s051",
+    "chapter": "Row Meets Column",
+    "text": "Each answer cell is a row from the first matrix, dotted with a column from the second.",
+    "visual": "Banner: 'answer cell = row of A · column of B'.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s052",
+    "chapter": "Row Meets Column",
+    "text": "Top left cell. Maya's row, meets the Corner Shop column.",
+    "visual": "Maya's row lights blue, Corner column lights orange; a warn outline traces from both into the top-left cell.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s053",
+    "chapter": "Row Meets Column",
+    "text": "Four times one, plus one times three, plus two times two. Eleven.",
+    "visual": "The three pair products appear in a line under the grid: 4 + 3 + 4 = 11; '11' drops into the cell (violet).",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s054",
+    "chapter": "Row Meets Column",
+    "text": "Top right cell. Maya's row again, but now it meets the Big Market column.",
+    "visual": "Maya's row stays lit; the highlight moves to the Market column.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s055",
+    "chapter": "Row Meets Column",
+    "text": "Four times two, plus one times two, plus two times one. Eight, plus two, plus two. Twelve.",
+    "visual": "8 + 2 + 2 = 12 drops into the top-right cell.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s056",
+    "chapter": "Row Meets Column",
+    "text": "Bottom left. Leo's row, meets the Corner Shop column.",
+    "visual": "Highlight moves to Leo's row and the Corner column.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s057",
+    "chapter": "Row Meets Column",
+    "text": "Two times one, plus three times three, plus one times two. Two, plus nine, plus two. Thirteen.",
+    "visual": "2 + 9 + 2 = 13 drops into the bottom-left cell.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s058",
+    "chapter": "Row Meets Column",
+    "text": "And bottom right. Leo's row, meets the Big Market column.",
+    "visual": "Highlight moves to the Market column.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s059",
+    "chapter": "Row Meets Column",
+    "text": "Two times two, plus three times two, plus one times one. Four, plus six, plus one. Eleven.",
+    "visual": "4 + 6 + 1 = 11 drops into the bottom-right cell.",
+    "pause_after": 1.2
+  },
+  {
+    "id": "s060",
+    "chapter": "Row Meets Column",
+    "text": "And there it is. The same four totals we worked out for Maya and Leo, now in one neat table.",
+    "visual": "The result grid 11, 12 / 13, 11 glows violet; the cost bar chart from the hook flashes beside it for one beat, then fades.",
+    "pause_after": 1.5
+  },
+  {
+    "id": "s061",
+    "chapter": "Row Meets Column",
+    "text": "Notice what each cell remembers. The row it sits in tells you which shopper. The column tells you which shop.",
+    "visual": "Hover the top-right cell: thin guide lines run left to 'Maya' and up to 'Market'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s062",
+    "chapter": "Row Meets Column",
+    "text": "So, row two, column one, is always Leo's total at the Corner Shop.",
+    "visual": "Label 'row 2, column 1' on the 13 cell; guide lines to 'Leo' and 'Corner'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s063",
+    "chapter": "Row Meets Column",
+    "text": "Here's a trick to picture it. Imagine Maya's row tipping over, and sliding down the shop column, like a key fitting a lock.",
+    "visual": "Animation: Maya's row rotates ninety degrees and slides next to the Corner column; pairs click together, the cell fills.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s064",
+    "chapter": "Row Meets Column",
+    "text": "Every cell is just one key, in one lock.",
+    "visual": "All four row-column pairs repeat quickly, each lighting its cell.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s065",
+    "chapter": "Row Meets Column",
+    "text": "We write the whole thing as A times B. Or just A B, with nothing between them.",
+    "visual": "Formula: A B = [[11, 12], [13, 11]], colours: A blue, B orange, result violet.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s066",
+    "chapter": "Row Meets Column",
+    "text": "And here's the formula version, if you want it. The cell in row i, column j, is the sum over k, of A i k times B k j.",
+    "visual": "LaTeX: (AB)_{ij} = Σ_k A_{ik} B_{kj}, each part labelled in plain words beneath it.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s067",
+    "chapter": "Row Meets Column",
+    "text": "In plain words: i picks the row, j picks the column, and k walks along the items, apples, bread and milk. The big Greek letter sigma means add them all up.",
+    "visual": "Labels under the formula: i = 'which shopper (row)', j = 'which shop (column)', k = 'which item (walks along)', Σ = 'add them all up'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s068",
+    "chapter": "Row Meets Column",
+    "text": "It looks scary, but it is exactly what we just did by hand.",
+    "visual": "The formula shrinks beside the filled grid; a check mark appears.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s069",
+    "chapter": "The Shape Rule",
+    "text": "Now, you can't multiply just any two matrices. The shapes have to fit.",
+    "visual": "Two size labels: '2 × 3' (blue) and '3 × 2' (orange) side by side.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s070",
+    "chapter": "The Shape Rule",
+    "text": "Write the shapes next to each other. Two by three, times three by two.",
+    "visual": "'(2 × 3) · (3 × 2)' in large type.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s071",
+    "chapter": "The Shape Rule",
+    "text": "The two inside numbers must be the same. Here, both are three.",
+    "visual": "The inner 3 and 3 glow warn and join with a bracket labelled 'must match'.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s072",
+    "chapter": "The Shape Rule",
+    "text": "Why? Because Maya's row has three items, and each shop column has three prices. Every item needs exactly one price.",
+    "visual": "A row of three item cells meets a column of three price cells; three warn links connect them one to one.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s073",
+    "chapter": "The Shape Rule",
+    "text": "Watch what happens if a shop only lists two prices.",
+    "visual": "The price column shrinks to two cells (apples, bread); the milk cell disappears.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s074",
+    "chapter": "The Shape Rule",
+    "text": "Maya's milk has nothing to pair with. The dot product can't be finished.",
+    "visual": "Maya's milk cell is left hanging; a red outline and a red 'no price!' tag next to it.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s075",
+    "chapter": "The Shape Rule",
+    "text": "That's why the inside numbers must match. It isn't a rule someone invented. It's just that every item needs a price.",
+    "visual": "The red cell fades; the full three-price column returns; the 'must match' bracket glows aqua.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s076",
+    "chapter": "The Shape Rule",
+    "text": "And the two outside numbers give you the shape of the answer. Two by two.",
+    "visual": "The outer 2 and 2 glow violet and drop down to form '→ 2 × 2'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s077",
+    "chapter": "The Shape Rule",
+    "text": "Two shoppers, by two shops. Exactly the shape of our table.",
+    "visual": "The result grid appears under '2 × 2' with row labels and column labels.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s078",
+    "chapter": "The Shape Rule",
+    "text": "Here's the general rule. An n by k matrix, times a k by m matrix, gives an n by m matrix.",
+    "visual": "LaTeX: (n × k) · (k × m) → (n × m); k's in warn, n and m in violet.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s079",
+    "chapter": "The Shape Rule",
+    "text": "n is how many rows of data you have. m is how many outputs you want. And k is the thing they share, which gets used up in the adding.",
+    "visual": "Plain labels: n = 'rows of data', m = 'outputs', k = 'shared, used up by the adding'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s080",
+    "chapter": "The Shape Rule",
+    "text": "You can even count the work. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all.",
+    "visual": "A tally: 4 cells × 3 multiplications = 12, with 12 small dots filling on a grid axis (x 1–4 cells, y 1–3 multiplications).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s081",
+    "chapter": "The Shape Rule",
+    "text": "In general, it's rows, times shared, times columns. Remember that number, because it gets very big, very fast.",
+    "visual": "Formula 'work = n × k × m' in warn.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s082",
+    "chapter": "The Shape Rule",
+    "text": "Let's practise the rule with some shapes. Three by four, times four by five?",
+    "visual": "Shape quiz card: '(3 × 4) · (4 × 5)'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s083",
+    "chapter": "The Shape Rule",
+    "text": "The inside numbers match, so it works. The answer is three by five.",
+    "visual": "Aqua tick; '→ 3 × 5'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s084",
+    "chapter": "The Shape Rule",
+    "text": "Two by three, times two by three?",
+    "visual": "Quiz card: '(2 × 3) · (2 × 3)'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s085",
+    "chapter": "The Shape Rule",
+    "text": "Inside, we have a three and a two. They don't match, so it doesn't work.",
+    "visual": "The inner 3 and 2 flash red; red cross.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s086",
+    "chapter": "The Shape Rule",
+    "text": "Hold on to that one. It's coming back in a moment.",
+    "visual": "The failed card slides to a 'parking' spot top-right, small.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s087",
+    "chapter": "Order Matters",
+    "text": "With ordinary numbers, three times five is the same as five times three. Order doesn't matter.",
+    "visual": "'3 × 5 = 5 × 3 = 15' with a balance-beam that stays level.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s088",
+    "chapter": "Order Matters",
+    "text": "With matrices, it usually does.",
+    "visual": "The beam tips; 'A B ≠ B A' appears in red.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s089",
+    "chapter": "Order Matters",
+    "text": "Let's try B times A. Prices first, then baskets.",
+    "visual": "B (orange, 3 × 2) now on the left, A (blue, 2 × 3) on the right.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s090",
+    "chapter": "Order Matters",
+    "text": "Check the shapes. Three by two, times two by three. The inside numbers are both two, so it does fit.",
+    "visual": "'(3 × 2) · (2 × 3)'; inner 2s glow warn, aqua tick.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s091",
+    "chapter": "Order Matters",
+    "text": "But the outside numbers say the answer is three by three. A totally different size.",
+    "visual": "A 3 × 3 grid assembles: 8, 7, 4 / 16, 9, 8 / 10, 5, 5, beside the 2 × 2 result for comparison.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s092",
+    "chapter": "Order Matters",
+    "text": "And what does the top left cell mean? The Corner Shop's apple price times Maya's apples, plus the Big Market's apple price times Leo's apples. Eight. A bill that nobody ever pays.",
+    "visual": "The top-left 8 cell is highlighted; its row (apple prices 1, 2) and column (apples: Maya 4, Leo 2) light up; 1×4 + 2×2 = 8; a red '?' tag: 'no meaning here'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s093",
+    "chapter": "Order Matters",
+    "text": "The arithmetic works, but the answer means nothing for our shoppers.",
+    "visual": "The 3 × 3 grid greys out; the 2 × 2 grid stays violet.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s094",
+    "chapter": "Order Matters",
+    "text": "Think of it like getting dressed. Socks, then shoes, is fine. Shoes, then socks, is a very different result.",
+    "visual": "Two little sequence strips: sock icon → shoe icon (tick), shoe icon → sock icon (red cross).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s095",
+    "chapter": "Order Matters",
+    "text": "So in A B, the order carries meaning. Rows of the first meet columns of the second. Swap them, and you're asking a different question.",
+    "visual": "'A B' with A labelled 'rows: shoppers', B labelled 'columns: shops'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s096",
+    "chapter": "The Transpose",
+    "text": "Remember the shape that didn't fit? It happens all the time in real life.",
+    "visual": "The parked '(2 × 3) · (2 × 3)' card returns to centre.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s097",
+    "chapter": "The Transpose",
+    "text": "Shops don't write their prices as columns. On a price board, each shop is a row.",
+    "visual": "A price board: rows 'Corner Shop: 1, 3, 2' and 'Big Market: 2, 2, 1', with item headers along the top. Label '2 × 3'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s098",
+    "chapter": "The Transpose",
+    "text": "So now we have baskets, two by three, and price boards, two by three. The inside numbers are three and two. Stuck.",
+    "visual": "Baskets 2 × 3 (blue) beside board 2 × 3 (orange); inner 3 and 2 flash red.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s099",
+    "chapter": "The Transpose",
+    "text": "The fix is called the transpose. You flip the table, so its rows become columns.",
+    "visual": "Defcard: 'transpose = flip rows into columns'. The board rotates and reflects along its diagonal: first row becomes first column.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s100",
+    "chapter": "The Transpose",
+    "text": "The Corner Shop row becomes the Corner Shop column. Same numbers, just standing up.",
+    "visual": "Animation: the Corner row [1 3 2] swings down into a column; then Market does the same.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s101",
+    "chapter": "The Transpose",
+    "text": "We write it with a small T, up high. B transpose.",
+    "visual": "Notation: board^T, with 'T = transpose' label; shape '2 × 3' becomes '3 × 2'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s102",
+    "chapter": "The Transpose",
+    "text": "Now the shapes are two by three, times three by two. The inside numbers match. And we get exactly the same answer as before.",
+    "visual": "'(2 × 3) · (3 × 2)' aqua tick; result 11, 12 / 13, 11 appears.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s103",
+    "chapter": "The Transpose",
+    "text": "Flip it twice, and you're back where you started.",
+    "visual": "Board flips to column form and back to row form; 'T then T = original'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s104",
+    "chapter": "The Transpose",
+    "text": "This is not just a tidy trick. Many machine learning libraries store weights the price board way, one row per output.",
+    "visual": "A code-style card: 'outputs = inputs @ W.T' (generic, no library name).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s105",
+    "chapter": "The Transpose",
+    "text": "So inside the code, you will see the data multiplied by the transpose of the weights, all the time.",
+    "visual": "Highlight '.T' in the code card in warn.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s106",
+    "chapter": "The Transpose",
+    "text": "Whenever the shapes don't fit, don't panic. Check whether one of them just needs a flip.",
+    "visual": "Checklist chip: 'shapes stuck? try a transpose'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s107",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Now for the big one. What does this have to do with neural networks?",
+    "visual": "Clean frame; a simple network diagram: 3 input dots on the left, 2 output dots on the right, lines between all of them (6 lines).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s108",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Here's a tiny network layer. Three numbers go in, on the left. Two numbers come out, on the right.",
+    "visual": "Input dots labelled 'input 1, 2, 3'; output dots labelled 'output 1, 2'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s109",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Each line carries a weight. A number that says how much that input counts for that output.",
+    "visual": "Each of the six lines gets a small orange weight label.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s110",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Let's put in Maya's basket. Four, one, two.",
+    "visual": "The input dots fill with 4, 1, 2 (blue).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s111",
+    "chapter": "One Layer, One Multiplication",
+    "text": "And let's use the shop prices as the weights. The Corner Shop's prices go to output one. The Big Market's go to output two.",
+    "visual": "Lines to output 1 labelled 1, 3, 2; lines to output 2 labelled 2, 2, 1.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s112",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Each output takes every input, times its weight, and adds them up.",
+    "visual": "Output 1's three lines pulse in turn: 4 × 1, 1 × 3, 2 × 2.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s113",
+    "chapter": "One Layer, One Multiplication",
+    "text": "That's a dot product. Output one is eleven. Output two is twelve.",
+    "visual": "Output dots fill with 11 and 12 (violet).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s114",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Each output is a little unit called a neuron. And at its core, a neuron is just a dot product.",
+    "visual": "Defcard: 'neuron (at its core) = a dot product of inputs and its weights'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s115",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Now look at the weights. Line them up, one column per neuron. That's our price matrix B.",
+    "visual": "The six weight labels fly out of the diagram and assemble into the orange 3 × 2 matrix, columns 'neuron 1', 'neuron 2'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s116",
+    "chapter": "One Layer, One Multiplication",
+    "text": "So the whole layer is just one thing. The input row, times the weight matrix.",
+    "visual": "'[4 1 2] · B = [11 12]' with colours.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s117",
+    "chapter": "One Layer, One Multiplication",
+    "text": "In a real network, the weights aren't shop prices. They are numbers the network learned from data. But the multiplication is identical.",
+    "visual": "B's label changes from 'prices' to 'learned weights'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s118",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Real layers also add one extra number to each output, and then bend the result a little, so the network can learn curves, not just straight lines. Those are quick steps after the multiplication. The heavy lifting is the multiplication.",
+    "visual": "Pipeline strip: 'multiply' (big, violet) → '+ a number' (small) → 'bend' (small, curve icon).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s119",
+    "chapter": "One Layer, One Multiplication",
+    "text": "And now the best part. What if we have lots of inputs at once?",
+    "visual": "A queue of rows appears on the left: Maya [4 1 2], Leo [2 3 1], and a new shopper Sam [1 2 3].",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s120",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Say a third shopper, Sam, buys one apple, two loaves, and three cartons of milk.",
+    "visual": "Sam's row is labelled; item headers above.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s121",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Stack all three rows into one data matrix. Three by three.",
+    "visual": "The rows stack into a blue 3 × 3 matrix labelled 'batch'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s122",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Then slide the whole batch across the weight matrix in one go.",
+    "visual": "The batch slides across B; as each row passes, each row-column pair lights and its result cell fills.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s123",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Every row meets every column. Out comes a three by two answer. Every shopper, at every shop, all at once.",
+    "visual": "Result 11, 12 / 13, 11 / 13, 9 assembles in violet; '(3 × 3) · (3 × 2) → 3 × 2'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s124",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Sam pays thirteen at the Corner Shop, and only nine at the Big Market.",
+    "visual": "Sam's row in the result highlights: 13 and 9; the 9 gets a tick.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s125",
+    "chapter": "One Layer, One Multiplication",
+    "text": "In machine learning, that stack of rows is called a batch. And pushing a whole batch through a layer is one matrix multiplication.",
+    "visual": "Label 'batch → layer = one matrix multiplication'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s126",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Now let's scale it up. Picture small black and white photos of handwritten digits, twenty eight by twenty eight pixels.",
+    "visual": "A 28 × 28 pixel grid on axes (x 'pixel column' 0–28, y 'pixel row' 0–28, ticks every 7) showing a hand-drawn digit shape (illustration).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s127",
+    "chapter": "One Layer, One Multiplication",
+    "text": "That's seven hundred and eighty four brightness values per photo. Each photo becomes one long row.",
+    "visual": "The pixel grid unrolls into a single long row; counter '784 numbers'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s128",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Take a batch of sixty four photos. That's a sixty four by seven hundred eighty four matrix.",
+    "visual": "Rows stack into a tall blue block labelled '64 × 784'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s129",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Send it through a layer with one hundred and twenty eight neurons. The weight matrix is seven hundred eighty four by one hundred twenty eight.",
+    "visual": "Orange block labelled '784 × 128' beside it; inner 784s glow warn.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s130",
+    "chapter": "One Layer, One Multiplication",
+    "text": "The inside numbers match, and the answer is sixty four by one hundred twenty eight. One hundred twenty eight outputs, for every photo.",
+    "visual": "Violet result block '64 × 128' appears; aqua tick.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s131",
+    "chapter": "One Layer, One Multiplication",
+    "text": "And the work? Rows, times shared, times columns. That's over six million multiplications, for one layer, on one small batch.",
+    "visual": "Counter climbs fast to 6,422,528 (64 × 784 × 128).",
+    "pause_after": 1.5
+  },
+  {
+    "id": "s132",
+    "chapter": "One Layer, One Multiplication",
+    "text": "Big AI models have many layers, far wider than this, and see huge batches. The numbers become astronomical.",
+    "visual": "A stack of many layer blocks recedes into the distance (shape only).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s133",
+    "chapter": "Built for Speed",
+    "text": "So how can a computer possibly keep up?",
+    "visual": "The giant counter from the last chapter shrinks to a corner.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s134",
+    "chapter": "Built for Speed",
+    "text": "Look back at our four answer cells. Did Maya's total need Leo's total first?",
+    "visual": "The 2 × 2 result grid; arrows between cells, each crossed out.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s135",
+    "chapter": "Built for Speed",
+    "text": "No. Every cell only needs its own row and its own column. No cell waits for any other.",
+    "visual": "Each cell links only to its own row and column; the four cells are separated by gaps.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s136",
+    "chapter": "Built for Speed",
+    "text": "That means all the cells can be worked out at the same time.",
+    "visual": "Four small worker icons, one per cell, all working at once; a timer shows '1 step' instead of '4 steps'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s137",
+    "chapter": "Built for Speed",
+    "text": "A normal processor has a handful of powerful cores, a bit like a few brilliant chefs.",
+    "visual": "Left side: a kitchen with 8 large chef tokens (circles with hats).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s138",
+    "chapter": "Built for Speed",
+    "text": "A graphics chip has thousands of simpler cores. More like a stadium full of people who can each do one quick multiplication.",
+    "visual": "Right side: a dense grid of thousands of tiny dots (shape only), labelled 'graphics chip'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s139",
+    "chapter": "Built for Speed",
+    "text": "For matrix multiplication, the stadium wins. Hand every person one cell, and the whole table fills in together.",
+    "visual": "Bar chart on axes (y 'cells done per tick', x 'chip'): short bar 'few cores' vs tall bar 'thousands of cores' (labelled 'illustration').",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s140",
+    "chapter": "Built for Speed",
+    "text": "Modern AI chips go one step further. They have special circuits that multiply a whole small block of a matrix in a single step.",
+    "visual": "A small block of a matrix (4 × 4 tile) lights up all at once, then the next tile, marching across a big matrix.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s141",
+    "chapter": "Built for Speed",
+    "text": "A big matrix gets cut into tiles, and the tiles stream through those circuits, like cars through a row of toll booths.",
+    "visual": "The big matrix splits into tiles that flow through a row of booth rectangles and assemble into the result.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s142",
+    "chapter": "Built for Speed",
+    "text": "So the hardware isn't built for AI in some mysterious way. It's built to do this one operation, row meets column, as fast as physics allows.",
+    "visual": "Caption under the chip outline: 'built for row · column'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s143",
+    "chapter": "Where You'll Use It",
+    "text": "Once you see row meets column, you start seeing it everywhere.",
+    "visual": "Four tiles: Machine Learning, Data Science, Finance, Computer Science.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s144",
+    "chapter": "Where You'll Use It",
+    "text": "In machine learning, it's every layer, just like we saw. Data rows, times weights, one batch at a time.",
+    "visual": "ML tile expands: batch block × weight block → output block.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s145",
+    "chapter": "Where You'll Use It",
+    "text": "In data science, think of a film app. Each user is a row of tastes, say how much they like action, comedy and drama.",
+    "visual": "DS tile: a user row [action, comedy, drama] with three blue numbers (illustration).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s146",
+    "chapter": "Where You'll Use It",
+    "text": "Each film is a column describing how much action, comedy and drama it has.",
+    "visual": "Film columns in orange beside it.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s147",
+    "chapter": "Where You'll Use It",
+    "text": "One multiplication scores every user against every film. The highest score in your row is what gets recommended to you.",
+    "visual": "Result grid users × films; the top cell in one row glows violet with 'recommended'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s148",
+    "chapter": "Where You'll Use It",
+    "text": "It's Maya and the shops again. A user is a shopping list, a film is a shop, and the score is the total.",
+    "visual": "Small side-by-side mapping: user ↔ basket, film ↔ shop, score ↔ total.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s149",
+    "chapter": "Where You'll Use It",
+    "text": "In finance, swap apples and bread for shares in companies. Each person's row says how many shares they own.",
+    "visual": "Finance tile: holdings rows for two people across three stocks (generic 'stock 1, 2, 3').",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s150",
+    "chapter": "Where You'll Use It",
+    "text": "Each column is the share prices on a different day. Multiply, and you get every person's portfolio value, on every day, in one go.",
+    "visual": "Price columns 'Monday', 'Tuesday'; result grid persons × days (illustration).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s151",
+    "chapter": "Where You'll Use It",
+    "text": "In computer science, think of a video game. Every corner of a three D model is a row of three numbers, its position.",
+    "visual": "CS tile: a simple wireframe cube on x, y, z axes with corner points; one corner's row [x y z].",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s152",
+    "chapter": "Where You'll Use It",
+    "text": "Multiply all those rows by one small three by three matrix, and the whole model turns at once.",
+    "visual": "All corner rows × a 3 × 3 rotation matrix → the cube rotates smoothly.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s153",
+    "chapter": "Where You'll Use It",
+    "text": "That's why games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation.",
+    "visual": "The graphics-chip dot grid returns briefly beside the rotating cube.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s154",
+    "chapter": "Where You'll Use It",
+    "text": "Different worlds. Same move. Rows of things, meeting columns of weights.",
+    "visual": "All four tiles light at once, each showing a small row × column icon.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s155",
+    "chapter": "Common Mistakes",
+    "text": "Let's look at the mistakes almost every beginner makes.",
+    "visual": "Title: 'Common mistakes' with three empty red-numbered slots.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s156",
+    "chapter": "Common Mistakes",
+    "text": "Mistake one. Multiplying cell by cell.",
+    "visual": "Slot 1 fills: 'cell by cell ≠ matrix multiplication'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s157",
+    "chapter": "Common Mistakes",
+    "text": "It's tempting to just multiply the numbers that sit in the same position. Maya's four apples, times the Corner Shop's one dollar, and so on.",
+    "visual": "Maya's row [4 1 2] above the Corner board row [1 3 2]; straight-down arrows give [4 3 4].",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s158",
+    "chapter": "Common Mistakes",
+    "text": "You get four, three, four. Three separate costs, never added up. That isn't Maya's total.",
+    "visual": "[4 3 4] in red; the correct '11' in violet beside it with 'add them up'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s159",
+    "chapter": "Common Mistakes",
+    "text": "Cell by cell multiplication is a real operation with its own uses, but it is a different one. In a lot of code, a star symbol means cell by cell, while matrix multiplication gets its own symbol, often an at sign.",
+    "visual": "Code card: 'a * b → cell by cell'  vs  'a @ b → matrix multiplication' (generic).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s160",
+    "chapter": "Common Mistakes",
+    "text": "Mistake two. Ignoring the shapes.",
+    "visual": "Slot 2 fills: 'check the shapes first'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s161",
+    "chapter": "Common Mistakes",
+    "text": "Before you calculate anything, write the shapes side by side. Inside numbers must match. Outside numbers give the answer.",
+    "visual": "'(2 × 3) · (3 × 2) → 2 × 2' with inner in warn, outer in violet.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s162",
+    "chapter": "Common Mistakes",
+    "text": "A huge share of bugs in machine learning code turn out to be shape errors. That's a rule of thumb, not a statistic, but checking the shapes first will save you hours.",
+    "visual": "A red error banner 'shapes do not match' fades in and is replaced by an aqua tick after the check (generic, no library names).",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s163",
+    "chapter": "Common Mistakes",
+    "text": "Mistake three. Assuming the order doesn't matter.",
+    "visual": "Slot 3 fills: 'A B is not B A'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s164",
+    "chapter": "Common Mistakes",
+    "text": "A times B gave us a two by two table of totals. B times A gave a three by three table of nonsense.",
+    "visual": "The 2 × 2 (violet) and 3 × 3 (grey) results side by side.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s165",
+    "chapter": "Common Mistakes",
+    "text": "When you write the multiplication, say out loud what the rows are and what the columns are. If the sentence doesn't make sense, the order is wrong.",
+    "visual": "Speech-bubble: 'rows = shoppers, columns = shops' with a tick.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s166",
+    "chapter": "Common Mistakes",
+    "text": "And a bonus one. Thinking matrix multiplication is something mysterious. It's not. Every single cell is one dot product. Nothing more.",
+    "visual": "One cell of the result zooms large and shows 4×1 + 1×3 + 2×2 = 11 inside it.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s167",
+    "chapter": "Recipe",
+    "text": "So here's the recipe for multiplying any two matrices.",
+    "visual": "Recipe card appears with five numbered slots.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s168",
+    "chapter": "Recipe",
+    "text": "One. Check the shapes. Write them side by side. The inside numbers must match.",
+    "visual": "Step 1 (warn): 'Check the shapes' / 'inside numbers must match'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s169",
+    "chapter": "Recipe",
+    "text": "Two. Read the answer's shape from the outside numbers.",
+    "visual": "Step 2 (violet): 'Read the answer's shape' / 'outside numbers: rows × columns'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s170",
+    "chapter": "Recipe",
+    "text": "Three. For each answer cell, take its row from the first matrix and its column from the second.",
+    "visual": "Step 3 (blue/orange): 'Row meets column' / 'row i of the first, column j of the second'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s171",
+    "chapter": "Recipe",
+    "text": "Four. Multiply the matching pairs, and add them all up. That number goes in the cell.",
+    "visual": "Step 4 (violet): 'Multiply pairs, add up' / 'one dot product per cell'.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s172",
+    "chapter": "Recipe",
+    "text": "Five. Keep the order. And if the shapes don't fit, check whether one table just needs a transpose.",
+    "visual": "Step 5 (aqua): 'Keep the order' / 'stuck? try a transpose'.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s173",
+    "chapter": "Recipe",
+    "text": "Every cell is one row meeting one column. That's all it is, even inside the biggest AI on the planet.",
+    "visual": "The recipe card dims; one glowing row slides across one glowing column, and a single violet cell lights.",
+    "pause_after": 2.0
+  },
+  {
+    "id": "s174",
+    "chapter": "Subscribe",
+    "text": "Look around your world, and notice how many things are really a list of amounts, meeting a list of prices or weights. A receipt. A recipe. A playlist that knows your taste.",
+    "visual": "Four everyday cards: a receipt, a recipe card, a playlist, a game character, each stamped with a tiny row × column icon.",
+    "pause_after": 0.6
+  },
+  {
+    "id": "s175",
+    "chapter": "Subscribe",
+    "text": "If this lesson made things clear for you, please subscribe to Math Lab TV, so we can keep building together.",
+    "visual": "Logo + red SUBSCRIBE button; a cursor clicks it; it turns grey 'SUBSCRIBED ✓'; 'so we can keep building together' appears.",
+    "pause_after": 0.8
+  },
+  {
+    "id": "s176",
+    "chapter": "Next Time",
+    "text": "But here's a puzzle for next time.",
+    "visual": "Small logo top-centre; puzzle icon.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s177",
+    "chapter": "Next Time",
+    "text": "Today, we knew the prices, and worked out the totals.",
+    "visual": "Arrow: 'prices' → 'totals' (left to right).",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s178",
+    "chapter": "Next Time",
+    "text": "But in machine learning, nobody hands you the weights. You only see the receipts.",
+    "visual": "The prices column turns into question marks; a pile of receipts with totals appears.",
+    "pause_after": 0.35
+  },
+  {
+    "id": "s179",
+    "chapter": "Next Time",
+    "text": "So how do you work backwards, from lots of receipts, to the prices that best explain them? That's how a model learns. And it starts with drawing the best straight line through your data. Linear regression.",
+    "visual": "The arrow reverses: 'totals' → '? prices'; a scatter of dots on axes with a line fitting through them; 'next: Linear Regression' chip under the logo.",
+    "pause_after": 1.0
+  },
+  {
+    "id": "s180",
+    "chapter": "Next Time",
+    "text": "I will see you in the next video.",
+    "visual": "Logo + next chip hold.",
+    "pause_after": 2.0
+  }
+]

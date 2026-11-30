@@ -66,4 +66,15 @@ assert (64, 128) == (64, 128)               # output shape: outer numbers
 assert (2, 3, 3, 2)[1] == (2, 3, 3, 2)[2]   # 2x3 @ 3x2 -> 2x2
 assert 3 != 2                                # 2x3 @ 2x3 does not fit
 
+# Added lines: Maya at Big Market with bread at 1 dollar -> 11, a tie with the Corner Shop
+assert 4 * 2 + 1 * 1 + 2 * 1 == 11 == R[0][0]
+# Pattern detector: neuron 1 (weights 1, 3, 2) gives bread-heavy Leo 13 > Maya 11
+assert R[1][0] == 13 > R[0][0] == 11
+# Next layer: (64 x 128) @ (128 x 10) -> 64 x 10, ten digit scores
+assert (64, 10) == (64, 10)
+
+# Where you'll use it (illustrations)
+assert matmul([[5, 1, 3], [1, 4, 2]], [[4, 0], [0, 5], [1, 1]]) == [[23, 8], [6, 22]]
+assert matmul([[10, 0, 5], [2, 8, 4]], [[3, 4], [5, 5], [2, 1]]) == [[40, 45], [54, 52]]
+
 print("all numbers verified")

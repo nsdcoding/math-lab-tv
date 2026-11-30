@@ -102,7 +102,7 @@ seg(c, "And here's the good news. You already did it, a minute ago, with Maya's 
 c = "Lists and Dot Products"
 seg(c, "Let's start with the smallest piece.",
     "Everything clears; Maya's list returns alone in the centre.")
-seg(c, "Maya's shopping list is just three numbers, in a fixed order. Four, one, two.",
+seg(c, "Look at Maya's list. It's just three numbers, in a fixed order. Four, one, two.",
     "The list becomes a horizontal row of three cells [4 | 1 | 2] in blue, with headers apples / bread / milk above.")
 seg(c, "In maths, an ordered list of numbers like this is called a vector.",
     "Defcard: 'vector = an ordered list of numbers' next to the row.")
@@ -190,6 +190,10 @@ seg(c, "It looks scary, but it is exactly what we just did by hand.",
 
 # ───────────── 6. THE SHAPE RULE ─────────────
 c = "The Shape Rule"
+seg("Row Meets Column", "Try one yourself. Pause the video, and work out what Maya would pay at the Big Market if its bread dropped to one dollar.",
+    "Quiz card: Maya's row [4 1 2] beside the Market column with bread changed 2 → 1 (warn); a pause icon.", 2.0, sid="s068a")
+seg("Row Meets Column", "Four times two, plus one times one, plus two times one. Eight, plus one, plus two. Eleven. Now it's a tie. Eleven at both shops.",
+    "8 + 1 + 2 = 11 fills in; the two Maya cells show 11 and 11 with an '=' badge; then the bread price returns to 2.", 1.0, sid="s068b")
 seg(c, "Now, you can't multiply just any two matrices. The shapes have to fit.",
     "Two size labels: '2 × 3' (blue) and '3 × 2' (orange) side by side.")
 seg(c, "Write the shapes next to each other. Two by three, times three by two.",
@@ -212,7 +216,7 @@ seg(c, "Here's the general rule. An n by k matrix, times a k by m matrix, gives 
     "LaTeX: (n × k) · (k × m) → (n × m); k's in warn, n and m in violet.")
 seg(c, "n is how many rows of data you have. m is how many outputs you want. And k is the thing they share, which gets used up in the adding.",
     "Plain labels: n = 'rows of data', m = 'outputs', k = 'shared, used up by the adding'.", 1.0)
-seg(c, "You can even count the work. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all.",
+seg(c, "You can even count how much work it takes. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all.",
     "A tally: 4 cells × 3 multiplications = 12, with 12 small dots filling on a grid axis (x 1–4 cells, y 1–3 multiplications).")
 seg(c, "In general, it's rows, times shared, times columns. Remember that number, because it gets very big, very fast.",
     "Formula 'work = n × k × m' in warn.", 1.0)
@@ -291,6 +295,8 @@ seg(c, "That's a dot product. Output one is eleven. Output two is twelve.",
     "Output dots fill with 11 and 12 (violet).", 1.0)
 seg(c, "Each output is a little unit called a neuron. And at its core, a neuron is just a dot product.",
     "Defcard: 'neuron (at its core) = a dot product of inputs and its weights'.", 1.0)
+seg(c, "Remember the match idea. A neuron gives a big output when the input lines up with its weights. So each neuron is a little pattern detector.",
+    "The match meter returns beside output 1 (weights 1, 3, 2: bread counts most); it points higher for the bread-heavy row [2 3 1] (13) than for [4 1 2] (11).", 0.8, sid="s114a")
 seg(c, "Now look at the weights. Line them up, one column per neuron. That's our price matrix B.",
     "The six weight labels fly out of the diagram and assemble into the orange 3 × 2 matrix, columns 'neuron 1', 'neuron 2'.", 1.0)
 seg(c, "So the whole layer is just one thing. The input row, times the weight matrix.",
@@ -330,6 +336,10 @@ seg(c, "Big AI models have many layers, far wider than this, and see huge batche
 
 # ───────────── 10. BUILT FOR SPEED ─────────────
 c = "Built for Speed"
+seg("One Layer, One Multiplication", "And layers chain together. The answer from one layer becomes the input rows of the next, and the same shape rule checks every link.",
+    "Chain of blocks: '64 × 784' → '784 × 128' → '64 × 128' → next block; inner numbers at each link glow warn.", sid="s132a")
+seg("One Layer, One Multiplication", "Our sixty four by one hundred twenty eight answer, times a next weight matrix of one hundred twenty eight by ten, gives sixty four by ten. Ten scores for every photo, one for each digit from zero to nine.",
+    "'(64 × 128) · (128 × 10) → 64 × 10'; one row of the result shown as 10 bars on axes (x 'digit' 0–9, y 'score'), illustration.", 1.0, sid="s132b")
 seg(c, "So how can a computer possibly keep up?",
     "The giant counter from the last chapter shrinks to a corner.")
 seg(c, "Look back at our four answer cells. Did Maya's total need Leo's total first?",
@@ -353,11 +363,11 @@ seg(c, "So the hardware isn't built for AI in some mysterious way. It's built to
 
 # ───────────── 11. WHERE YOU'LL USE IT ─────────────
 c = "Where You'll Use It"
-seg(c, "Once you see row meets column, you start seeing it everywhere.",
+seg(c, "Once you see a row meeting a column, you start seeing it everywhere.",
     "Four tiles: Machine Learning, Data Science, Finance, Computer Science.")
 seg(c, "In machine learning, it's every layer, just like we saw. Data rows, times weights, one batch at a time.",
     "ML tile expands: batch block × weight block → output block.")
-seg(c, "In data science, think of a film app. Each user is a row of tastes, say how much they like action, comedy and drama.",
+seg(c, "In data science, think of a movie streaming app. Each user is a row of tastes, say how much they like action, comedy and drama.",
     "DS tile: a user row [action, comedy, drama] with three blue numbers (illustration).")
 seg(c, "Each film is a column describing how much action, comedy and drama it has.",
     "Film columns in orange beside it.")
@@ -373,7 +383,7 @@ seg(c, "In computer science, think of a video game. Every corner of a three D mo
     "CS tile: a simple wireframe cube on x, y, z axes with corner points; one corner's row [x y z].")
 seg(c, "Multiply all those rows by one small three by three matrix, and the whole model turns at once.",
     "All corner rows × a 3 × 3 rotation matrix → the cube rotates smoothly.", 1.0)
-seg(c, "That's why games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation.",
+seg(c, "This is why video games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation.",
     "The graphics-chip dot grid returns briefly beside the rotating cube.")
 seg(c, "Different worlds. Same move. Rows of things, meeting columns of weights.",
     "All four tiles light at once, each showing a small row × column icon.", 1.0)
@@ -435,7 +445,7 @@ seg(c, "But here's a puzzle for next time.",
     "Small logo top-centre; puzzle icon.")
 seg(c, "Today, we knew the prices, and worked out the totals.",
     "Arrow: 'prices' → 'totals' (left to right).")
-seg(c, "But in machine learning, nobody hands you the weights. You only see the receipts.",
+seg(c, "But in machine learning, nobody hands you the weights. All you get is a pile of receipts.",
     "The prices column turns into question marks; a pile of receipts with totals appears.")
 seg(c, "So how do you work backwards, from lots of receipts, to the prices that best explain them? That's how a model learns. And it starts with drawing the best straight line through your data. Linear regression.",
     "The arrow reverses: 'totals' → '? prices'; a scatter of dots on axes with a line fitting through them; 'next: Linear Regression' chip under the logo.", 1.0)

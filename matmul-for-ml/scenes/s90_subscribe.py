@@ -1,6 +1,6 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from common import *
+from mx import *
 
 
 def everyday(title, icon_mob, color):
@@ -22,11 +22,11 @@ def cursor():
 
 
 # FILL: four everyday examples tied to this topic: (label, icon builder, colour)
-EVERYDAY = [("smoke alarm", lambda: VGroup(Circle(0.32), Circle(0.1)).set_stroke(RED_, 3), RED_),
-            ("car alarm", lambda: RoundedRectangle(corner_radius=0.1, width=0.9, height=0.35).set_stroke(WARN, 3), WARN),
-            ("spam folder", lambda: Rectangle(width=0.8, height=0.55).set_stroke(BLUE_, 3), BLUE_),
-            ("“Was this you?”", lambda: RoundedRectangle(corner_radius=0.08, width=0.45, height=0.75).set_stroke(AQUA, 3), AQUA)]
-STAMP = "real or false alarm?"   # FILL: the reflection question stamped on each card
+EVERYDAY = [("a receipt", lambda: VGroup(Rectangle(width=0.7, height=0.95), *[Line(LEFT * 0.22, RIGHT * 0.22).shift(UP * (0.25 - 0.18 * k)) for k in range(4)]).set_stroke(BLUE_, 3), BLUE_),
+            ("a recipe", lambda: VGroup(RoundedRectangle(corner_radius=0.08, width=0.95, height=0.7), Circle(radius=0.14).shift(LEFT * 0.2)).set_stroke(ORANGE_, 3), ORANGE_),
+            ("a playlist", lambda: VGroup(*[Line(LEFT * 0.4, RIGHT * 0.4).shift(UP * (0.22 - 0.22 * k)) for k in range(3)], Triangle().scale(0.12).rotate(-PI / 2).shift(LEFT * 0.6 + UP * 0.22)).set_stroke(AQUA, 3), AQUA),
+            ("a game world", lambda: VGroup(Square(0.6), Square(0.6).shift(RIGHT * 0.2 + UP * 0.2)).set_stroke(VIOLET, 3), VIOLET)]
+STAMP = "amounts · weights"   # FILL: the reflection question stamped on each card
 
 
 class S90Subscribe(Base):

@@ -1,6 +1,6 @@
 # Matrix Multiplication for Machine Learning: A Visual Guide
 
-180 segments · 2973 words · est. 19.8 min (voice ≈165 wpm + 104 s pauses) · target 18–20 min
+185 segments · 3123 words · est. 20.8 min (voice ≈165 wpm + 110 s pauses) · target 18–20 min
 
 
 ## Two Shopping Lists  ·  196 words, ~71 s
@@ -64,11 +64,11 @@
 - **s026** And here's the good news. You already did it, a minute ago, with Maya's shopping. ⏸1.0s
   - *Visual:* The shopping grid 11, 12 / 13, 11 flies back in from the corner.
 
-## Lists and Dot Products  ·  227 words, ~83 s
+## Lists and Dot Products  ·  228 words, ~83 s
 
 - **s027** Let's start with the smallest piece.
   - *Visual:* Everything clears; Maya's list returns alone in the centre.
-- **s028** Maya's shopping list is just three numbers, in a fixed order. Four, one, two.
+- **s028** Look at Maya's list. It's just three numbers, in a fixed order. Four, one, two.
   - *Visual:* The list becomes a horizontal row of three cells [4 | 1 | 2] in blue, with headers apples / bread / milk above.
 - **s029** In maths, an ordered list of numbers like this is called a vector.
   - *Visual:* Defcard: 'vector = an ordered list of numbers' next to the row.
@@ -99,7 +99,7 @@
 - **s042** Keep that in mind. Later, a neural network will use exactly this to ask: how well does this input match the pattern I'm looking for? ⏸1.0s
   - *Visual:* A small 'match meter' gauge appears and points high for the bread-heavy match; then fades.
 
-## Row Meets Column  ·  411 words, ~149 s
+## Row Meets Column  ·  460 words, ~167 s
 
 - **s043** One dot product gives one total. But we wanted all four totals. Two shoppers, at two shops.
   - *Visual:* Four empty violet cells in a 2 by 2 grid with row labels Maya / Leo and column labels Corner / Market.
@@ -153,8 +153,12 @@
   - *Visual:* Labels under the formula: i = 'which shopper (row)', j = 'which shop (column)', k = 'which item (walks along)', Σ = 'add them all up'.
 - **s068** It looks scary, but it is exactly what we just did by hand.
   - *Visual:* The formula shrinks beside the filled grid; a check mark appears.
+- **s068a** Try one yourself. Pause the video, and work out what Maya would pay at the Big Market if its bread dropped to one dollar. ⏸2.0s
+  - *Visual:* Quiz card: Maya's row [4 1 2] beside the Market column with bread changed 2 → 1 (warn); a pause icon.
+- **s068b** Four times two, plus one times one, plus two times one. Eight, plus one, plus two. Eleven. Now it's a tie. Eleven at both shops. ⏸1.0s
+  - *Visual:* 8 + 1 + 2 = 11 fills in; the two Maya cells show 11 and 11 with an '=' badge; then the bread price returns to 2.
 
-## The Shape Rule  ·  279 words, ~101 s
+## The Shape Rule  ·  282 words, ~103 s
 
 - **s069** Now, you can't multiply just any two matrices. The shapes have to fit.
   - *Visual:* Two size labels: '2 × 3' (blue) and '3 × 2' (orange) side by side.
@@ -178,7 +182,7 @@
   - *Visual:* LaTeX: (n × k) · (k × m) → (n × m); k's in warn, n and m in violet.
 - **s079** n is how many rows of data you have. m is how many outputs you want. And k is the thing they share, which gets used up in the adding. ⏸1.0s
   - *Visual:* Plain labels: n = 'rows of data', m = 'outputs', k = 'shared, used up by the adding'.
-- **s080** You can even count the work. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all.
+- **s080** You can even count how much work it takes. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all.
   - *Visual:* A tally: 4 cells × 3 multiplications = 12, with 12 small dots filling on a grid axis (x 1–4 cells, y 1–3 multiplications).
 - **s081** In general, it's rows, times shared, times columns. Remember that number, because it gets very big, very fast. ⏸1.0s
   - *Visual:* Formula 'work = n × k × m' in warn.
@@ -239,7 +243,7 @@
 - **s106** Whenever the shapes don't fit, don't panic. Check whether one of them just needs a flip.
   - *Visual:* Checklist chip: 'shapes stuck? try a transpose'.
 
-## One Layer, One Multiplication  ·  468 words, ~170 s
+## One Layer, One Multiplication  ·  557 words, ~203 s
 
 - **s107** Now for the big one. What does this have to do with neural networks?
   - *Visual:* Clean frame; a simple network diagram: 3 input dots on the left, 2 output dots on the right, lines between all of them (6 lines).
@@ -257,6 +261,8 @@
   - *Visual:* Output dots fill with 11 and 12 (violet).
 - **s114** Each output is a little unit called a neuron. And at its core, a neuron is just a dot product. ⏸1.0s
   - *Visual:* Defcard: 'neuron (at its core) = a dot product of inputs and its weights'.
+- **s114a** Remember the match idea. A neuron gives a big output when the input lines up with its weights. So each neuron is a little pattern detector. ⏸0.8s
+  - *Visual:* The match meter returns beside output 1 (weights 1, 3, 2: bread counts most); it points higher for the bread-heavy row [2 3 1] (13) than for [4 1 2] (11).
 - **s115** Now look at the weights. Line them up, one column per neuron. That's our price matrix B. ⏸1.0s
   - *Visual:* The six weight labels fly out of the diagram and assemble into the orange 3 × 2 matrix, columns 'neuron 1', 'neuron 2'.
 - **s116** So the whole layer is just one thing. The input row, times the weight matrix.
@@ -293,6 +299,10 @@
   - *Visual:* Counter climbs fast to 6,422,528 (64 × 784 × 128).
 - **s132** Big AI models have many layers, far wider than this, and see huge batches. The numbers become astronomical.
   - *Visual:* A stack of many layer blocks recedes into the distance (shape only).
+- **s132a** And layers chain together. The answer from one layer becomes the input rows of the next, and the same shape rule checks every link.
+  - *Visual:* Chain of blocks: '64 × 784' → '784 × 128' → '64 × 128' → next block; inner numbers at each link glow warn.
+- **s132b** Our sixty four by one hundred twenty eight answer, times a next weight matrix of one hundred twenty eight by ten, gives sixty four by ten. Ten scores for every photo, one for each digit from zero to nine. ⏸1.0s
+  - *Visual:* '(64 × 128) · (128 × 10) → 64 × 10'; one row of the result shown as 10 bars on axes (x 'digit' 0–9, y 'score'), illustration.
 
 ## Built for Speed  ·  181 words, ~66 s
 
@@ -317,13 +327,13 @@
 - **s142** So the hardware isn't built for AI in some mysterious way. It's built to do this one operation, row meets column, as fast as physics allows. ⏸1.0s
   - *Visual:* Caption under the chip outline: 'built for row · column'.
 
-## Where You'll Use It  ·  227 words, ~83 s
+## Where You'll Use It  ·  232 words, ~84 s
 
-- **s143** Once you see row meets column, you start seeing it everywhere.
+- **s143** Once you see a row meeting a column, you start seeing it everywhere.
   - *Visual:* Four tiles: Machine Learning, Data Science, Finance, Computer Science.
 - **s144** In machine learning, it's every layer, just like we saw. Data rows, times weights, one batch at a time.
   - *Visual:* ML tile expands: batch block × weight block → output block.
-- **s145** In data science, think of a film app. Each user is a row of tastes, say how much they like action, comedy and drama.
+- **s145** In data science, think of a movie streaming app. Each user is a row of tastes, say how much they like action, comedy and drama.
   - *Visual:* DS tile: a user row [action, comedy, drama] with three blue numbers (illustration).
 - **s146** Each film is a column describing how much action, comedy and drama it has.
   - *Visual:* Film columns in orange beside it.
@@ -339,7 +349,7 @@
   - *Visual:* CS tile: a simple wireframe cube on x, y, z axes with corner points; one corner's row [x y z].
 - **s152** Multiply all those rows by one small three by three matrix, and the whole model turns at once. ⏸1.0s
   - *Visual:* All corner rows × a 3 × 3 rotation matrix → the cube rotates smoothly.
-- **s153** That's why games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation.
+- **s153** This is why video games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation.
   - *Visual:* The graphics-chip dot grid returns briefly beside the rotating cube.
 - **s154** Different worlds. Same move. Rows of things, meeting columns of weights. ⏸1.0s
   - *Visual:* All four tiles light at once, each showing a small row × column icon.
@@ -395,13 +405,13 @@
 - **s175** If this lesson made things clear for you, please subscribe to Math Lab TV, so we can keep building together. ⏸0.8s
   - *Visual:* Logo + red SUBSCRIBE button; a cursor clicks it; it turns grey 'SUBSCRIBED ✓'; 'so we can keep building together' appears.
 
-## Next Time  ·  75 words, ~27 s
+## Next Time  ·  78 words, ~28 s
 
 - **s176** But here's a puzzle for next time.
   - *Visual:* Small logo top-centre; puzzle icon.
 - **s177** Today, we knew the prices, and worked out the totals.
   - *Visual:* Arrow: 'prices' → 'totals' (left to right).
-- **s178** But in machine learning, nobody hands you the weights. You only see the receipts.
+- **s178** But in machine learning, nobody hands you the weights. All you get is a pile of receipts.
   - *Visual:* The prices column turns into question marks; a pile of receipts with totals appears.
 - **s179** So how do you work backwards, from lots of receipts, to the prices that best explain them? That's how a model learns. And it starts with drawing the best straight line through your data. Linear regression. ⏸1.0s
   - *Visual:* The arrow reverses: 'totals' → '? prices'; a scatter of dots on axes with a line fitting through them; 'next: Linear Regression' chip under the logo.

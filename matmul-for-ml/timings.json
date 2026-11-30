@@ -1,0 +1,1300 @@
+{
+ "total": 1164.85,
+ "segments": [
+  {
+   "id": "s001",
+   "chapter": "Two Shopping Lists",
+   "start": 0.6,
+   "end": 4.73,
+   "text": "Maya and Leo share a flat, and every Saturday they each go food shopping."
+  },
+  {
+   "id": "s002",
+   "chapter": "Two Shopping Lists",
+   "start": 5.08,
+   "end": 9.52,
+   "text": "Maya needs four apples, one loaf of bread, and two cartons of milk."
+  },
+  {
+   "id": "s003",
+   "chapter": "Two Shopping Lists",
+   "start": 9.87,
+   "end": 14.18,
+   "text": "Leo needs two apples, three loaves of bread, and one carton of milk."
+  },
+  {
+   "id": "s004",
+   "chapter": "Two Shopping Lists",
+   "start": 14.53,
+   "end": 18.95,
+   "text": "There are two shops on their street. The Corner Shop, and the Big Market."
+  },
+  {
+   "id": "s005",
+   "chapter": "Two Shopping Lists",
+   "start": 19.3,
+   "end": 25.02,
+   "text": "At the Corner Shop, apples are one dollar each, bread is three dollars, and milk is two."
+  },
+  {
+   "id": "s006",
+   "chapter": "Two Shopping Lists",
+   "start": 25.37,
+   "end": 31.03,
+   "text": "At the Big Market, apples are two dollars, bread is two dollars, and milk is just one."
+  },
+  {
+   "id": "s007",
+   "chapter": "Two Shopping Lists",
+   "start": 31.38,
+   "end": 33.28,
+   "text": "So, which shop should each of them go to?"
+  },
+  {
+   "id": "s008",
+   "chapter": "Two Shopping Lists",
+   "start": 34.28,
+   "end": 38.45,
+   "text": "Maya at the Corner Shop pays eleven dollars. At the Big Market, twelve."
+  },
+  {
+   "id": "s009",
+   "chapter": "Two Shopping Lists",
+   "start": 38.8,
+   "end": 42.99,
+   "text": "Leo at the Corner Shop pays thirteen. At the Big Market, eleven."
+  },
+  {
+   "id": "s010",
+   "chapter": "Two Shopping Lists",
+   "start": 43.34,
+   "end": 48.38,
+   "text": "So they should split up. Maya saves a dollar at the Corner Shop, and Leo saves two at the Big Market."
+  },
+  {
+   "id": "s011",
+   "chapter": "Two Shopping Lists",
+   "start": 49.38,
+   "end": 52.07,
+   "text": "That took four little sums. Not hard."
+  },
+  {
+   "id": "s012",
+   "chapter": "Two Shopping Lists",
+   "start": 52.42,
+   "end": 56.28,
+   "text": "But now imagine a million shoppers, a thousand items, and a thousand shops."
+  },
+  {
+   "id": "s013",
+   "chapter": "Two Shopping Lists",
+   "start": 56.63,
+   "end": 61.78,
+   "text": "That is the exact kind of sum an AI does, billions of times, every time it answers you."
+  },
+  {
+   "id": "s014",
+   "chapter": "Two Shopping Lists",
+   "start": 62.78,
+   "end": 67.86,
+   "text": "The tool that does all of those sums in one go is called matrix multiplication."
+  },
+  {
+   "id": "s015",
+   "chapter": "Welcome",
+   "start": 68.86,
+   "end": 73.01,
+   "text": "Welcome to Math Lab TV. Where math is something you can see."
+  },
+  {
+   "id": "s016",
+   "chapter": "Welcome",
+   "start": 73.71,
+   "end": 78.73,
+   "text": "Today you will learn how to multiply two matrices, by matching every row with every column."
+  },
+  {
+   "id": "s017",
+   "chapter": "Welcome",
+   "start": 79.08,
+   "end": 84.06,
+   "text": "You will see the shape rule that tells you, in one glance, whether a multiplication works."
+  },
+  {
+   "id": "s018",
+   "chapter": "Welcome",
+   "start": 84.41,
+   "end": 91.11,
+   "text": "And you will see why one layer of a neural network is a single matrix multiplication, and why chips are built for it."
+  },
+  {
+   "id": "s019",
+   "chapter": "Why It Matters",
+   "start": 91.71,
+   "end": 93.97,
+   "text": "Why should you care about this one operation?"
+  },
+  {
+   "id": "s020",
+   "chapter": "Why It Matters",
+   "start": 94.32,
+   "end": 98.34,
+   "text": "Because almost everything in machine learning is a table of numbers."
+  },
+  {
+   "id": "s021",
+   "chapter": "Why It Matters",
+   "start": 98.69,
+   "end": 108.03,
+   "text": "A photo is a table of pixel brightness values. A spreadsheet of customers is a table. Even a sentence, inside an AI, becomes a table of numbers."
+  },
+  {
+   "id": "s022",
+   "chapter": "Why It Matters",
+   "start": 108.38,
+   "end": 113.56,
+   "text": "And a model, at its heart, is also just tables of numbers, called weights."
+  },
+  {
+   "id": "s023",
+   "chapter": "Why It Matters",
+   "start": 113.91,
+   "end": 117.46,
+   "text": "Matrix multiplication is how the data table meets the weight table."
+  },
+  {
+   "id": "s024",
+   "chapter": "Why It Matters",
+   "start": 118.26,
+   "end": 125.62,
+   "text": "When you chat with an AI, or your phone recognises a face, most of the computing it does is exactly this operation."
+  },
+  {
+   "id": "s025",
+   "chapter": "Why It Matters",
+   "start": 126.62,
+   "end": 132.23,
+   "text": "So if you understand this one idea, you understand the engine room of modern AI."
+  },
+  {
+   "id": "s026",
+   "chapter": "Why It Matters",
+   "start": 132.58,
+   "end": 136.5,
+   "text": "And here's the good news. You already did it, a minute ago, with Maya's shopping."
+  },
+  {
+   "id": "s027",
+   "chapter": "Lists and Dot Products",
+   "start": 137.5,
+   "end": 139.0,
+   "text": "Let's start with the smallest piece."
+  },
+  {
+   "id": "s028",
+   "chapter": "Lists and Dot Products",
+   "start": 139.35,
+   "end": 145.28,
+   "text": "Look at Maya's list. It's just three numbers, in a fixed order. Four, one, two."
+  },
+  {
+   "id": "s029",
+   "chapter": "Lists and Dot Products",
+   "start": 145.63,
+   "end": 150.08,
+   "text": "In maths, an ordered list of numbers like this is called a vector."
+  },
+  {
+   "id": "s030",
+   "chapter": "Lists and Dot Products",
+   "start": 150.43,
+   "end": 156.98,
+   "text": "The order matters. The first number is always apples, the second is always bread, the third is always milk."
+  },
+  {
+   "id": "s031",
+   "chapter": "Lists and Dot Products",
+   "start": 157.33,
+   "end": 161.0,
+   "text": "The Corner Shop's prices are a vector too. One, three, two."
+  },
+  {
+   "id": "s032",
+   "chapter": "Lists and Dot Products",
+   "start": 161.35,
+   "end": 164.77,
+   "text": "Now, how do you get Maya's total? You match up the pairs."
+  },
+  {
+   "id": "s033",
+   "chapter": "Lists and Dot Products",
+   "start": 165.12,
+   "end": 168.2,
+   "text": "Four apples at one dollar each. That's four dollars."
+  },
+  {
+   "id": "s034",
+   "chapter": "Lists and Dot Products",
+   "start": 168.55,
+   "end": 171.38,
+   "text": "One loaf at three dollars. That's three."
+  },
+  {
+   "id": "s035",
+   "chapter": "Lists and Dot Products",
+   "start": 171.73,
+   "end": 174.91,
+   "text": "Two cartons of milk at two dollars. That's four more."
+  },
+  {
+   "id": "s036",
+   "chapter": "Lists and Dot Products",
+   "start": 175.26,
+   "end": 180.08,
+   "text": "Then add them all up. Four, plus three, plus four. Eleven dollars."
+  },
+  {
+   "id": "s037",
+   "chapter": "Lists and Dot Products",
+   "start": 181.28,
+   "end": 185.78,
+   "text": "Multiply the matching pairs, then add them up. That's called a dot product."
+  },
+  {
+   "id": "s038",
+   "chapter": "Lists and Dot Products",
+   "start": 186.78,
+   "end": 190.06,
+   "text": "People often write it with a small dot between the two lists."
+  },
+  {
+   "id": "s039",
+   "chapter": "Lists and Dot Products",
+   "start": 190.41,
+   "end": 196.17,
+   "text": "And there's a bigger idea hiding in here. A dot product measures how much one list lines up with another."
+  },
+  {
+   "id": "s040",
+   "chapter": "Lists and Dot Products",
+   "start": 196.52,
+   "end": 203.94,
+   "text": "Maya buys lots of apples, and apples are cheap at the Corner Shop. So the big numbers meet small numbers, and her total stays low."
+  },
+  {
+   "id": "s041",
+   "chapter": "Lists and Dot Products",
+   "start": 204.29,
+   "end": 211.04,
+   "text": "Leo buys lots of bread, and bread is expensive there. Big meets big, and his total climbs to thirteen."
+  },
+  {
+   "id": "s042",
+   "chapter": "Lists and Dot Products",
+   "start": 212.04,
+   "end": 219.96,
+   "text": "Keep that in mind. Later, a neural network will use exactly this to ask: how well does this input match the pattern I'm looking for?"
+  },
+  {
+   "id": "s043",
+   "chapter": "Row Meets Column",
+   "start": 220.96,
+   "end": 228.38,
+   "text": "One dot product gives one total. But we wanted all four totals. Two shoppers, at two shops."
+  },
+  {
+   "id": "s044",
+   "chapter": "Row Meets Column",
+   "start": 228.73,
+   "end": 233.32,
+   "text": "So let's stack the shopping lists on top of each other, one row per shopper."
+  },
+  {
+   "id": "s045",
+   "chapter": "Row Meets Column",
+   "start": 233.67,
+   "end": 240.17,
+   "text": "A rectangle of numbers like this is called a matrix. This one has two rows and three columns."
+  },
+  {
+   "id": "s046",
+   "chapter": "Row Meets Column",
+   "start": 240.52,
+   "end": 245.58,
+   "text": "We call it a two by three matrix. Rows first, then columns. Always."
+  },
+  {
+   "id": "s047",
+   "chapter": "Row Meets Column",
+   "start": 246.38,
+   "end": 248.57,
+   "text": "Let's call it A, for the baskets."
+  },
+  {
+   "id": "s048",
+   "chapter": "Row Meets Column",
+   "start": 248.92,
+   "end": 252.19,
+   "text": "Now stand the prices up, one column per shop."
+  },
+  {
+   "id": "s049",
+   "chapter": "Row Meets Column",
+   "start": 252.54,
+   "end": 260.18,
+   "text": "Each row is one item, each column is one shop. That makes it three by two. Let's call it B, for the prices."
+  },
+  {
+   "id": "s050",
+   "chapter": "Row Meets Column",
+   "start": 260.53,
+   "end": 264.83,
+   "text": "Here is the whole rule of matrix multiplication, in one sentence."
+  },
+  {
+   "id": "s051",
+   "chapter": "Row Meets Column",
+   "start": 265.43,
+   "end": 270.72,
+   "text": "Each answer cell is a row from the first matrix, dotted with a column from the second."
+  },
+  {
+   "id": "s052",
+   "chapter": "Row Meets Column",
+   "start": 271.92,
+   "end": 275.9,
+   "text": "Top left cell. Maya's row, meets the Corner Shop column."
+  },
+  {
+   "id": "s053",
+   "chapter": "Row Meets Column",
+   "start": 276.25,
+   "end": 282.64,
+   "text": "Four times one, plus one times three, plus two times two. Eleven."
+  },
+  {
+   "id": "s054",
+   "chapter": "Row Meets Column",
+   "start": 283.44,
+   "end": 287.59,
+   "text": "Top right cell. Maya's row again, but now it meets the Big Market column."
+  },
+  {
+   "id": "s055",
+   "chapter": "Row Meets Column",
+   "start": 287.94,
+   "end": 295.48,
+   "text": "Four times two, plus one times two, plus two times one. Eight, plus two, plus two. Twelve."
+  },
+  {
+   "id": "s056",
+   "chapter": "Row Meets Column",
+   "start": 296.28,
+   "end": 300.0,
+   "text": "Bottom left. Leo's row, meets the Corner Shop column."
+  },
+  {
+   "id": "s057",
+   "chapter": "Row Meets Column",
+   "start": 300.35,
+   "end": 309.03,
+   "text": "Two times one, plus three times three, plus one times two. Two, plus nine, plus two. Thirteen."
+  },
+  {
+   "id": "s058",
+   "chapter": "Row Meets Column",
+   "start": 309.83,
+   "end": 313.71,
+   "text": "And bottom right. Leo's row, meets the Big Market column."
+  },
+  {
+   "id": "s059",
+   "chapter": "Row Meets Column",
+   "start": 314.06,
+   "end": 321.36,
+   "text": "Two times two, plus three times two, plus one times one. Four, plus six, plus one. Eleven."
+  },
+  {
+   "id": "s060",
+   "chapter": "Row Meets Column",
+   "start": 322.56,
+   "end": 327.45,
+   "text": "And there it is. The same four totals we worked out for Maya and Leo, now in one neat table."
+  },
+  {
+   "id": "s061",
+   "chapter": "Row Meets Column",
+   "start": 328.95,
+   "end": 335.41,
+   "text": "Notice what each cell remembers. The row it sits in tells you which shopper. The column tells you which shop."
+  },
+  {
+   "id": "s062",
+   "chapter": "Row Meets Column",
+   "start": 335.76,
+   "end": 340.89,
+   "text": "So, row two, column one, is always Leo's total at the Corner Shop."
+  },
+  {
+   "id": "s063",
+   "chapter": "Row Meets Column",
+   "start": 341.89,
+   "end": 348.6,
+   "text": "Here's a trick to picture it. Imagine Maya's row tipping over, and sliding down the shop column, like a key fitting a lock."
+  },
+  {
+   "id": "s064",
+   "chapter": "Row Meets Column",
+   "start": 348.95,
+   "end": 352.02,
+   "text": "Every cell is just one key, in one lock."
+  },
+  {
+   "id": "s065",
+   "chapter": "Row Meets Column",
+   "start": 353.02,
+   "end": 357.72,
+   "text": "We write the whole thing as A times B. Or just A B, with nothing between them."
+  },
+  {
+   "id": "s066",
+   "chapter": "Row Meets Column",
+   "start": 358.07,
+   "end": 368.63,
+   "text": "And here's the formula version, if you want it. The cell in row i, column j, is the sum over k, of A i k times B k j."
+  },
+  {
+   "id": "s067",
+   "chapter": "Row Meets Column",
+   "start": 368.98,
+   "end": 380.82,
+   "text": "In plain words: i picks the row, j picks the column, and k walks along the items, apples, bread and milk. The big Greek letter sigma means add them all up."
+  },
+  {
+   "id": "s068",
+   "chapter": "Row Meets Column",
+   "start": 381.82,
+   "end": 386.04,
+   "text": "It looks scary, but it is exactly what we just did by hand."
+  },
+  {
+   "id": "s068a",
+   "chapter": "Row Meets Column",
+   "start": 386.39,
+   "end": 394.01,
+   "text": "Try one yourself. Pause the video, and work out what Maya would pay at the Big Market if its bread dropped to one dollar."
+  },
+  {
+   "id": "s068b",
+   "chapter": "Row Meets Column",
+   "start": 396.01,
+   "end": 407.76,
+   "text": "Four times two, plus one times one, plus two times one. Eight, plus one, plus two. Eleven. Now it's a tie. Eleven at both shops."
+  },
+  {
+   "id": "s069",
+   "chapter": "The Shape Rule",
+   "start": 408.76,
+   "end": 413.73,
+   "text": "Now, you can't multiply just any two matrices. The shapes have to fit."
+  },
+  {
+   "id": "s070",
+   "chapter": "The Shape Rule",
+   "start": 414.08,
+   "end": 418.73,
+   "text": "Write the shapes next to each other. Two by three, times three by two."
+  },
+  {
+   "id": "s071",
+   "chapter": "The Shape Rule",
+   "start": 419.08,
+   "end": 423.48,
+   "text": "The two inside numbers must be the same. Here, both are three."
+  },
+  {
+   "id": "s072",
+   "chapter": "The Shape Rule",
+   "start": 424.28,
+   "end": 433.11,
+   "text": "Why? Because Maya's row has three items, and each shop column has three prices. Every item needs exactly one price."
+  },
+  {
+   "id": "s073",
+   "chapter": "The Shape Rule",
+   "start": 433.46,
+   "end": 436.34,
+   "text": "Watch what happens if a shop only lists two prices."
+  },
+  {
+   "id": "s074",
+   "chapter": "The Shape Rule",
+   "start": 436.69,
+   "end": 441.16,
+   "text": "Maya's milk has nothing to pair with. The dot product can't be finished."
+  },
+  {
+   "id": "s075",
+   "chapter": "The Shape Rule",
+   "start": 442.16,
+   "end": 449.07,
+   "text": "That's why the inside numbers must match. It isn't a rule someone invented. It's just that every item needs a price."
+  },
+  {
+   "id": "s076",
+   "chapter": "The Shape Rule",
+   "start": 449.42,
+   "end": 453.2,
+   "text": "And the two outside numbers give you the shape of the answer. Two by two."
+  },
+  {
+   "id": "s077",
+   "chapter": "The Shape Rule",
+   "start": 454.2,
+   "end": 458.86,
+   "text": "Two shoppers, by two shops. Exactly the shape of our table."
+  },
+  {
+   "id": "s078",
+   "chapter": "The Shape Rule",
+   "start": 459.21,
+   "end": 468.34,
+   "text": "Here's the general rule. An n by k matrix, times a k by m matrix, gives an n by m matrix."
+  },
+  {
+   "id": "s079",
+   "chapter": "The Shape Rule",
+   "start": 468.69,
+   "end": 476.67,
+   "text": "n is how many rows of data you have. m is how many outputs you want. And k is the thing they share, which gets used up in the adding."
+  },
+  {
+   "id": "s080",
+   "chapter": "The Shape Rule",
+   "start": 477.67,
+   "end": 487.41,
+   "text": "You can even count how much work it takes. Each answer cell needs three multiplications, and there are four cells. Twelve multiplications in all."
+  },
+  {
+   "id": "s081",
+   "chapter": "The Shape Rule",
+   "start": 487.76,
+   "end": 495.69,
+   "text": "In general, it's rows, times shared, times columns. Remember that number, because it gets very big, very fast."
+  },
+  {
+   "id": "s082",
+   "chapter": "The Shape Rule",
+   "start": 496.69,
+   "end": 501.34,
+   "text": "Let's practise the rule with some shapes. Three by four, times four by five?"
+  },
+  {
+   "id": "s083",
+   "chapter": "The Shape Rule",
+   "start": 501.69,
+   "end": 506.34,
+   "text": "The inside numbers match, so it works. The answer is three by five."
+  },
+  {
+   "id": "s084",
+   "chapter": "The Shape Rule",
+   "start": 506.69,
+   "end": 508.72,
+   "text": "Two by three, times two by three?"
+  },
+  {
+   "id": "s085",
+   "chapter": "The Shape Rule",
+   "start": 509.07,
+   "end": 513.88,
+   "text": "Inside, we have a three and a two. They don't match, so it doesn't work."
+  },
+  {
+   "id": "s086",
+   "chapter": "The Shape Rule",
+   "start": 514.88,
+   "end": 517.32,
+   "text": "Hold on to that one. It's coming back in a moment."
+  },
+  {
+   "id": "s087",
+   "chapter": "Order Matters",
+   "start": 517.67,
+   "end": 524.2,
+   "text": "With ordinary numbers, three times five is the same as five times three. Order doesn't matter."
+  },
+  {
+   "id": "s088",
+   "chapter": "Order Matters",
+   "start": 524.55,
+   "end": 526.4,
+   "text": "With matrices, it usually does."
+  },
+  {
+   "id": "s089",
+   "chapter": "Order Matters",
+   "start": 527.4,
+   "end": 530.89,
+   "text": "Let's try B times A. Prices first, then baskets."
+  },
+  {
+   "id": "s090",
+   "chapter": "Order Matters",
+   "start": 531.24,
+   "end": 538.46,
+   "text": "Check the shapes. Three by two, times two by three. The inside numbers are both two, so it does fit."
+  },
+  {
+   "id": "s091",
+   "chapter": "Order Matters",
+   "start": 538.81,
+   "end": 543.0,
+   "text": "But the outside numbers say the answer is three by three. A totally different size."
+  },
+  {
+   "id": "s092",
+   "chapter": "Order Matters",
+   "start": 544.0,
+   "end": 556.94,
+   "text": "And what does the top left cell mean? The Corner Shop's apple price times Maya's apples, plus the Big Market's apple price times Leo's apples. Eight. A bill that nobody ever pays."
+  },
+  {
+   "id": "s093",
+   "chapter": "Order Matters",
+   "start": 557.29,
+   "end": 561.29,
+   "text": "The arithmetic works, but the answer means nothing for our shoppers."
+  },
+  {
+   "id": "s094",
+   "chapter": "Order Matters",
+   "start": 562.29,
+   "end": 570.64,
+   "text": "Think of it like getting dressed. Socks, then shoes, is fine. Shoes, then socks, is a very different result."
+  },
+  {
+   "id": "s095",
+   "chapter": "Order Matters",
+   "start": 570.99,
+   "end": 579.76,
+   "text": "So in A B, the order carries meaning. Rows of the first meet columns of the second. Swap them, and you're asking a different question."
+  },
+  {
+   "id": "s096",
+   "chapter": "The Transpose",
+   "start": 580.76,
+   "end": 584.75,
+   "text": "Remember the shape that didn't fit? It happens all the time in real life."
+  },
+  {
+   "id": "s097",
+   "chapter": "The Transpose",
+   "start": 585.1,
+   "end": 589.74,
+   "text": "Shops don't write their prices as columns. On a price board, each shop is a row."
+  },
+  {
+   "id": "s098",
+   "chapter": "The Transpose",
+   "start": 590.09,
+   "end": 598.11,
+   "text": "So now we have baskets, two by three, and price boards, two by three. The inside numbers are three and two. Stuck."
+  },
+  {
+   "id": "s099",
+   "chapter": "The Transpose",
+   "start": 598.91,
+   "end": 604.35,
+   "text": "The fix is called the transpose. You flip the table, so its rows become columns."
+  },
+  {
+   "id": "s100",
+   "chapter": "The Transpose",
+   "start": 604.7,
+   "end": 610.24,
+   "text": "The Corner Shop row becomes the Corner Shop column. Same numbers, just standing up."
+  },
+  {
+   "id": "s101",
+   "chapter": "The Transpose",
+   "start": 610.59,
+   "end": 614.04,
+   "text": "We write it with a small T, up high. B transpose."
+  },
+  {
+   "id": "s102",
+   "chapter": "The Transpose",
+   "start": 614.39,
+   "end": 624.17,
+   "text": "Now the shapes are two by three, times three by two. The inside numbers match. And we get exactly the same answer as before."
+  },
+  {
+   "id": "s103",
+   "chapter": "The Transpose",
+   "start": 625.17,
+   "end": 627.32,
+   "text": "Flip it twice, and you're back where you started."
+  },
+  {
+   "id": "s104",
+   "chapter": "The Transpose",
+   "start": 627.67,
+   "end": 634.69,
+   "text": "This is not just a tidy trick. Many machine learning libraries store weights the price board way, one row per output."
+  },
+  {
+   "id": "s105",
+   "chapter": "The Transpose",
+   "start": 635.04,
+   "end": 639.78,
+   "text": "So inside the code, you will see the data multiplied by the transpose of the weights, all the time."
+  },
+  {
+   "id": "s106",
+   "chapter": "The Transpose",
+   "start": 640.78,
+   "end": 645.43,
+   "text": "Whenever the shapes don't fit, don't panic. Check whether one of them just needs a flip."
+  },
+  {
+   "id": "s107",
+   "chapter": "One Layer, One Multiplication",
+   "start": 645.78,
+   "end": 649.07,
+   "text": "Now for the big one. What does this have to do with neural networks?"
+  },
+  {
+   "id": "s108",
+   "chapter": "One Layer, One Multiplication",
+   "start": 649.42,
+   "end": 655.03,
+   "text": "Here's a tiny network layer. Three numbers go in, on the left. Two numbers come out, on the right."
+  },
+  {
+   "id": "s109",
+   "chapter": "One Layer, One Multiplication",
+   "start": 655.38,
+   "end": 660.13,
+   "text": "Each line carries a weight. A number that says how much that input counts for that output."
+  },
+  {
+   "id": "s110",
+   "chapter": "One Layer, One Multiplication",
+   "start": 660.48,
+   "end": 664.2,
+   "text": "Let's put in Maya's basket. Four, one, two."
+  },
+  {
+   "id": "s111",
+   "chapter": "One Layer, One Multiplication",
+   "start": 664.55,
+   "end": 672.0,
+   "text": "And let's use the shop prices as the weights. The Corner Shop's prices go to output one. The Big Market's go to output two."
+  },
+  {
+   "id": "s112",
+   "chapter": "One Layer, One Multiplication",
+   "start": 672.35,
+   "end": 675.96,
+   "text": "Each output takes every input, times its weight, and adds them up."
+  },
+  {
+   "id": "s113",
+   "chapter": "One Layer, One Multiplication",
+   "start": 676.31,
+   "end": 680.73,
+   "text": "That's a dot product. Output one is eleven. Output two is twelve."
+  },
+  {
+   "id": "s114",
+   "chapter": "One Layer, One Multiplication",
+   "start": 681.73,
+   "end": 687.21,
+   "text": "Each output is a little unit called a neuron. And at its core, a neuron is just a dot product."
+  },
+  {
+   "id": "s114a",
+   "chapter": "One Layer, One Multiplication",
+   "start": 688.21,
+   "end": 696.06,
+   "text": "Remember the match idea. A neuron gives a big output when the input lines up with its weights. So each neuron is a little pattern detector."
+  },
+  {
+   "id": "s115",
+   "chapter": "One Layer, One Multiplication",
+   "start": 696.86,
+   "end": 703.26,
+   "text": "Now look at the weights. Line them up, one column per neuron. That's our price matrix B."
+  },
+  {
+   "id": "s116",
+   "chapter": "One Layer, One Multiplication",
+   "start": 704.26,
+   "end": 708.73,
+   "text": "So the whole layer is just one thing. The input row, times the weight matrix."
+  },
+  {
+   "id": "s117",
+   "chapter": "One Layer, One Multiplication",
+   "start": 709.08,
+   "end": 717.43,
+   "text": "In a real network, the weights aren't shop prices. They are numbers the network learned from data. But the multiplication is identical."
+  },
+  {
+   "id": "s118",
+   "chapter": "One Layer, One Multiplication",
+   "start": 717.78,
+   "end": 731.39,
+   "text": "Real layers also add one extra number to each output, and then bend the result a little, so the network can learn curves, not just straight lines. Those are quick steps after the multiplication. The heavy lifting is the multiplication."
+  },
+  {
+   "id": "s119",
+   "chapter": "One Layer, One Multiplication",
+   "start": 732.39,
+   "end": 735.93,
+   "text": "And now the best part. What if we have lots of inputs at once?"
+  },
+  {
+   "id": "s120",
+   "chapter": "One Layer, One Multiplication",
+   "start": 736.28,
+   "end": 741.58,
+   "text": "Say a third shopper, Sam, buys one apple, two loaves, and three cartons of milk."
+  },
+  {
+   "id": "s121",
+   "chapter": "One Layer, One Multiplication",
+   "start": 741.93,
+   "end": 745.58,
+   "text": "Stack all three rows into one data matrix. Three by three."
+  },
+  {
+   "id": "s122",
+   "chapter": "One Layer, One Multiplication",
+   "start": 745.93,
+   "end": 749.5,
+   "text": "Then slide the whole batch across the weight matrix in one go."
+  },
+  {
+   "id": "s123",
+   "chapter": "One Layer, One Multiplication",
+   "start": 749.85,
+   "end": 757.17,
+   "text": "Every row meets every column. Out comes a three by two answer. Every shopper, at every shop, all at once."
+  },
+  {
+   "id": "s124",
+   "chapter": "One Layer, One Multiplication",
+   "start": 758.17,
+   "end": 761.64,
+   "text": "Sam pays thirteen at the Corner Shop, and only nine at the Big Market."
+  },
+  {
+   "id": "s125",
+   "chapter": "One Layer, One Multiplication",
+   "start": 761.99,
+   "end": 769.97,
+   "text": "In machine learning, that stack of rows is called a batch. And pushing a whole batch through a layer is one matrix multiplication."
+  },
+  {
+   "id": "s126",
+   "chapter": "One Layer, One Multiplication",
+   "start": 770.97,
+   "end": 777.17,
+   "text": "Now let's scale it up. Picture small black and white photos of handwritten digits, twenty eight by twenty eight pixels."
+  },
+  {
+   "id": "s127",
+   "chapter": "One Layer, One Multiplication",
+   "start": 777.52,
+   "end": 782.84,
+   "text": "That's seven hundred and eighty four brightness values per photo. Each photo becomes one long row."
+  },
+  {
+   "id": "s128",
+   "chapter": "One Layer, One Multiplication",
+   "start": 783.19,
+   "end": 788.1,
+   "text": "Take a batch of sixty four photos. That's a sixty four by seven hundred eighty four matrix."
+  },
+  {
+   "id": "s129",
+   "chapter": "One Layer, One Multiplication",
+   "start": 788.45,
+   "end": 795.8,
+   "text": "Send it through a layer with one hundred and twenty eight neurons. The weight matrix is seven hundred eighty four by one hundred twenty eight."
+  },
+  {
+   "id": "s130",
+   "chapter": "One Layer, One Multiplication",
+   "start": 796.15,
+   "end": 803.9,
+   "text": "The inside numbers match, and the answer is sixty four by one hundred twenty eight. One hundred twenty eight outputs, for every photo."
+  },
+  {
+   "id": "s131",
+   "chapter": "One Layer, One Multiplication",
+   "start": 804.9,
+   "end": 814.66,
+   "text": "And the work? Rows, times shared, times columns. That's over six million multiplications, for one layer, on one small batch."
+  },
+  {
+   "id": "s132",
+   "chapter": "One Layer, One Multiplication",
+   "start": 816.16,
+   "end": 823.66,
+   "text": "Big AI models have many layers, far wider than this, and see huge batches. The numbers become astronomical."
+  },
+  {
+   "id": "s132a",
+   "chapter": "One Layer, One Multiplication",
+   "start": 824.01,
+   "end": 831.76,
+   "text": "And layers chain together. The answer from one layer becomes the input rows of the next, and the same shape rule checks every link."
+  },
+  {
+   "id": "s132b",
+   "chapter": "One Layer, One Multiplication",
+   "start": 832.11,
+   "end": 844.47,
+   "text": "Our sixty four by one hundred twenty eight answer, times a next weight matrix of one hundred twenty eight by ten, gives sixty four by ten. Ten scores for every photo, one for each digit from zero to nine."
+  },
+  {
+   "id": "s133",
+   "chapter": "Built for Speed",
+   "start": 845.47,
+   "end": 847.33,
+   "text": "So how can a computer possibly keep up?"
+  },
+  {
+   "id": "s134",
+   "chapter": "Built for Speed",
+   "start": 847.68,
+   "end": 852.13,
+   "text": "Look back at our four answer cells. Did Maya's total need Leo's total first?"
+  },
+  {
+   "id": "s135",
+   "chapter": "Built for Speed",
+   "start": 852.48,
+   "end": 858.84,
+   "text": "No. Every cell only needs its own row and its own column. No cell waits for any other."
+  },
+  {
+   "id": "s136",
+   "chapter": "Built for Speed",
+   "start": 859.84,
+   "end": 862.43,
+   "text": "That means all the cells can be worked out at the same time."
+  },
+  {
+   "id": "s137",
+   "chapter": "Built for Speed",
+   "start": 862.78,
+   "end": 867.86,
+   "text": "A normal processor has a handful of powerful cores, a bit like a few brilliant chefs."
+  },
+  {
+   "id": "s138",
+   "chapter": "Built for Speed",
+   "start": 868.21,
+   "end": 876.14,
+   "text": "A graphics chip has thousands of simpler cores. More like a stadium full of people who can each do one quick multiplication."
+  },
+  {
+   "id": "s139",
+   "chapter": "Built for Speed",
+   "start": 876.49,
+   "end": 883.47,
+   "text": "For matrix multiplication, the stadium wins. Hand every person one cell, and the whole table fills in together."
+  },
+  {
+   "id": "s140",
+   "chapter": "Built for Speed",
+   "start": 884.47,
+   "end": 891.14,
+   "text": "Modern AI chips go one step further. They have special circuits that multiply a whole small block of a matrix in a single step."
+  },
+  {
+   "id": "s141",
+   "chapter": "Built for Speed",
+   "start": 891.49,
+   "end": 898.37,
+   "text": "A big matrix gets cut into tiles, and the tiles stream through those circuits, like cars through a row of toll booths."
+  },
+  {
+   "id": "s142",
+   "chapter": "Built for Speed",
+   "start": 898.72,
+   "end": 907.46,
+   "text": "So the hardware isn't built for AI in some mysterious way. It's built to do this one operation, row meets column, as fast as physics allows."
+  },
+  {
+   "id": "s143",
+   "chapter": "Where You'll Use It",
+   "start": 908.46,
+   "end": 911.64,
+   "text": "Once you see a row meeting a column, you start seeing it everywhere."
+  },
+  {
+   "id": "s144",
+   "chapter": "Where You'll Use It",
+   "start": 911.99,
+   "end": 918.72,
+   "text": "In machine learning, it's every layer, just like we saw. Data rows, times weights, one batch at a time."
+  },
+  {
+   "id": "s145",
+   "chapter": "Where You'll Use It",
+   "start": 919.07,
+   "end": 927.22,
+   "text": "In data science, think of a movie streaming app. Each user is a row of tastes, say how much they like action, comedy and drama."
+  },
+  {
+   "id": "s146",
+   "chapter": "Where You'll Use It",
+   "start": 927.57,
+   "end": 932.36,
+   "text": "Each film is a column describing how much action, comedy and drama it has."
+  },
+  {
+   "id": "s147",
+   "chapter": "Where You'll Use It",
+   "start": 932.71,
+   "end": 939.73,
+   "text": "One multiplication scores every user against every film. The highest score in your row is what gets recommended to you."
+  },
+  {
+   "id": "s148",
+   "chapter": "Where You'll Use It",
+   "start": 940.73,
+   "end": 948.2,
+   "text": "It's Maya and the shops again. A user is a shopping list, a film is a shop, and the score is the total."
+  },
+  {
+   "id": "s149",
+   "chapter": "Where You'll Use It",
+   "start": 948.55,
+   "end": 955.64,
+   "text": "In finance, swap apples and bread for shares in companies. Each person's row says how many shares they own."
+  },
+  {
+   "id": "s150",
+   "chapter": "Where You'll Use It",
+   "start": 955.99,
+   "end": 963.96,
+   "text": "Each column is the share prices on a different day. Multiply, and you get every person's portfolio value, on every day, in one go."
+  },
+  {
+   "id": "s151",
+   "chapter": "Where You'll Use It",
+   "start": 964.96,
+   "end": 971.98,
+   "text": "In computer science, think of a video game. Every corner of a three D model is a row of three numbers, its position."
+  },
+  {
+   "id": "s152",
+   "chapter": "Where You'll Use It",
+   "start": 972.33,
+   "end": 977.72,
+   "text": "Multiply all those rows by one small three by three matrix, and the whole model turns at once."
+  },
+  {
+   "id": "s153",
+   "chapter": "Where You'll Use It",
+   "start": 978.72,
+   "end": 986.69,
+   "text": "This is why video games could draw rich three D worlds long before AI was popular. The same chips, doing the same operation."
+  },
+  {
+   "id": "s154",
+   "chapter": "Where You'll Use It",
+   "start": 987.04,
+   "end": 992.68,
+   "text": "Different worlds. Same move. Rows of things, meeting columns of weights."
+  },
+  {
+   "id": "s155",
+   "chapter": "Common Mistakes",
+   "start": 993.68,
+   "end": 996.73,
+   "text": "Let's look at the mistakes almost every beginner makes."
+  },
+  {
+   "id": "s156",
+   "chapter": "Common Mistakes",
+   "start": 997.08,
+   "end": 1000.2,
+   "text": "Mistake one. Multiplying cell by cell."
+  },
+  {
+   "id": "s157",
+   "chapter": "Common Mistakes",
+   "start": 1000.55,
+   "end": 1008.4,
+   "text": "It's tempting to just multiply the numbers that sit in the same position. Maya's four apples, times the Corner Shop's one dollar, and so on."
+  },
+  {
+   "id": "s158",
+   "chapter": "Common Mistakes",
+   "start": 1008.75,
+   "end": 1014.07,
+   "text": "You get four, three, four. Three separate costs, never added up. That isn't Maya's total."
+  },
+  {
+   "id": "s159",
+   "chapter": "Common Mistakes",
+   "start": 1015.07,
+   "end": 1027.29,
+   "text": "Cell by cell multiplication is a real operation with its own uses, but it is a different one. In a lot of code, a star symbol means cell by cell, while matrix multiplication gets its own symbol, often an at sign."
+  },
+  {
+   "id": "s160",
+   "chapter": "Common Mistakes",
+   "start": 1028.29,
+   "end": 1030.69,
+   "text": "Mistake two. Ignoring the shapes."
+  },
+  {
+   "id": "s161",
+   "chapter": "Common Mistakes",
+   "start": 1031.04,
+   "end": 1039.31,
+   "text": "Before you calculate anything, write the shapes side by side. Inside numbers must match. Outside numbers give the answer."
+  },
+  {
+   "id": "s162",
+   "chapter": "Common Mistakes",
+   "start": 1039.66,
+   "end": 1047.48,
+   "text": "A huge share of bugs in machine learning code turn out to be shape errors. That's a rule of thumb, not a statistic, but checking the shapes first will save you hours."
+  },
+  {
+   "id": "s163",
+   "chapter": "Common Mistakes",
+   "start": 1048.48,
+   "end": 1051.09,
+   "text": "Mistake three. Assuming the order doesn't matter."
+  },
+  {
+   "id": "s164",
+   "chapter": "Common Mistakes",
+   "start": 1051.44,
+   "end": 1058.71,
+   "text": "A times B gave us a two by two table of totals. B times A gave a three by three table of nonsense."
+  },
+  {
+   "id": "s165",
+   "chapter": "Common Mistakes",
+   "start": 1059.06,
+   "end": 1067.47,
+   "text": "When you write the multiplication, say out loud what the rows are and what the columns are. If the sentence doesn't make sense, the order is wrong."
+  },
+  {
+   "id": "s166",
+   "chapter": "Common Mistakes",
+   "start": 1068.47,
+   "end": 1076.61,
+   "text": "And a bonus one. Thinking matrix multiplication is something mysterious. It's not. Every single cell is one dot product. Nothing more."
+  },
+  {
+   "id": "s167",
+   "chapter": "Recipe",
+   "start": 1077.61,
+   "end": 1080.77,
+   "text": "So here's the recipe for multiplying any two matrices."
+  },
+  {
+   "id": "s168",
+   "chapter": "Recipe",
+   "start": 1081.12,
+   "end": 1086.78,
+   "text": "One. Check the shapes. Write them side by side. The inside numbers must match."
+  },
+  {
+   "id": "s169",
+   "chapter": "Recipe",
+   "start": 1087.13,
+   "end": 1090.75,
+   "text": "Two. Read the answer's shape from the outside numbers."
+  },
+  {
+   "id": "s170",
+   "chapter": "Recipe",
+   "start": 1091.1,
+   "end": 1097.19,
+   "text": "Three. For each answer cell, take its row from the first matrix and its column from the second."
+  },
+  {
+   "id": "s171",
+   "chapter": "Recipe",
+   "start": 1097.54,
+   "end": 1103.19,
+   "text": "Four. Multiply the matching pairs, and add them all up. That number goes in the cell."
+  },
+  {
+   "id": "s172",
+   "chapter": "Recipe",
+   "start": 1103.54,
+   "end": 1108.83,
+   "text": "Five. Keep the order. And if the shapes don't fit, check whether one table just needs a transpose."
+  },
+  {
+   "id": "s173",
+   "chapter": "Recipe",
+   "start": 1109.83,
+   "end": 1116.2,
+   "text": "Every cell is one row meeting one column. That's all it is, even inside the biggest AI on the planet."
+  },
+  {
+   "id": "s174",
+   "chapter": "Subscribe",
+   "start": 1118.2,
+   "end": 1128.98,
+   "text": "Look around your world, and notice how many things are really a list of amounts, meeting a list of prices or weights. A receipt. A recipe. A playlist that knows your taste."
+  },
+  {
+   "id": "s175",
+   "chapter": "Subscribe",
+   "start": 1129.58,
+   "end": 1135.56,
+   "text": "If this lesson made things clear for you, please subscribe to Math Lab TV, so we can keep building together."
+  },
+  {
+   "id": "s176",
+   "chapter": "Next Time",
+   "start": 1136.36,
+   "end": 1137.91,
+   "text": "But here's a puzzle for next time."
+  },
+  {
+   "id": "s177",
+   "chapter": "Next Time",
+   "start": 1138.26,
+   "end": 1141.81,
+   "text": "Today, we knew the prices, and worked out the totals."
+  },
+  {
+   "id": "s178",
+   "chapter": "Next Time",
+   "start": 1142.16,
+   "end": 1147.25,
+   "text": "But in machine learning, nobody hands you the weights. All you get is a pile of receipts."
+  },
+  {
+   "id": "s179",
+   "chapter": "Next Time",
+   "start": 1147.6,
+   "end": 1158.59,
+   "text": "So how do you work backwards, from lots of receipts, to the prices that best explain them? That's how a model learns. And it starts with drawing the best straight line through your data. Linear regression."
+  },
+  {
+   "id": "s180",
+   "chapter": "Next Time",
+   "start": 1159.59,
+   "end": 1161.35,
+   "text": "I will see you in the next video."
+  }
+ ]
+}

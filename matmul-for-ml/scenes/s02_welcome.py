@@ -1,20 +1,34 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from common import *
+from mx import *
 
 # FILL: the topic title card (identical to the one that ends the hook scene) and the three previews.
-TITLE = ("TOPIC NAME", "explained simply, with real examples")
+
 PREVIEWS = [  # (number colour, caption)  -- one per "Today you will learn" sentence
-    (AQUA, "first thing you will learn"),
-    (VIOLET, "second thing you will learn"),
-    (ORANGE_, "third thing you will learn"),
+    (BLUE_, "row meets column"),
+    (WARN, "the shape rule"),
+    (VIOLET, "one layer, one multiplication"),
 ]
 
 
 def preview_visual(k):
     """FILL: a small visual (fits roughly 9 x 3 units, centred near UP*0.2) from the running example for preview k."""
-    return VGroup(RoundedRectangle(corner_radius=0.2, width=4, height=2).set_stroke(INK2, 3),
-                  T(f"preview {k + 1}", 30, INK2))
+    if k == 0:
+        row = Mat([A_VALS[0]], BLUE_, cell=0.7, fs=36)
+        col = Mat([[r[0]] for r in B_VALS], ORANGE_, cell=0.7, fs=36)
+        eq = T("=", 44, MUTED)
+        res = Mat([[11]], VIOLET, cell=0.8, fs=40)
+        return VGroup(row, T("·", 60, INK), col, eq, res).arrange(RIGHT, buff=0.35)
+    if k == 1:
+        g = shape_eq((2, 3), (3, 2), fs=60)
+        g.k1.set_color(WARN); g.k2.set_color(WARN)
+        br = Brace(VGroup(g.k1, g.k2), DOWN, color=WARN, buff=0.2)
+        lab = T("must match", 28, WARN).next_to(br, DOWN, buff=0.15)
+        return VGroup(g, br, lab)
+    ins = VGroup(*[dot(BLUE_, 0.2) for _ in range(3)]).arrange(DOWN, buff=0.55).shift(LEFT * 1.6)
+    outs = VGroup(*[dot(VIOLET, 0.2) for _ in range(2)]).arrange(DOWN, buff=0.8).shift(RIGHT * 1.6)
+    lines = VGroup(*[Line(a.get_center(), b.get_center(), buff=0.22).set_stroke(ORANGE_, 3) for a in ins for b in outs])
+    return VGroup(lines, ins, outs)
 
 
 class S02Welcome(Base):
@@ -22,7 +36,7 @@ class S02Welcome(Base):
 
     def construct(self):
         seg_welcome, *seg_items = self.ch["segs"]          # welcome line, then the three "you will learn" lines
-        title = title_card(*TITLE)
+        title = topic_title()
         self.add(title)
         # ── "Welcome to Math Lab TV. Where math is something you can see." (word for word) ──
         self.at(seg_welcome, 0.0)

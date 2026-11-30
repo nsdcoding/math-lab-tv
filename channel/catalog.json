@@ -297,7 +297,7 @@
    "series": "ai-ml",
    "order": 9,
    "phase": 1,
-   "status": "planned",
+   "status": "in-production",
    "visual": "a batch of data rows sliding across a weight matrix, each dot product lighting the row and column it came from, the output shape assembling",
    "covers": "the row by column rule shown as a row of dot products, shapes and why the inner dimensions must match, a worked two by three times three by two, one layer of a network as a single multiplication, why order matters, what the transpose is for, why hardware is built to do exactly this",
    "links": {
@@ -312,7 +312,10 @@
      "matrix-multiplication"
     ]
    },
-   "production": null,
+   "production": {
+    "folder": "matmul-for-ml",
+    "branch": "claude/lucid-franklin-8nsimw"
+   },
    "youtube": null,
    "notes": ""
   },
